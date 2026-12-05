@@ -37,3 +37,13 @@
 Captions: semantic phrase cues from actual chunk durations (proportional word timing
 within each chunk), one line each, B1 portrait 64-unit handwritten captions.
 SFX: soft `pop`/`tap` at heading reveals, below voice level.
+
+## v2 revision (2026-12-05, user quality feedback)
+User rejected v1 as low quality and directed studying the skill's best approved
+videos (Ryan V4 landscape + native portrait). v2 changes: 8 detailed Ryan-style
+scene illustrations (office/desk/table/bedroom/doorway/hallway/podium with props
+and exaggerated expressions) instead of lone stickmen; bold rounded Nunito 900
+headings with red/yellow underlines and grey sublines; quiet Noto Sans captions
+(recorded caption_override with user approval); semantic sequential payoff builds
+in every shot (CALM/FOCUSED/UNSHAKABLE, PAUSE FIRST/REGRET LATER, SAY NO, etc.)
+plus bundled @b1 crayon props; denser native-portrait stacking inside safe area.

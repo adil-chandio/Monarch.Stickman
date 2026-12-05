@@ -37,3 +37,8 @@ video_law1/audio_v4/sfx_gh/
 # Node dependencies of the installed skill.
 .tools/
 node_modules/
+
+# Powerful Personality video: renderer output/cache and TTS chunks are
+# regenerable (build_project.py); project sources + final mp4 are kept.
+videos/powerful-personality/output/
+videos/powerful-personality/audio_chunks/

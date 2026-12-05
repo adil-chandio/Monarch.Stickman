@@ -1,0 +1,1464 @@
+{
+  "version": 1,
+  "style": "B1",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "voice": {
+    "path": "narration.wav",
+    "lead": 0.2,
+    "tail": 0.6
+  },
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 2.561,
+      "text": "A powerful man is not loud. He"
+    },
+    {
+      "start": 2.591,
+      "end": 5.107,
+      "text": "is calm, focused, and impossible"
+    },
+    {
+      "start": 5.137,
+      "end": 5.801,
+      "text": "to shake."
+    },
+    {
+      "start": 6.181,
+      "end": 8.034,
+      "text": "Number one, control your"
+    },
+    {
+      "start": 8.064,
+      "end": 10.067,
+      "text": "emotions. Pause before you"
+    },
+    {
+      "start": 10.097,
+      "end": 12.477,
+      "text": "react, because anger makes weak"
+    },
+    {
+      "start": 12.507,
+      "end": 14.51,
+      "text": "men say things they regret."
+    },
+    {
+      "start": 14.89,
+      "end": 16.925,
+      "text": "Number two, speak less and"
+    },
+    {
+      "start": 16.955,
+      "end": 19.449,
+      "text": "listen more. A calm man who uses"
+    },
+    {
+      "start": 19.479,
+      "end": 21.974,
+      "text": "few words carries more weight in"
+    },
+    {
+      "start": 22.004,
+      "end": 22.662,
+      "text": "any room."
+    },
+    {
+      "start": 23.042,
+      "end": 25.131,
+      "text": "Number three, build discipline"
+    },
+    {
+      "start": 25.161,
+      "end": 27.386,
+      "text": "every day. Train your body, wake"
+    },
+    {
+      "start": 27.416,
+      "end": 29.436,
+      "text": "up early, and finish what you"
+    },
+    {
+      "start": 29.466,
+      "end": 31.486,
+      "text": "start, especially when you do"
+    },
+    {
+      "start": 31.516,
+      "end": 32.648,
+      "text": "not feel like it."
+    },
+    {
+      "start": 33.028,
+      "end": 35.138,
+      "text": "Number four, become competent."
+    },
+    {
+      "start": 35.168,
+      "end": 37.348,
+      "text": "Learn a valuable skill and earn"
+    },
+    {
+      "start": 37.378,
+      "end": 39.626,
+      "text": "your own money. Confidence built"
+    },
+    {
+      "start": 39.656,
+      "end": 41.628,
+      "text": "on real ability can never be"
+    },
+    {
+      "start": 41.658,
+      "end": 42.042,
+      "text": "faked."
+    },
+    {
+      "start": 42.422,
+      "end": 44.318,
+      "text": "Number five, set strong"
+    },
+    {
+      "start": 44.348,
+      "end": 46.966,
+      "text": "boundaries. Say no without fear,"
+    },
+    {
+      "start": 46.996,
+      "end": 49.533,
+      "text": "and never chase approval or beg"
+    },
+    {
+      "start": 49.563,
+      "end": 50.496,
+      "text": "for respect."
+    },
+    {
+      "start": 50.876,
+      "end": 53.226,
+      "text": "Number six, carry yourself like"
+    },
+    {
+      "start": 53.256,
+      "end": 55.68,
+      "text": "a king. Straight posture, steady"
+    },
+    {
+      "start": 55.71,
+      "end": 57.911,
+      "text": "eye contact, clean dress, and"
+    },
+    {
+      "start": 57.941,
+      "end": 59.844,
+      "text": "slow, confident movements."
+    },
+    {
+      "start": 60.224,
+      "end": 62.33,
+      "text": "Remember, power is not about"
+    },
+    {
+      "start": 62.36,
+      "end": 64.613,
+      "text": "dominating others. It is about"
+    },
+    {
+      "start": 64.643,
+      "end": 66.602,
+      "text": "mastering yourself. Master"
+    },
+    {
+      "start": 66.632,
+      "end": 68.737,
+      "text": "yourself, and the world will"
+    },
+    {
+      "start": 68.767,
+      "end": 69.621,
+      "text": "respect you."
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1-shot",
+      "start": 0.0,
+      "end": 6.181,
+      "portrait": {
+        "intent": "Hook: confident figure centered under the big heading, above the caption band.",
+        "regions": [
+          {
+            "id": "s1-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s1-heading",
+              "s1-heading-line",
+              "s1-subline",
+              "s1-hero",
+              "s1-bulb"
+            ],
+            "region": {
+              "x": 80,
+              "y": 200,
+              "w": 1040,
+              "h": 1460
+            },
+            "intent": "Keep the full confident figure and bulb inside the phone-safe picture area."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s1-heading",
+          "type": "text",
+          "text": "A POWERFUL MAN",
+          "x": 90,
+          "y": 230,
+          "w": 1020,
+          "size": 86,
+          "bold": true
+        },
+        {
+          "id": "s1-heading-line",
+          "type": "underline",
+          "x": 95,
+          "y": 345,
+          "w": 520,
+          "keys": [
+            {
+              "t": 0.309,
+              "progress": 0
+            },
+            {
+              "t": 1.36,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s1-subline",
+          "type": "text",
+          "text": "is calm, not loud.",
+          "x": 90,
+          "y": 385,
+          "w": 1000,
+          "size": 52
+        },
+        {
+          "id": "s1-hero",
+          "type": "image",
+          "path": "assets-custom/confident-arms-crossed-cut.png",
+          "x": 380,
+          "y": 600,
+          "w": 520,
+          "motion": {
+            "role": "actor",
+            "reason": "Confident figure settles into a steady stance as the hook lands"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 355,
+              "y": 618,
+              "w": 520,
+              "alpha": 0
+            },
+            {
+              "t": 0.718,
+              "x": 380,
+              "y": 600,
+              "w": 520,
+              "alpha": 1
+            },
+            {
+              "t": 2.691,
+              "x": 405,
+              "y": 586,
+              "w": 520
+            },
+            {
+              "t": 4.486,
+              "x": 368,
+              "y": 608,
+              "w": 520
+            },
+            {
+              "t": 5.861,
+              "x": 380,
+              "y": 600,
+              "w": 520
+            }
+          ]
+        },
+        {
+          "id": "s1-bulb",
+          "type": "image",
+          "path": "@b1/idea-bulb-crayon.png",
+          "x": 900,
+          "y": 1180,
+          "w": 200,
+          "motion": {
+            "role": "prop",
+            "reason": "Idea bulb rises beside the figure to mark the lesson"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 875,
+              "y": 1198,
+              "w": 200,
+              "alpha": 0
+            },
+            {
+              "t": 0.718,
+              "x": 900,
+              "y": 1180,
+              "w": 200,
+              "alpha": 1
+            },
+            {
+              "t": 2.691,
+              "x": 925,
+              "y": 1166,
+              "w": 200
+            },
+            {
+              "t": 4.486,
+              "x": 888,
+              "y": 1188,
+              "w": 200
+            },
+            {
+              "t": 5.861,
+              "x": 900,
+              "y": 1180,
+              "w": 200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-shot",
+      "start": 6.181,
+      "end": 14.89,
+      "portrait": {
+        "intent": "Calm pause gesture is the focal action; the shouting inset fades as control replaces reaction.",
+        "regions": [
+          {
+            "id": "s2-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s2-heading",
+              "s2-heading-line",
+              "s2-subline",
+              "s2-hero",
+              "s2-old-reaction",
+              "s2-arrow"
+            ],
+            "region": {
+              "x": 80,
+              "y": 200,
+              "w": 1040,
+              "h": 1460
+            },
+            "intent": "Frame the pause hand, figure and fading shouting inset within the safe picture area."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s2-heading",
+          "type": "text",
+          "text": "CONTROL YOUR EMOTIONS",
+          "x": 90,
+          "y": 230,
+          "w": 1020,
+          "size": 86,
+          "bold": true
+        },
+        {
+          "id": "s2-heading-line",
+          "type": "underline",
+          "x": 95,
+          "y": 345,
+          "w": 520,
+          "keys": [
+            {
+              "t": 0.435,
+              "progress": 0
+            },
+            {
+              "t": 1.916,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s2-subline",
+          "type": "text",
+          "text": "Pause before you react.",
+          "x": 90,
+          "y": 385,
+          "w": 1000,
+          "size": 52
+        },
+        {
+          "id": "s2-hero",
+          "type": "image",
+          "path": "assets-custom/calm-pause-cut.png",
+          "x": 440,
+          "y": 600,
+          "w": 400,
+          "motion": {
+            "role": "actor",
+            "reason": "Calm figure raises a pause hand and holds steady"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 415,
+              "y": 618,
+              "w": 400,
+              "alpha": 0
+            },
+            {
+              "t": 1.045,
+              "x": 440,
+              "y": 600,
+              "w": 400,
+              "alpha": 1
+            },
+            {
+              "t": 3.919,
+              "x": 465,
+              "y": 586,
+              "w": 400
+            },
+            {
+              "t": 6.532,
+              "x": 428,
+              "y": 608,
+              "w": 400
+            },
+            {
+              "t": 8.535,
+              "x": 440,
+              "y": 600,
+              "w": 400
+            }
+          ]
+        },
+        {
+          "id": "s2-old-reaction",
+          "type": "pose",
+          "pose": 0,
+          "x": 760,
+          "y": 1020,
+          "w": 280,
+          "motion": {
+            "role": "actor",
+            "reason": "Shouting inset shows the old uncontrolled reaction fading away"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 760,
+              "y": 1020,
+              "alpha": 1
+            },
+            {
+              "t": 2.613,
+              "x": 780,
+              "y": 1040,
+              "alpha": 0.85
+            },
+            {
+              "t": 4.79,
+              "x": 800,
+              "y": 1060,
+              "alpha": 0
+            }
+          ],
+          "to": 5.226
+        },
+        {
+          "id": "s2-arrow",
+          "type": "arrow",
+          "x": 700,
+          "y": 980,
+          "w": 230,
+          "keys": [
+            {
+              "t": 3.048,
+              "progress": 0
+            },
+            {
+              "t": 4.79,
+              "progress": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3-shot",
+      "start": 14.89,
+      "end": 23.042,
+      "portrait": {
+        "intent": "Listening figure centered below the heading with the note prop joining late.",
+        "regions": [
+          {
+            "id": "s3-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s3-heading",
+              "s3-heading-line",
+              "s3-subline",
+              "s3-listener",
+              "s3-note"
+            ],
+            "region": {
+              "x": 80,
+              "y": 200,
+              "w": 1040,
+              "h": 1460
+            },
+            "intent": "Keep the listener and note prop fully visible above the caption band."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s3-heading",
+          "type": "text",
+          "text": "SPEAK LESS. LISTEN MORE.",
+          "x": 90,
+          "y": 230,
+          "w": 1020,
+          "size": 86,
+          "bold": true
+        },
+        {
+          "id": "s3-heading-line",
+          "type": "underline",
+          "x": 95,
+          "y": 345,
+          "w": 520,
+          "keys": [
+            {
+              "t": 0.408,
+              "progress": 0
+            },
+            {
+              "t": 1.793,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s3-subline",
+          "type": "text",
+          "text": "Few words. More weight.",
+          "x": 90,
+          "y": 385,
+          "w": 1000,
+          "size": 52
+        },
+        {
+          "id": "s3-listener",
+          "type": "image",
+          "path": "assets-custom/sitting-thinking-cut.png",
+          "x": 105,
+          "y": 780,
+          "w": 990,
+          "motion": {
+            "role": "actor",
+            "reason": "Thinking listener holds a calm attentive pose with gentle sway"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 80,
+              "y": 798,
+              "w": 990,
+              "alpha": 0
+            },
+            {
+              "t": 0.978,
+              "x": 105,
+              "y": 780,
+              "w": 990,
+              "alpha": 1
+            },
+            {
+              "t": 3.668,
+              "x": 130,
+              "y": 766,
+              "w": 990
+            },
+            {
+              "t": 6.114,
+              "x": 93,
+              "y": 788,
+              "w": 990
+            },
+            {
+              "t": 7.989,
+              "x": 105,
+              "y": 780,
+              "w": 990
+            }
+          ]
+        },
+        {
+          "id": "s3-note",
+          "type": "image",
+          "path": "@b1/idea-note-crayon.png",
+          "x": 880,
+          "y": 1180,
+          "w": 220,
+          "motion": {
+            "role": "prop",
+            "reason": "Note prop appears as the listening point settles"
+          },
+          "keys": [
+            {
+              "t": 2.446,
+              "x": 880,
+              "y": 1240,
+              "alpha": 0
+            },
+            {
+              "t": 4.076,
+              "x": 880,
+              "y": 1180,
+              "alpha": 1
+            },
+            {
+              "t": 7.989,
+              "x": 870,
+              "y": 1170,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-shot",
+      "start": 23.042,
+      "end": 33.028,
+      "portrait": {
+        "intent": "Push-up training figure spans the width below the heading with a calendar prop.",
+        "regions": [
+          {
+            "id": "s4-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s4-heading",
+              "s4-heading-line",
+              "s4-subline",
+              "s4-training",
+              "s4-calendar"
+            ],
+            "region": {
+              "x": 80,
+              "y": 200,
+              "w": 1040,
+              "h": 1460
+            },
+            "intent": "Keep the whole training figure and calendar inside the safe picture area."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s4-heading",
+          "type": "text",
+          "text": "DISCIPLINE EVERY DAY",
+          "x": 90,
+          "y": 230,
+          "w": 1020,
+          "size": 86,
+          "bold": true
+        },
+        {
+          "id": "s4-heading-line",
+          "type": "underline",
+          "x": 95,
+          "y": 345,
+          "w": 520,
+          "keys": [
+            {
+              "t": 0.499,
+              "progress": 0
+            },
+            {
+              "t": 2.197,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s4-subline",
+          "type": "text",
+          "text": "Train. Wake early. Finish.",
+          "x": 90,
+          "y": 385,
+          "w": 1000,
+          "size": 52
+        },
+        {
+          "id": "s4-training",
+          "type": "image",
+          "path": "assets-custom/training-pushup-cut.png",
+          "x": 150,
+          "y": 900,
+          "w": 960,
+          "motion": {
+            "role": "actor",
+            "reason": "Figure does repeated push-ups showing daily training discipline"
+          },
+          "keys": [
+            {
+              "t": 0.15,
+              "x": 150,
+              "y": 900,
+              "w": 960
+            },
+            {
+              "t": 1.0,
+              "x": 150,
+              "y": 942,
+              "w": 960
+            },
+            {
+              "t": 1.85,
+              "x": 150,
+              "y": 900,
+              "w": 960
+            },
+            {
+              "t": 2.7,
+              "x": 150,
+              "y": 942,
+              "w": 960
+            },
+            {
+              "t": 3.55,
+              "x": 150,
+              "y": 900,
+              "w": 960
+            },
+            {
+              "t": 4.4,
+              "x": 150,
+              "y": 942,
+              "w": 960
+            },
+            {
+              "t": 5.25,
+              "x": 150,
+              "y": 900,
+              "w": 960
+            },
+            {
+              "t": 6.1,
+              "x": 150,
+              "y": 942,
+              "w": 960
+            },
+            {
+              "t": 6.95,
+              "x": 150,
+              "y": 900,
+              "w": 960
+            },
+            {
+              "t": 7.8,
+              "x": 150,
+              "y": 942,
+              "w": 960
+            },
+            {
+              "t": 8.65,
+              "x": 150,
+              "y": 900,
+              "w": 960
+            },
+            {
+              "t": 9.5,
+              "x": 150,
+              "y": 942,
+              "w": 960
+            },
+            {
+              "t": 9.836,
+              "x": 150,
+              "y": 900,
+              "w": 960
+            }
+          ]
+        },
+        {
+          "id": "s4-calendar",
+          "type": "image",
+          "path": "@b1/calendar-crayon.png",
+          "x": 880,
+          "y": 1180,
+          "w": 240,
+          "motion": {
+            "role": "prop",
+            "reason": "Calendar prop marks the every-day habit"
+          },
+          "keys": [
+            {
+              "t": 4.494,
+              "x": 880,
+              "y": 1250,
+              "alpha": 0
+            },
+            {
+              "t": 6.491,
+              "x": 880,
+              "y": 1180,
+              "alpha": 1
+            },
+            {
+              "t": 9.787,
+              "x": 870,
+              "y": 1170,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-shot",
+      "start": 33.028,
+      "end": 42.422,
+      "portrait": {
+        "intent": "Thinking figure looks toward the rising bulb; arrow links person to competence.",
+        "regions": [
+          {
+            "id": "s5-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s5-heading",
+              "s5-heading-line",
+              "s5-subline",
+              "s5-thinker",
+              "s5-bulb"
+            ],
+            "region": {
+              "x": 80,
+              "y": 200,
+              "w": 1040,
+              "h": 1460
+            },
+            "intent": "Frame figure, arrow and bulb together above the caption band."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s5-heading",
+          "type": "text",
+          "text": "BECOME COMPETENT",
+          "x": 90,
+          "y": 230,
+          "w": 1020,
+          "size": 86,
+          "bold": true
+        },
+        {
+          "id": "s5-heading-line",
+          "type": "underline",
+          "x": 95,
+          "y": 345,
+          "w": 520,
+          "keys": [
+            {
+              "t": 0.47,
+              "progress": 0
+            },
+            {
+              "t": 2.067,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s5-subline",
+          "type": "text",
+          "text": "Real skill. Real confidence.",
+          "x": 90,
+          "y": 385,
+          "w": 1000,
+          "size": 52
+        },
+        {
+          "id": "s5-thinker",
+          "type": "image",
+          "path": "assets-custom/sitting-thinking-cut.png",
+          "x": 110,
+          "y": 880,
+          "w": 900,
+          "motion": {
+            "role": "actor",
+            "reason": "Thinking figure leans toward the idea as skill becomes confidence"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 85,
+              "y": 898,
+              "w": 900,
+              "alpha": 0
+            },
+            {
+              "t": 1.127,
+              "x": 110,
+              "y": 880,
+              "w": 900,
+              "alpha": 1
+            },
+            {
+              "t": 4.227,
+              "x": 135,
+              "y": 866,
+              "w": 900
+            },
+            {
+              "t": 7.046,
+              "x": 98,
+              "y": 888,
+              "w": 900
+            },
+            {
+              "t": 9.206,
+              "x": 110,
+              "y": 880,
+              "w": 900
+            }
+          ]
+        },
+        {
+          "id": "s5-bulb",
+          "type": "image",
+          "path": "@b1/idea-bulb-crayon.png",
+          "x": 830,
+          "y": 1080,
+          "w": 240,
+          "motion": {
+            "role": "prop",
+            "reason": "Bulb rises and brightens as competence grows"
+          },
+          "keys": [
+            {
+              "t": 2.349,
+              "x": 830,
+              "y": 1200,
+              "alpha": 0
+            },
+            {
+              "t": 4.697,
+              "x": 830,
+              "y": 1080,
+              "alpha": 1
+            },
+            {
+              "t": 9.206,
+              "x": 820,
+              "y": 1060,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6-shot",
+      "start": 42.422,
+      "end": 50.876,
+      "portrait": {
+        "intent": "Boundary line draws in and the word NO appears while the panicked figure fades back.",
+        "regions": [
+          {
+            "id": "s6-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s6-heading",
+              "s6-heading-line",
+              "s6-subline",
+              "s6-old-self",
+              "s6-barrier",
+              "s6-no"
+            ],
+            "region": {
+              "x": 80,
+              "y": 200,
+              "w": 1040,
+              "h": 1460
+            },
+            "intent": "Keep barrier line, NO text and fading figure inside the safe picture area."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s6-heading",
+          "type": "text",
+          "text": "SET BOUNDARIES",
+          "x": 90,
+          "y": 230,
+          "w": 1020,
+          "size": 86,
+          "bold": true
+        },
+        {
+          "id": "s6-heading-line",
+          "type": "underline",
+          "x": 95,
+          "y": 345,
+          "w": 520,
+          "keys": [
+            {
+              "t": 0.423,
+              "progress": 0
+            },
+            {
+              "t": 1.86,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s6-subline",
+          "type": "text",
+          "text": "Say no without fear.",
+          "x": 90,
+          "y": 385,
+          "w": 1000,
+          "size": 52
+        },
+        {
+          "id": "s6-old-self",
+          "type": "pose",
+          "pose": 1,
+          "x": 310,
+          "y": 620,
+          "w": 620,
+          "motion": {
+            "role": "actor",
+            "reason": "Panicked old self shrinks and fades behind the new boundary"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 310,
+              "y": 620,
+              "w": 620,
+              "alpha": 1
+            },
+            {
+              "t": 4.227,
+              "x": 350,
+              "y": 660,
+              "w": 540,
+              "alpha": 0.7
+            },
+            {
+              "t": 8.031,
+              "x": 390,
+              "y": 700,
+              "w": 470,
+              "alpha": 0.3
+            }
+          ]
+        },
+        {
+          "id": "s6-barrier",
+          "type": "line",
+          "points": [
+            [
+              0,
+              300
+            ],
+            [
+              170,
+              150
+            ],
+            [
+              340,
+              0
+            ]
+          ],
+          "x": 760,
+          "y": 820,
+          "lineWidth": 7,
+          "keys": [
+            {
+              "t": 2.536,
+              "progress": 0
+            },
+            {
+              "t": 4.65,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s6-no",
+          "type": "text",
+          "text": "NO.",
+          "x": 820,
+          "y": 640,
+          "w": 260,
+          "size": 130,
+          "bold": true,
+          "keys": [
+            {
+              "t": 4.227,
+              "alpha": 0,
+              "y": 680
+            },
+            {
+              "t": 5.749,
+              "alpha": 1,
+              "y": 640
+            },
+            {
+              "t": 8.285,
+              "alpha": 1,
+              "y": 630
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7-shot",
+      "start": 50.876,
+      "end": 60.224,
+      "portrait": {
+        "intent": "Walking figure crosses the stage under the heading, showing posture and presence.",
+        "regions": [
+          {
+            "id": "s7-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s7-heading",
+              "s7-heading-line",
+              "s7-subline",
+              "s7-walker"
+            ],
+            "region": {
+              "x": 80,
+              "y": 200,
+              "w": 1040,
+              "h": 1460
+            },
+            "intent": "Keep the complete walking figure inside the safe area for the whole crossing."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s7-heading",
+          "type": "text",
+          "text": "LIKE A KING",
+          "x": 90,
+          "y": 230,
+          "w": 1020,
+          "size": 86,
+          "bold": true
+        },
+        {
+          "id": "s7-heading-line",
+          "type": "underline",
+          "x": 95,
+          "y": 345,
+          "w": 520,
+          "keys": [
+            {
+              "t": 0.467,
+              "progress": 0
+            },
+            {
+              "t": 2.057,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s7-subline",
+          "type": "text",
+          "text": "Posture. Eyes. Presence.",
+          "x": 90,
+          "y": 385,
+          "w": 1000,
+          "size": 52
+        },
+        {
+          "id": "s7-walker",
+          "type": "image",
+          "path": "assets-custom/confident-walk-cut.png",
+          "x": 170,
+          "y": 720,
+          "w": 440,
+          "motion": {
+            "role": "actor",
+            "reason": "Confident figure walks across with upright king-like posture"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 170,
+              "y": 720,
+              "alpha": 0
+            },
+            {
+              "t": 0.935,
+              "x": 200,
+              "y": 712,
+              "alpha": 1
+            },
+            {
+              "t": 3.272,
+              "x": 330,
+              "y": 728
+            },
+            {
+              "t": 5.609,
+              "x": 470,
+              "y": 712
+            },
+            {
+              "t": 7.946,
+              "x": 600,
+              "y": 724
+            },
+            {
+              "t": 9.161,
+              "x": 660,
+              "y": 718
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8-shot",
+      "start": 60.224,
+      "end": 70.251,
+      "portrait": {
+        "intent": "Closing returns to the confident figure with the final call to action below.",
+        "regions": [
+          {
+            "id": "s8-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s8-heading",
+              "s8-heading-line",
+              "s8-subline",
+              "s8-hero",
+              "s8-start"
+            ],
+            "region": {
+              "x": 80,
+              "y": 200,
+              "w": 1040,
+              "h": 1460
+            },
+            "intent": "Keep closing figure and START TODAY text readable above the caption band."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s8-heading",
+          "type": "text",
+          "text": "MASTER YOURSELF",
+          "x": 90,
+          "y": 230,
+          "w": 1020,
+          "size": 86,
+          "bold": true
+        },
+        {
+          "id": "s8-heading-line",
+          "type": "underline",
+          "x": 95,
+          "y": 345,
+          "w": 520,
+          "keys": [
+            {
+              "t": 0.501,
+              "progress": 0
+            },
+            {
+              "t": 2.206,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s8-subline",
+          "type": "text",
+          "text": "Master yourself. Earn respect.",
+          "x": 90,
+          "y": 385,
+          "w": 1000,
+          "size": 52
+        },
+        {
+          "id": "s8-hero",
+          "type": "image",
+          "path": "assets-custom/confident-arms-crossed-cut.png",
+          "x": 380,
+          "y": 620,
+          "w": 520,
+          "motion": {
+            "role": "actor",
+            "reason": "Confident figure returns and settles for the closing lesson"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 380,
+              "y": 640,
+              "alpha": 0
+            },
+            {
+              "t": 1.805,
+              "x": 380,
+              "y": 620,
+              "alpha": 1
+            },
+            {
+              "t": 6.016,
+              "x": 370,
+              "y": 608
+            },
+            {
+              "t": 9.827,
+              "x": 380,
+              "y": 618
+            }
+          ]
+        },
+        {
+          "id": "s8-start",
+          "type": "text",
+          "text": "START TODAY.",
+          "x": 90,
+          "y": 1320,
+          "w": 700,
+          "size": 72,
+          "bold": true,
+          "keys": [
+            {
+              "t": 5.515,
+              "alpha": 0,
+              "y": 1360
+            },
+            {
+              "t": 7.52,
+              "alpha": 1,
+              "y": 1320
+            },
+            {
+              "t": 9.827,
+              "alpha": 1,
+              "y": 1315
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "time": 0.3,
+      "kind": "pop",
+      "gain": 0.02
+    },
+    {
+      "time": 6.481,
+      "kind": "pop",
+      "gain": 0.02
+    },
+    {
+      "time": 15.19,
+      "kind": "pop",
+      "gain": 0.02
+    },
+    {
+      "time": 23.342,
+      "kind": "pop",
+      "gain": 0.02
+    },
+    {
+      "time": 33.328,
+      "kind": "pop",
+      "gain": 0.02
+    },
+    {
+      "time": 42.722,
+      "kind": "pop",
+      "gain": 0.02
+    },
+    {
+      "time": 51.176,
+      "kind": "pop",
+      "gain": 0.02
+    },
+    {
+      "time": 60.524,
+      "kind": "pop",
+      "gain": 0.02
+    },
+    {
+      "time": 69.551,
+      "kind": "tap",
+      "gain": 0.025
+    }
+  ],
+  "ambience": [
+    {
+      "path": "../../.agents/skills/directing-stickman-videos/assets/b-audio-library/audio/music/bgm-decisions.mp3",
+      "start": 0,
+      "end": 70.25,
+      "gain": 0.06
+    }
+  ],
+  "reference_review": {
+    "author_id": "arena-agent",
+    "capability": {
+      "mode": "limited",
+      "environment": "Arena sandbox; Node 22; ffmpeg via imageio-ffmpeg (.tools/bin); ffprobe shim (.tools/bin/ffprobe); TTS via Arena voice-00",
+      "limitations": [
+        {
+          "capability": "Real ffprobe binary for frame-accurate media probing",
+          "observed": "Sandbox has no ffprobe and GitHub release downloads are blocked; doctor initially reported ffprobe false, so a shim in .tools/bin/ffprobe parses ffmpeg -i output and showinfo timestamps",
+          "impact": "Durations use centisecond precision from ffmpeg -i text; frame counts and cadence are verified through the shim, which may differ from a real ffprobe build"
+        },
+        {
+          "capability": "Story-specific B1 character artwork at Ryan V4 sample quality",
+          "observed": "Bundled three-pose atlas is a demo fixture of bust crops; key shots use generated full-body stickman art and atlas poses are reused only where semantically apt (panic old-self)",
+          "impact": "Candidate is a disclosed limited best effort, not sample-equivalent; drawing/acting polish remains below the approved Ryan V4 baseline"
+        },
+        {
+          "capability": "Independent human sample-effect review before full production",
+          "observed": "Author agent inspected extracted frames and audio levels; no independent reviewer has watched the preview yet in this sandbox",
+          "impact": "Preview approval and full render wait for the user's own review of preview.mp4; equivalence stays not_sample_equivalent until then"
+        }
+      ]
+    }
+  }
+}

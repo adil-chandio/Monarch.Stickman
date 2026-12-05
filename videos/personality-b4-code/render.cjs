@@ -1,0 +1,9 @@
+'use strict';
+// Visuals: vector SVG only. Sound: original narration plus synthesized low ambient bed.
+const fs=require('fs'),path=require('path'),{spawn}=require('child_process'),sharp=require('sharp'),{frame}=require('./scene.cjs');
+const out=path.resolve(process.argv[2]||path.join(__dirname,'output','b4-code-test.mp4'));
+const voice=path.resolve(__dirname,'../powerful-personality-b5/scene/audio/voice.wav');
+const ffmpeg=process.env.FFMPEG||'ffmpeg',fps=30,frames=318;fs.mkdirSync(path.dirname(out),{recursive:true});
+const args=['-y','-loglevel','warning','-f','image2pipe','-framerate','30','-vcodec','png','-i','pipe:0','-i',voice,'-f','lavfi','-i','anoisesrc=color=pink:amplitude=0.08:sample_rate=48000','-f','lavfi','-i','sine=frequency=54:sample_rate=48000','-filter_complex','[1:a]volume=1.0[voice];[2:a]lowpass=f=360,volume=0.11,afade=t=out:st=10:d=0.6[air];[3:a]volume=0.07,afade=t=in:st=0:d=1,afade=t=out:st=10:d=0.6[rumble];[voice][air][rumble]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.9[a]','-map','0:v','-map','[a]','-frames:v',String(frames),'-t','10.6','-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart',out];
+const child=spawn(ffmpeg,args,{stdio:['pipe','inherit','inherit']});let failed;child.on('error',e=>failed=e);child.stdin.on('error',e=>failed=e);
+(async()=>{try{for(let i=0;i<frames;i++){if(failed)throw failed;const png=await sharp(Buffer.from(frame(i/fps))).png().toBuffer();if(!child.stdin.write(png))await new Promise((ok,bad)=>{child.stdin.once('drain',ok);child.stdin.once('error',bad)});if(i%60===0)console.log(`frame ${i}/${frames}`)}child.stdin.end()}catch(e){console.error(e);child.kill();process.exitCode=1}})();child.on('close',code=>{if(code!==0){console.error('ffmpeg exit',code);process.exitCode=1}else console.log('Wrote',out)});

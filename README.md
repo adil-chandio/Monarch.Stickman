@@ -24,6 +24,25 @@ Every single Law (`Law 1` to `Law 48`, plus the Book Preface and Grand Finale) i
 
 ---
 
+## 🎬 Law 1 Video — B5 Portrait Short (9:16 Urdnglish)
+
+A finished vertical avatar-explainer film for **Law 1 · Never Outshine the Master**,
+built from this repository's existing approved Urdnglish narration.
+
+- **Watch:** `video_law1_b5/delivery/law1-never-outshine-b5-9x16.mp4` — 1080×1920, 30 fps, 61.04 s, H.264 + AAC
+- **How it was made:** `video_law1_b5/PRODUCTION-NOTE.md` — reused vs. newly authored, gate results, and the honest scope of review
+- **Source project:** `video_law1_b5/` (stage, renderer, captions atlas, score, mix, production manifest)
+
+Story beats: warning → the law stated → France 1661 → the palace → TOO ROYAL →
+the King's smile turns to jealousy → arrest and jail → the law restated →
+credit the master → the insult outlives the success → LAW ONE close.
+
+> The film follows the approved recording's full 61 s. The original ask mentioned a
+> 30–45 s target; hitting that would require a separately approved shortened narration,
+> not a cut-down edit of the existing one.
+
+---
+
 ## 🛠️ Workflow: How to Re-Compile Audio
 
 ```bash

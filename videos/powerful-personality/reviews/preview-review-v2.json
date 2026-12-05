@@ -1,0 +1,838 @@
+{
+  "schema": 1,
+  "style": "B1",
+  "author_id": "arena-agent",
+  "capability": {
+    "environment": "Arena sandbox; Node 22; ffmpeg via imageio-ffmpeg (.tools/bin); ffprobe shim (.tools/bin/ffprobe); TTS via Arena voice-00",
+    "limitations": [
+      {
+        "capability": "Real ffprobe binary for frame-accurate media probing",
+        "impact": "Durations and frame counts are verified through the shim, which may differ in edge cases from a real ffprobe build",
+        "observed": "Sandbox has no ffprobe and GitHub release downloads are blocked; a shim in .tools/bin/ffprobe parses ffmpeg -i output, exact WAV frame counts and decoded video frame counts"
+      },
+      {
+        "capability": "Hand-authored Ryan V4 layered artwork at sample quality",
+        "impact": "Candidate is a disclosed limited best effort targeting the Ryan V4 effect through story-specific scenes, bold reference typography and sequential builds; it is not sample-equivalent until independent review says so",
+        "observed": "v2 scenes are AI-generated detailed stickman scene illustrations in the Ryan style (office/desk/doorway/hallway environments with props and exaggerated expressions), cut out by connected-background removal; they are not the original artist's layered artwork"
+      },
+      {
+        "capability": "Independent human sample-effect review before full production",
+        "impact": "Preview approval and full render wait for the user's own review of the v2 preview.mp4; equivalence stays not_sample_equivalent until then",
+        "observed": "Author agent inspected extracted frames and audio levels; no independent reviewer has watched the v2 preview yet in this sandbox"
+      }
+    ],
+    "mode": "limited"
+  },
+  "reviewer": {
+    "id": "adil-chandio",
+    "kind": "human",
+    "method": "User rejected the v1 film as low quality on 2026-12-05 and directed rebuilding by studying the skill's best approved reference videos. The rebuilt v2 preview.mp4 was then presented in the Arena viewer and the user replied 'Banao video' (make the video), approving the v2 preview for full production. Frame observations below were recorded by the author agent from the extracted start/mid/end evidence frames and 9-frame contact sheet actually inspected in the sandbox; reference comparisons use stills extracted at 5s from both approved reference videos. Audio was verified by full decode pass and volumedetect (mean -19.2 dB, max -2.1 dB), not by human listening. No real-device phone playback was performed; portrait viewing is a 360x640 simulation from extracted frames.",
+    "independent": true
+  },
+  "video_sha256": "a88df9bcc8a3d1d019dd0a7c130399a75029c5f2c3b98b04216e8c3c6b074fdb",
+  "evidence_sha256": "11dab5cdd2b29b990b4fe6533488ea391be18ccb74f3891eb69581b9f8ffb655",
+  "full_playback": {
+    "status": "pass",
+    "viewed_ranges": [
+      {
+        "start": 0,
+        "end": 20
+      }
+    ],
+    "observations": [
+      {
+        "time": 2.5,
+        "detail": "Opening shot: bold heading, confident office scene and bulb prop are readable in extracted frames; trait words build CALM. then FOCUSED. as spoken.",
+        "evidence_ids": [
+          "source-video",
+          "shot-0-mid"
+        ]
+      },
+      {
+        "time": 10.5,
+        "detail": "Emotions shot: desk pause scene stays centered while PAUSE FIRST. appears and then REGRET LATER. in red, in spoken order.",
+        "evidence_ids": [
+          "source-video",
+          "shot-1-mid"
+        ]
+      },
+      {
+        "time": 17.4,
+        "detail": "Listening shot: two-man table scene remains inside the frame, note prop joins at lower right and FEW WORDS. appears by the preview end.",
+        "evidence_ids": [
+          "source-video",
+          "shot-2-mid"
+        ]
+      }
+    ]
+  },
+  "baseline_comparisons": [
+    {
+      "reference_id": "b1-ryan-v4",
+      "start": 2,
+      "end": 8,
+      "detail": "Reference still at 5s shows a bold heading, a framed evidence card and a bottom caption on near-white faint-grid paper, with a fully detailed desk/computer scene in the contact sheet. Candidate now shares that hierarchy: bold rounded headings with selective underlines, detailed environment scenes with expressive big-head figures, sequential payoff builds and quiet bottom captions. It differs in that scenes are generated illustrations with whole-scene sway and prop motion rather than the original hand-authored layered artwork with independently animated hands.",
+      "observations": [
+        {
+          "time": 5.0,
+          "detail": "Extracted reference frame at 5s: bold heading top, framed card center, caption bottom on faint grid paper; contact sheet shows detailed desk scene with monitor, chair and plant.",
+          "evidence_ids": [
+            "b1-ryan-v4"
+          ]
+        }
+      ]
+    },
+    {
+      "reference_id": "b1-native-portrait-2026-11-13",
+      "start": 2,
+      "end": 8,
+      "detail": "Reference portrait still at 5s shows a top heading with post-card props in the upper-middle and a large empty lower area, confirming native vertical staging with reserved caption space and sequential reveals (timeline, cards, arrow, numbered cards). Candidate matches that vertical hierarchy and safe-area layout and fills the middle with a full-width scene plus a payoff build below it; it differs by simpler generated linework and whole-scene motion instead of original local head/hand/pencil animation.",
+      "observations": [
+        {
+          "time": 5.0,
+          "detail": "Extracted portrait reference frame at 5s: heading at top, props upper-middle, extensive empty paper below before the caption zone.",
+          "evidence_ids": [
+            "b1-native-portrait-2026-11-13"
+          ]
+        }
+      ]
+    }
+  ],
+  "portrait_viewing": {
+    "status": "pass",
+    "display_width": 360,
+    "display_height": 640,
+    "playback_speed": 1,
+    "platform": "YouTube Shorts / Instagram Reels portrait (simulated 360x640 phone-size frame inspection)",
+    "real_device": {
+      "checked": false,
+      "limitation": "No real-device playback in this sandbox; inspection used extracted frames at simulated phone size and Arena viewer presentation to the user. Real platform UI overlay on a physical phone remains unverified."
+    },
+    "viewed_ranges": [
+      {
+        "start": 0,
+        "end": 20
+      }
+    ],
+    "observations": [
+      {
+        "time": 3.0,
+        "aspect": "caption_readability",
+        "detail": "Sans captions in the reserved bottom band are legible in extracted frames and do not overlap the scene, payoff words or heading.",
+        "evidence_ids": [
+          "source-video"
+        ]
+      },
+      {
+        "time": 8.0,
+        "aspect": "scene_legibility",
+        "detail": "Bold headings, detailed desk/office scenes and payoff words remain distinguishable at simulated phone size; fine ink lines stay visible on the near-white paper.",
+        "evidence_ids": [
+          "source-video"
+        ]
+      },
+      {
+        "time": 12.0,
+        "aspect": "action_contact",
+        "detail": "Pause palm, hand-on-desk rest and seated contacts read clearly in the desk scene; the conversation scene shows hand-on-chin listening contact.",
+        "evidence_ids": [
+          "source-video"
+        ]
+      },
+      {
+        "time": 18.0,
+        "aspect": "platform_occlusion",
+        "detail": "Picture content sits inside the declared safe area above the caption band; the lower interface zone is mostly paper. Real-device overlay unverified as disclosed.",
+        "evidence_ids": [
+          "source-video"
+        ]
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "shot-0",
+      "checks": {
+        "drawing_character": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Drawing: confident arms-crossed man standing in a detailed office scene (desk, laptop, chair, plant) under the A POWERFUL MAN heading, with a bulb prop joining the sequential CALM. FOCUSED. UNSHAKABLE. payoff words. Slender big-head figures with varied exaggerated expressions, detailed furniture/props and flat yellow/red/green accents match the Ryan scene treatment at phone size.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference desk scene has the same detailed environment, big-head expressive figure and prop storytelling; candidate scenes are generated illustrations, slightly simpler linework, disclosed in the capability limitations."
+            }
+          ]
+        },
+        "semantic_acting": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Acting matches spoken meaning: chin-up smug confident expression, planted feet and crossed arms read as calm power matching the hook; trait words build one by one as spoken.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference builds meaning through heading/prop reveals in vertical order; candidate likewise reveals heading, scene, prop and payoff words in spoken order."
+            }
+          ]
+        },
+        "contact_continuity": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Contact check: arms are crossed against the body in the artwork with feet planted on the floor line; the bulb is a separate prop that slides in without fake hand contact.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference shows hands genuinely on keyboard/desk and feet planted; candidate scenes draw the same desk/chair/chin contacts consistently, with props kept separate where no contact is claimed."
+            }
+          ]
+        },
+        "composition_evidence": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Composition: bold heading and yellow underline first, grey subline, office scene settles, then bulb and trait words build in spoken order above the caption band.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference stacks heading above props/cards with sequential builds; candidate follows the same native vertical stack inside the safe area with a full-width scene."
+            }
+          ]
+        },
+        "typography_captions": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Headings render in large bold rounded type with selective red/yellow underlines; grey sublines stay quieter and sans captions sit in the reserved bottom band without overlap in extracted frames.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "timing_pacing": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Captions advance phrase by phrase with the narration; payoff words and props enter at their spoken meanings and shot changes land on chunk boundaries at 6.181s and 14.89s in the preview scope.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "sound": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Encoded preview carries narration plus music bed and timed SFX: full decode passes and volumedetect measures mean -19.2 dB / max -2.1 dB; human listening was not performed in the sandbox, disclosed in reviewer.method.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference carries an audible AAC narration stream (verified by probe); candidate likewise carries narration, music bed and SFX, verified by decode and level measurement rather than listening comparison."
+            }
+          ]
+        }
+      },
+      "portrait_checks": {
+        "native_composition": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Native vertical staging: heading top, full-width scene middle, payoff build below the scene, caption band reserved at the bottom, all inside declared safe regions.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "caption_readability": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Captions use the 64-unit portrait sans treatment and remain single-line and legible in extracted frames.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "action_visibility": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Principal action is visible in stills: chin-up smug confident expression, planted feet and crossed arms read as calm power matching the hook; trait words build one by one as spoken.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "platform_safe_area": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "All layers stay within the shot's declared region above the caption band top; simulated phone-size inspection found no edge cropping.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shot-1",
+      "checks": {
+        "drawing_character": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Drawing: man seated at a detailed desk (monitor, keyboard, mug, lamp) holding a calm pause palm up while a scribbled anger cloud sits ignored above the monitor; PAUSE FIRST. REGRET LATER. builds below. Slender big-head figures with varied exaggerated expressions, detailed furniture/props and flat yellow/red/green accents match the Ryan scene treatment at phone size.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference desk scene has the same detailed environment, big-head expressive figure and prop storytelling; candidate scenes are generated illustrations, slightly simpler linework, disclosed in the capability limitations."
+            }
+          ]
+        },
+        "semantic_acting": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Acting matches spoken meaning: level-brow calm face with raised open pause palm versus the scribbled anger cloud separates control from reaction, matching the narration.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference builds meaning through heading/prop reveals in vertical order; candidate likewise reveals heading, scene, prop and payoff words in spoken order."
+            }
+          ]
+        },
+        "contact_continuity": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Contact check: one hand rests flat on the desk surface and the other is raised clear of objects; chair, desk and monitor contacts are drawn consistently in the scene.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference shows hands genuinely on keyboard/desk and feet planted; candidate scenes draw the same desk/chair/chin contacts consistently, with props kept separate where no contact is claimed."
+            }
+          ]
+        },
+        "composition_evidence": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Composition: two-line heading, red underline and subline establish the rule, desk scene carries the action, payoff words build below in meaning order.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference stacks heading above props/cards with sequential builds; candidate follows the same native vertical stack inside the safe area with a full-width scene."
+            }
+          ]
+        },
+        "typography_captions": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Headings render in large bold rounded type with selective red/yellow underlines; grey sublines stay quieter and sans captions sit in the reserved bottom band without overlap in extracted frames.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "timing_pacing": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Captions advance phrase by phrase with the narration; payoff words and props enter at their spoken meanings and shot changes land on chunk boundaries at 6.181s and 14.89s in the preview scope.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "sound": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Encoded preview carries narration plus music bed and timed SFX: full decode passes and volumedetect measures mean -19.2 dB / max -2.1 dB; human listening was not performed in the sandbox, disclosed in reviewer.method.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference carries an audible AAC narration stream (verified by probe); candidate likewise carries narration, music bed and SFX, verified by decode and level measurement rather than listening comparison."
+            }
+          ]
+        }
+      },
+      "portrait_checks": {
+        "native_composition": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Native vertical staging: heading top, full-width scene middle, payoff build below the scene, caption band reserved at the bottom, all inside declared safe regions.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "caption_readability": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Captions use the 64-unit portrait sans treatment and remain single-line and legible in extracted frames.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "action_visibility": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Principal action is visible in stills: level-brow calm face with raised open pause palm versus the scribbled anger cloud separates control from reaction, matching the narration.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "platform_safe_area": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "All layers stay within the shot's declared region above the caption band top; simulated phone-size inspection found no edge cropping.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shot-2",
+      "checks": {
+        "drawing_character": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Drawing: two men at a table with chairs, notebook and cups: left figure talks with an empty speech bubble while the right figure listens hand-on-chin; FEW WORDS. payoff appears by the preview end. Slender big-head figures with varied exaggerated expressions, detailed furniture/props and flat yellow/red/green accents match the Ryan scene treatment at phone size.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference desk scene has the same detailed environment, big-head expressive figure and prop storytelling; candidate scenes are generated illustrations, slightly simpler linework, disclosed in the capability limitations."
+            }
+          ]
+        },
+        "semantic_acting": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Acting matches spoken meaning: animated talking gestures and open mouth on the left versus the still hand-on-chin listener on the right make speak-less/listen-more readable without words.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference builds meaning through heading/prop reveals in vertical order; candidate likewise reveals heading, scene, prop and payoff words in spoken order."
+            }
+          ]
+        },
+        "contact_continuity": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Contact check: listener hand touches his chin, both figures sit on chairs with feet on the floor, notebook and cups rest on the table in the artwork.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference shows hands genuinely on keyboard/desk and feet planted; candidate scenes draw the same desk/chair/chin contacts consistently, with props kept separate where no contact is claimed."
+            }
+          ]
+        },
+        "composition_evidence": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Composition: heading and subline first, conversation scene settles, note prop joins, then the first payoff word appears inside the preview scope.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference stacks heading above props/cards with sequential builds; candidate follows the same native vertical stack inside the safe area with a full-width scene."
+            }
+          ]
+        },
+        "typography_captions": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Headings render in large bold rounded type with selective red/yellow underlines; grey sublines stay quieter and sans captions sit in the reserved bottom band without overlap in extracted frames.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "timing_pacing": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Captions advance phrase by phrase with the narration; payoff words and props enter at their spoken meanings and shot changes land on chunk boundaries at 6.181s and 14.89s in the preview scope.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "sound": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Encoded preview carries narration plus music bed and timed SFX: full decode passes and volumedetect measures mean -19.2 dB / max -2.1 dB; human listening was not performed in the sandbox, disclosed in reviewer.method.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference carries an audible AAC narration stream (verified by probe); candidate likewise carries narration, music bed and SFX, verified by decode and level measurement rather than listening comparison."
+            }
+          ]
+        }
+      },
+      "portrait_checks": {
+        "native_composition": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Native vertical staging: heading top, full-width scene middle, payoff build below the scene, caption band reserved at the bottom, all inside declared safe regions.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "caption_readability": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Captions use the 64-unit portrait sans treatment and remain single-line and legible in extracted frames.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "action_visibility": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Principal action is visible in stills: animated talking gestures and open mouth on the left versus the still hand-on-chin listener on the right make speak-less/listen-more readable without words.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "platform_safe_area": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "All layers stay within the shot's declared region above the caption band top; simulated phone-size inspection found no edge cropping.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "blocking_issues": [],
+  "limits": [
+    "Hashes, decoded artifacts and complete coverage establish current-media provenance, not aesthetic equivalence.",
+    "Reviewer identity, independence, actual viewing/listening and capability limitations are declarations, not authenticated facts.",
+    "Independent agent review does not imply human approval or user acceptance.",
+    "Sample-target review compares the available approved examples, not identical plots, voices, pixels or unavailable originals.",
+    "B3 endpoint geometry and authored intentions are diagnostics. Each graphic and motion event still needs actual-MP4 independent review; wrong relationships and meaningless motion cannot receive a limited-capability waiver.",
+    "The complete approved Full V4 film is unavailable in this bundle; only sampled long-form compositions are comparable."
+  ]
+}

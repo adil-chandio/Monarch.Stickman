@@ -1,0 +1,3602 @@
+{
+ "Anton-0.ttf|44|-0.5|#1E1C1A|A POWERFUL MAN": {
+  "file": "assets/type/5c1a433b1176e9f5.png",
+  "width": 278.5,
+  "image_width": 311,
+  "image_height": 99,
+  "baseline": 68,
+  "pad": 16
+ },
+ "Anton-0.ttf|52|-0.5|#1E1C1A|CONTROL YOUR": {
+  "file": "assets/type/772701db38250bae.png",
+  "width": 272.5,
+  "image_width": 305,
+  "image_height": 112,
+  "baseline": 78,
+  "pad": 16
+ },
+ "Anton-0.ttf|62|-0.5|#1E1C1A|EMOTIONS": {
+  "file": "assets/type/cb3e013be3c1d878.png",
+  "width": 227.5,
+  "image_width": 260,
+  "image_height": 126,
+  "baseline": 89,
+  "pad": 16
+ },
+ "Anton-0.ttf|52|-0.5|#1E1C1A|SPEAK LESS.": {
+  "file": "assets/type/ad1aa6171fbf3ad2.png",
+  "width": 229.0,
+  "image_width": 261,
+  "image_height": 112,
+  "baseline": 78,
+  "pad": 16
+ },
+ "Anton-0.ttf|52|-0.5|#1E1C1A|LISTEN MORE.": {
+  "file": "assets/type/ddf409519e2d2975.png",
+  "width": 253.5,
+  "image_width": 286,
+  "image_height": 112,
+  "baseline": 78,
+  "pad": 16
+ },
+ "Anton-0.ttf|52|-0.5|#1E1C1A|DISCIPLINE EVERY": {
+  "file": "assets/type/d098e5528ab3df4e.png",
+  "width": 322.5,
+  "image_width": 355,
+  "image_height": 112,
+  "baseline": 78,
+  "pad": 16
+ },
+ "Anton-0.ttf|62|-0.5|#1E1C1A|DAY": {
+  "file": "assets/type/384c9bab5b4f6703.png",
+  "width": 88.0,
+  "image_width": 120,
+  "image_height": 126,
+  "baseline": 89,
+  "pad": 16
+ },
+ "Anton-0.ttf|58|-0.5|#1E1C1A|BECOME": {
+  "file": "assets/type/32c9ac92d18ffa05.png",
+  "width": 172.5,
+  "image_width": 205,
+  "image_height": 121,
+  "baseline": 85,
+  "pad": 16
+ },
+ "Anton-0.ttf|58|-0.5|#1E1C1A|COMPETENT": {
+  "file": "assets/type/b50c79fe0af7c87b.png",
+  "width": 245.0,
+  "image_width": 277,
+  "image_height": 121,
+  "baseline": 85,
+  "pad": 16
+ },
+ "Anton-0.ttf|52|-0.5|#1E1C1A|SET STRONG": {
+  "file": "assets/type/fca2e7852668bbf9.png",
+  "width": 219.5,
+  "image_width": 252,
+  "image_height": 112,
+  "baseline": 78,
+  "pad": 16
+ },
+ "Anton-0.ttf|58|-0.5|#1E1C1A|BOUNDARIES": {
+  "file": "assets/type/1343ab8913d997fa.png",
+  "width": 256.5,
+  "image_width": 289,
+  "image_height": 121,
+  "baseline": 85,
+  "pad": 16
+ },
+ "Anton-0.ttf|48|-0.5|#1E1C1A|CARRY YOURSELF": {
+  "file": "assets/type/640d44b5a356cbb9.png",
+  "width": 287.5,
+  "image_width": 320,
+  "image_height": 105,
+  "baseline": 73,
+  "pad": 16
+ },
+ "Anton-0.ttf|52|-0.5|#1E1C1A|LIKE A KING": {
+  "file": "assets/type/76588877d805bd46.png",
+  "width": 211.0,
+  "image_width": 243,
+  "image_height": 112,
+  "baseline": 78,
+  "pad": 16
+ },
+ "Anton-0.ttf|58|-0.5|#1E1C1A|MASTER": {
+  "file": "assets/type/5732513b04bb2476.png",
+  "width": 170.5,
+  "image_width": 203,
+  "image_height": 121,
+  "baseline": 85,
+  "pad": 16
+ },
+ "Anton-0.ttf|58|-0.5|#1E1C1A|YOURSELF": {
+  "file": "assets/type/eb51af6f110a83af.png",
+  "width": 202.5,
+  "image_width": 235,
+  "image_height": 121,
+  "baseline": 85,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|25|0|#858079|power": {
+  "file": "assets/type/87b8e8eeb005a666.png",
+  "width": 77.0,
+  "image_width": 109,
+  "image_height": 64,
+  "baseline": 41,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|25|0|#858079|rule 1/6": {
+  "file": "assets/type/755091e41e3af047.png",
+  "width": 88.0,
+  "image_width": 120,
+  "image_height": 64,
+  "baseline": 41,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|25|0|#858079|rule 2/6": {
+  "file": "assets/type/c2584d14f17c21f3.png",
+  "width": 93.0,
+  "image_width": 125,
+  "image_height": 64,
+  "baseline": 41,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|25|0|#858079|rule 3/6": {
+  "file": "assets/type/dcfcdcd95cf1d837.png",
+  "width": 93.0,
+  "image_width": 125,
+  "image_height": 64,
+  "baseline": 41,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|25|0|#858079|rule 4/6": {
+  "file": "assets/type/ba94a913538102a7.png",
+  "width": 93.0,
+  "image_width": 125,
+  "image_height": 64,
+  "baseline": 41,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|25|0|#858079|rule 5/6": {
+  "file": "assets/type/47f1269ad62c4b8e.png",
+  "width": 93.0,
+  "image_width": 125,
+  "image_height": 64,
+  "baseline": 41,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|25|0|#858079|rule 6/6": {
+  "file": "assets/type/b5564c9a7d1fbefc.png",
+  "width": 94.0,
+  "image_width": 126,
+  "image_height": 64,
+  "baseline": 41,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|25|0|#858079|start today": {
+  "file": "assets/type/db866fcd8046b7eb.png",
+  "width": 135.0,
+  "image_width": 167,
+  "image_height": 64,
+  "baseline": 41,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|-1.8|#5A564F|NOT LOUD. NEVER DESPERATE.": {
+  "file": "assets/type/1ad2926bd5920ad3.png",
+  "width": 378.0,
+  "image_width": 410,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|-1.8|#5A564F|BEFORE YOU REACT": {
+  "file": "assets/type/a6df507057743a24.png",
+  "width": 244.0,
+  "image_width": 276,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|-1.8|#5A564F|IN EVERY ROOM": {
+  "file": "assets/type/9a8180ce80896724.png",
+  "width": 192.4,
+  "image_width": 225,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|-1.8|#5A564F|ESPECIALLY ON HARD DAYS": {
+  "file": "assets/type/6eea0c6db3129665.png",
+  "width": 340.4,
+  "image_width": 373,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|-1.8|#5A564F|EARNED, NEVER FAKED": {
+  "file": "assets/type/fc354dce9ee3da23.png",
+  "width": 278.6,
+  "image_width": 311,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|-1.8|#5A564F|NO APOLOGY. NO EXPLANATION.": {
+  "file": "assets/type/4093015e9322e4e0.png",
+  "width": 401.2,
+  "image_width": 434,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|-1.8|#5A564F|HOW HE CARRIES HIMSELF": {
+  "file": "assets/type/987a5e47d91be24f.png",
+  "width": 317.2,
+  "image_width": 350,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|-1.8|#5A564F|EARN RESPECT. EVERY DAY.": {
+  "file": "assets/type/486209bb004077aa.png",
+  "width": 342.6,
+  "image_width": 375,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|30|-0.5|#FBFAF8|START TODAY": {
+  "file": "assets/type/4a46d6ce99b8dba7.png",
+  "width": 215.0,
+  "image_width": 247,
+  "image_height": 70,
+  "baseline": 46,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|30|-0.5|#FBFAF8|PAUSE FIRST": {
+  "file": "assets/type/8f0a718cdd6f57cb.png",
+  "width": 187.0,
+  "image_width": 219,
+  "image_height": 70,
+  "baseline": 46,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|30|-0.5|#FBFAF8|FEW WORDS": {
+  "file": "assets/type/46a357770f8b6364.png",
+  "width": 189.0,
+  "image_width": 221,
+  "image_height": 70,
+  "baseline": 46,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|30|-0.5|#FBFAF8|WAKE UP": {
+  "file": "assets/type/439eb96706d7bfc9.png",
+  "width": 138.0,
+  "image_width": 170,
+  "image_height": 70,
+  "baseline": 46,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|30|-0.5|#FBFAF8|REAL SKILL": {
+  "file": "assets/type/3d17015bc056c618.png",
+  "width": 160.5,
+  "image_width": 193,
+  "image_height": 70,
+  "baseline": 46,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|30|-0.5|#FBFAF8|SAY NO": {
+  "file": "assets/type/fa56e1a5767a81cc.png",
+  "width": 111.5,
+  "image_width": 144,
+  "image_height": 70,
+  "baseline": 46,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|30|-0.5|#FBFAF8|POSTURE": {
+  "file": "assets/type/a90580d2544a2fee.png",
+  "width": 141.0,
+  "image_width": 173,
+  "image_height": 70,
+  "baseline": 46,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|30|-0.5|#FBFAF8|MASTER YOURSELF": {
+  "file": "assets/type/bf340a9ceef92edd.png",
+  "width": 285.0,
+  "image_width": 317,
+  "image_height": 70,
+  "baseline": 46,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|25|0|#858079|@MonarchStickman": {
+  "file": "assets/type/cc24117e74ab0361.png",
+  "width": 243.0,
+  "image_width": 275,
+  "image_height": 64,
+  "baseline": 41,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|A": {
+  "file": "assets/type/a34f45e57adb9cbf.png",
+  "width": 46.0,
+  "image_width": 78,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|Confidence": {
+  "file": "assets/type/aad68000279f6b37.png",
+  "width": 328.8,
+  "image_width": 361,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|He": {
+  "file": "assets/type/5e4ca246edceb2f6.png",
+  "width": 78.2,
+  "image_width": 111,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|It": {
+  "file": "assets/type/d3f3214ce1ce429c.png",
+  "width": 40.2,
+  "image_width": 73,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|Learn": {
+  "file": "assets/type/a169b8f55445f8fd.png",
+  "width": 162.8,
+  "image_width": 195,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|Master": {
+  "file": "assets/type/455801daafde7a4f.png",
+  "width": 199.0,
+  "image_width": 231,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|Number": {
+  "file": "assets/type/5fb9c607960cd74f.png",
+  "width": 232.0,
+  "image_width": 264,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|Pause": {
+  "file": "assets/type/02af35edfaee7c99.png",
+  "width": 172.8,
+  "image_width": 205,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|Remember,": {
+  "file": "assets/type/f5096f3f2583bad0.png",
+  "width": 331.6,
+  "image_width": 364,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|Say": {
+  "file": "assets/type/47289a6f24c67c6e.png",
+  "width": 106.4,
+  "image_width": 139,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|Straight": {
+  "file": "assets/type/610e1506ad6b5e51.png",
+  "width": 234.4,
+  "image_width": 267,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|Train": {
+  "file": "assets/type/39c56b09a6e23a70.png",
+  "width": 148.8,
+  "image_width": 181,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|a": {
+  "file": "assets/type/773f254c2be04c3f.png",
+  "width": 35.0,
+  "image_width": 67,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|ability": {
+  "file": "assets/type/b954d8ed709d5e97.png",
+  "width": 172.2,
+  "image_width": 205,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|about": {
+  "file": "assets/type/78d36d20fb2c3010.png",
+  "width": 167.8,
+  "image_width": 200,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|and": {
+  "file": "assets/type/a0c96230d521748b.png",
+  "width": 109.4,
+  "image_width": 142,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|anger": {
+  "file": "assets/type/7b90728804b77f57.png",
+  "width": 165.8,
+  "image_width": 198,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|any": {
+  "file": "assets/type/9e6d870d559fb0bb.png",
+  "width": 104.4,
+  "image_width": 137,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|approval": {
+  "file": "assets/type/9bf2d6bda9d73de4.png",
+  "width": 248.4,
+  "image_width": 281,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|be": {
+  "file": "assets/type/4e108904719688bd.png",
+  "width": 72.2,
+  "image_width": 105,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|because": {
+  "file": "assets/type/0d94b6434a1fedf7.png",
+  "width": 237.2,
+  "image_width": 270,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|become": {
+  "file": "assets/type/ede9b6ddd69e83a1.png",
+  "width": 231.0,
+  "image_width": 263,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|before": {
+  "file": "assets/type/c7f021717820cc47.png",
+  "width": 185.0,
+  "image_width": 217,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|beg": {
+  "file": "assets/type/5d2a339d84509815.png",
+  "width": 109.4,
+  "image_width": 142,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|body,": {
+  "file": "assets/type/c0f024a5d4034df2.png",
+  "width": 158.8,
+  "image_width": 191,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|boundaries.": {
+  "file": "assets/type/46fdcc7c6207a52b.png",
+  "width": 333.0,
+  "image_width": 365,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|build": {
+  "file": "assets/type/18941237ea0bde9c.png",
+  "width": 141.8,
+  "image_width": 174,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|built": {
+  "file": "assets/type/e223ecfa56ca2f70.png",
+  "width": 128.8,
+  "image_width": 161,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|calm": {
+  "file": "assets/type/85103b355bf66ce9.png",
+  "width": 140.6,
+  "image_width": 173,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|calm,": {
+  "file": "assets/type/bef133a27f5cd121.png",
+  "width": 155.8,
+  "image_width": 188,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|can": {
+  "file": "assets/type/56c30edd8d3ecfc5.png",
+  "width": 105.4,
+  "image_width": 138,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|carries": {
+  "file": "assets/type/77dfa9be3bb6ba3b.png",
+  "width": 191.2,
+  "image_width": 224,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|carry": {
+  "file": "assets/type/e0d2914bb54e5a4c.png",
+  "width": 146.8,
+  "image_width": 179,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|chase": {
+  "file": "assets/type/bcbeec0284a7a7c2.png",
+  "width": 167.8,
+  "image_width": 200,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|clean": {
+  "file": "assets/type/b1a59738422d9967.png",
+  "width": 153.8,
+  "image_width": 186,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|competent.": {
+  "file": "assets/type/fdb33c788ab1629d.png",
+  "width": 331.8,
+  "image_width": 364,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|confident": {
+  "file": "assets/type/e42d881064ba8cb5.png",
+  "width": 274.6,
+  "image_width": 307,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|contact,": {
+  "file": "assets/type/26dcd4d9ed055933.png",
+  "width": 237.4,
+  "image_width": 270,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|control": {
+  "file": "assets/type/7c5921f378793567.png",
+  "width": 205.2,
+  "image_width": 238,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|day.": {
+  "file": "assets/type/301c0e201a544d7f.png",
+  "width": 119.6,
+  "image_width": 152,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|discipline": {
+  "file": "assets/type/837655db2ecf4750.png",
+  "width": 266.8,
+  "image_width": 299,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|do": {
+  "file": "assets/type/2856cbaea3fcd384.png",
+  "width": 74.2,
+  "image_width": 107,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|dominating": {
+  "file": "assets/type/27a0cd052a397d42.png",
+  "width": 328.8,
+  "image_width": 361,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|dress,": {
+  "file": "assets/type/7a968560bd166057.png",
+  "width": 169.0,
+  "image_width": 201,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|early,": {
+  "file": "assets/type/3424eedcf45e5558.png",
+  "width": 154.0,
+  "image_width": 186,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|earn": {
+  "file": "assets/type/107d03e44c7dec7f.png",
+  "width": 128.6,
+  "image_width": 161,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|emotions.": {
+  "file": "assets/type/dc751c0546f74fa5.png",
+  "width": 282.6,
+  "image_width": 315,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|especially": {
+  "file": "assets/type/371df1a4ac7f1dad.png",
+  "width": 277.8,
+  "image_width": 310,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|every": {
+  "file": "assets/type/daa116c433b26249.png",
+  "width": 155.8,
+  "image_width": 188,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|eye": {
+  "file": "assets/type/6f3163a31678cd6a.png",
+  "width": 100.4,
+  "image_width": 133,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|faked.": {
+  "file": "assets/type/82c24f789df060bb.png",
+  "width": 176.0,
+  "image_width": 208,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|fear,": {
+  "file": "assets/type/3dcf102fd188cfd1.png",
+  "width": 127.8,
+  "image_width": 160,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|feel": {
+  "file": "assets/type/fe0f58ca54a15a46.png",
+  "width": 104.6,
+  "image_width": 137,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|few": {
+  "file": "assets/type/49920709fe2e8fb6.png",
+  "width": 105.4,
+  "image_width": 138,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|finish": {
+  "file": "assets/type/260983ada094b8f7.png",
+  "width": 155.0,
+  "image_width": 187,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|five,": {
+  "file": "assets/type/09fd2ca68c603581.png",
+  "width": 117.8,
+  "image_width": 150,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|focused,": {
+  "file": "assets/type/598ba3d83def25f9.png",
+  "width": 242.4,
+  "image_width": 275,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|for": {
+  "file": "assets/type/ea26d0cf7d4efd61.png",
+  "width": 81.4,
+  "image_width": 114,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|four,": {
+  "file": "assets/type/65ccf839c7eee032.png",
+  "width": 132.8,
+  "image_width": 165,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|impossible": {
+  "file": "assets/type/d532ee11f53a7ac8.png",
+  "width": 303.8,
+  "image_width": 336,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|in": {
+  "file": "assets/type/5906ac7c09b1a5da.png",
+  "width": 53.2,
+  "image_width": 86,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|is": {
+  "file": "assets/type/aa190d706efe4caf.png",
+  "width": 45.2,
+  "image_width": 78,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|it.": {
+  "file": "assets/type/4b69925b2e1d4d57.png",
+  "width": 55.4,
+  "image_width": 88,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|king.": {
+  "file": "assets/type/22f53251d3dedc30.png",
+  "width": 139.8,
+  "image_width": 172,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|less": {
+  "file": "assets/type/4f9356b28eb23496.png",
+  "width": 108.6,
+  "image_width": 141,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|like": {
+  "file": "assets/type/6e2375eccb59e784.png",
+  "width": 98.6,
+  "image_width": 131,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|listen": {
+  "file": "assets/type/8e169f762e5c2c54.png",
+  "width": 155.0,
+  "image_width": 187,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|loud.": {
+  "file": "assets/type/b6e1b923c9beba53.png",
+  "width": 140.8,
+  "image_width": 173,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|makes": {
+  "file": "assets/type/e1b862bb823a826b.png",
+  "width": 188.8,
+  "image_width": 221,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|man": {
+  "file": "assets/type/d62aac5f3641663e.png",
+  "width": 129.4,
+  "image_width": 162,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|mastering": {
+  "file": "assets/type/153d6035814ea360.png",
+  "width": 290.6,
+  "image_width": 323,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|men": {
+  "file": "assets/type/7bf77363d698aa53.png",
+  "width": 129.4,
+  "image_width": 162,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|money.": {
+  "file": "assets/type/a75ef6539dc1df81.png",
+  "width": 212.0,
+  "image_width": 244,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|more": {
+  "file": "assets/type/0babb004f463ea13.png",
+  "width": 150.6,
+  "image_width": 183,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|more.": {
+  "file": "assets/type/6bda95e923f664c6.png",
+  "width": 165.8,
+  "image_width": 198,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|movements.": {
+  "file": "assets/type/ec7e931241fe0f04.png",
+  "width": 355.8,
+  "image_width": 388,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|never": {
+  "file": "assets/type/91f604e94bda6d28.png",
+  "width": 160.8,
+  "image_width": 193,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|no": {
+  "file": "assets/type/328e36607ccf1b3e.png",
+  "width": 74.2,
+  "image_width": 107,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|not": {
+  "file": "assets/type/14e72fe0130f7b94.png",
+  "width": 98.4,
+  "image_width": 131,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|on": {
+  "file": "assets/type/07d2aa4161ff85f4.png",
+  "width": 74.2,
+  "image_width": 107,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|one,": {
+  "file": "assets/type/cdf690b0f43b8c8a.png",
+  "width": 122.6,
+  "image_width": 155,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|or": {
+  "file": "assets/type/fc0c620d3cca6639.png",
+  "width": 60.2,
+  "image_width": 93,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|others.": {
+  "file": "assets/type/b73617281e1038d7.png",
+  "width": 199.2,
+  "image_width": 232,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|own": {
+  "file": "assets/type/f41d3184d6785002.png",
+  "width": 123.4,
+  "image_width": 156,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|posture,": {
+  "file": "assets/type/aeb1a61b83639f0c.png",
+  "width": 235.4,
+  "image_width": 268,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|power": {
+  "file": "assets/type/0e2eafd3a5d578be.png",
+  "width": 179.8,
+  "image_width": 212,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|powerful": {
+  "file": "assets/type/ff8f654595410c2b.png",
+  "width": 252.4,
+  "image_width": 285,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|react,": {
+  "file": "assets/type/259b64f30e63e7d7.png",
+  "width": 164.0,
+  "image_width": 196,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|real": {
+  "file": "assets/type/bef4456e2e4fb87e.png",
+  "width": 106.6,
+  "image_width": 139,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|regret.": {
+  "file": "assets/type/34d16f878d5d9f97.png",
+  "width": 191.2,
+  "image_width": 224,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|respect": {
+  "file": "assets/type/cea4d5cd3f1ee96f.png",
+  "width": 215.2,
+  "image_width": 248,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|respect.": {
+  "file": "assets/type/06512331437433f6.png",
+  "width": 230.4,
+  "image_width": 263,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|room.": {
+  "file": "assets/type/ca0891e9c18b1ec7.png",
+  "width": 167.8,
+  "image_width": 200,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|say": {
+  "file": "assets/type/af035e7da35c6dc2.png",
+  "width": 96.4,
+  "image_width": 129,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|set": {
+  "file": "assets/type/a7b443180928c922.png",
+  "width": 88.4,
+  "image_width": 121,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|shake.": {
+  "file": "assets/type/24d58729851deff1.png",
+  "width": 184.0,
+  "image_width": 216,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|six,": {
+  "file": "assets/type/432ac519236e9698.png",
+  "width": 96.6,
+  "image_width": 129,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|skill": {
+  "file": "assets/type/8bc93d8a0ef0dfdb.png",
+  "width": 109.8,
+  "image_width": 142,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|slow,": {
+  "file": "assets/type/b78aa203854f9068.png",
+  "width": 145.8,
+  "image_width": 178,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|speak": {
+  "file": "assets/type/26a59a2d54861523.png",
+  "width": 168.8,
+  "image_width": 201,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|start,": {
+  "file": "assets/type/2234c639e4477dcc.png",
+  "width": 151.0,
+  "image_width": 183,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|steady": {
+  "file": "assets/type/d180a4cd67378909.png",
+  "width": 191.0,
+  "image_width": 223,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|strong": {
+  "file": "assets/type/8b56c1ba26d1e3d2.png",
+  "width": 188.0,
+  "image_width": 220,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|the": {
+  "file": "assets/type/8ce8f8856caded0a.png",
+  "width": 96.4,
+  "image_width": 129,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|they": {
+  "file": "assets/type/9ab5fdfbb682d9e4.png",
+  "width": 128.6,
+  "image_width": 161,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|things": {
+  "file": "assets/type/5990f2ad9d0bb908.png",
+  "width": 181.0,
+  "image_width": 213,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|three,": {
+  "file": "assets/type/400afd8333a5f962.png",
+  "width": 168.0,
+  "image_width": 200,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|to": {
+  "file": "assets/type/603ac3a45aea7da7.png",
+  "width": 61.2,
+  "image_width": 94,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|two,": {
+  "file": "assets/type/63d39ad63485d9b7.png",
+  "width": 125.6,
+  "image_width": 158,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|up": {
+  "file": "assets/type/b897867dc3561410.png",
+  "width": 75.2,
+  "image_width": 108,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|uses": {
+  "file": "assets/type/e63fea1b070d8cb1.png",
+  "width": 129.6,
+  "image_width": 162,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|valuable": {
+  "file": "assets/type/8cc17cb48df03644.png",
+  "width": 237.4,
+  "image_width": 270,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|wake": {
+  "file": "assets/type/9e8c9759d28bfd55.png",
+  "width": 151.6,
+  "image_width": 184,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|weak": {
+  "file": "assets/type/23c6f2b4ef4a99ec.png",
+  "width": 151.6,
+  "image_width": 184,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|weight": {
+  "file": "assets/type/af1e329c4eac827c.png",
+  "width": 197.0,
+  "image_width": 229,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|what": {
+  "file": "assets/type/b8b8b2efcd25b5ec.png",
+  "width": 145.6,
+  "image_width": 178,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|when": {
+  "file": "assets/type/e9ac70bba53d9b31.png",
+  "width": 158.6,
+  "image_width": 191,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|who": {
+  "file": "assets/type/6a40af164fb92197.png",
+  "width": 123.4,
+  "image_width": 156,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|will": {
+  "file": "assets/type/4f99ddb20d6a0ee7.png",
+  "width": 95.6,
+  "image_width": 128,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|without": {
+  "file": "assets/type/2e2faca44818d1ea.png",
+  "width": 222.2,
+  "image_width": 255,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|words": {
+  "file": "assets/type/4dfaf47e25a4078b.png",
+  "width": 175.8,
+  "image_width": 208,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|world": {
+  "file": "assets/type/7daee344e62e56b1.png",
+  "width": 161.8,
+  "image_width": 194,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|you": {
+  "file": "assets/type/b7d98fa608a6b848.png",
+  "width": 105.4,
+  "image_width": 138,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|you.": {
+  "file": "assets/type/2486e3fc1e6fce56.png",
+  "width": 120.6,
+  "image_width": 153,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|your": {
+  "file": "assets/type/22fb8fbfd68f5943.png",
+  "width": 128.6,
+  "image_width": 161,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|yourself": {
+  "file": "assets/type/659481c66e3ef0ef.png",
+  "width": 227.4,
+  "image_width": 260,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|yourself,": {
+  "file": "assets/type/a2260c2a81ac47e1.png",
+  "width": 242.6,
+  "image_width": 275,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|62|-1.8|white|yourself.": {
+  "file": "assets/type/e4aec473f3d84ad4.png",
+  "width": 242.6,
+  "image_width": 275,
+  "image_height": 109,
+  "baseline": 77,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|A": {
+  "file": "assets/type/58a9729b122b44b5.png",
+  "width": 27.0,
+  "image_width": 59,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|Confidence": {
+  "file": "assets/type/b8a7926914344b5b.png",
+  "width": 194.0,
+  "image_width": 226,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|He": {
+  "file": "assets/type/e9c721d745a4cd8f.png",
+  "width": 46.0,
+  "image_width": 78,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|It": {
+  "file": "assets/type/534df78e040206eb.png",
+  "width": 23.0,
+  "image_width": 55,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|Learn": {
+  "file": "assets/type/850af01bd5c1f67e.png",
+  "width": 95.0,
+  "image_width": 127,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|Master": {
+  "file": "assets/type/db002889b9a7d351.png",
+  "width": 116.0,
+  "image_width": 148,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|Number": {
+  "file": "assets/type/725fab1a03868504.png",
+  "width": 134.0,
+  "image_width": 166,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|Pause": {
+  "file": "assets/type/8ef910237b988a06.png",
+  "width": 102.0,
+  "image_width": 134,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|Remember,": {
+  "file": "assets/type/fbcab080ec1a7727.png",
+  "width": 194.0,
+  "image_width": 226,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|Say": {
+  "file": "assets/type/a794baaf454437a1.png",
+  "width": 62.0,
+  "image_width": 94,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|Straight": {
+  "file": "assets/type/118ccc7fa8d179ff.png",
+  "width": 136.0,
+  "image_width": 168,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|Train": {
+  "file": "assets/type/8fe3971612c46386.png",
+  "width": 87.0,
+  "image_width": 119,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|a": {
+  "file": "assets/type/963c6c96b61dd6f2.png",
+  "width": 21.0,
+  "image_width": 53,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|ability": {
+  "file": "assets/type/1c0664fed22b58c8.png",
+  "width": 102.0,
+  "image_width": 134,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|about": {
+  "file": "assets/type/a19090afaba9010a.png",
+  "width": 98.0,
+  "image_width": 130,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|and": {
+  "file": "assets/type/5ad81352fcaeef3b.png",
+  "width": 64.0,
+  "image_width": 96,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|anger": {
+  "file": "assets/type/f9664755f93960ae.png",
+  "width": 97.0,
+  "image_width": 129,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|any": {
+  "file": "assets/type/398cc553c2c4a9c2.png",
+  "width": 61.0,
+  "image_width": 93,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|approval": {
+  "file": "assets/type/97c2d2a8084ffde0.png",
+  "width": 145.0,
+  "image_width": 177,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|be": {
+  "file": "assets/type/015e16a24e0a5a58.png",
+  "width": 42.0,
+  "image_width": 74,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|because": {
+  "file": "assets/type/41a3f0211f9e5787.png",
+  "width": 140.0,
+  "image_width": 172,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|become": {
+  "file": "assets/type/12e551871f7f2ae2.png",
+  "width": 136.0,
+  "image_width": 168,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|before": {
+  "file": "assets/type/b993fa7d1c1a20d3.png",
+  "width": 109.0,
+  "image_width": 141,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|beg": {
+  "file": "assets/type/a7298f6c0c6ad2e0.png",
+  "width": 64.0,
+  "image_width": 96,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|body,": {
+  "file": "assets/type/916c149cff1a4f42.png",
+  "width": 93.0,
+  "image_width": 125,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|boundaries.": {
+  "file": "assets/type/f70f2ab1e98509fc.png",
+  "width": 195.0,
+  "image_width": 227,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|build": {
+  "file": "assets/type/5d934028667eb095.png",
+  "width": 83.0,
+  "image_width": 115,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|built": {
+  "file": "assets/type/8933dd0ed858bcf7.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|calm": {
+  "file": "assets/type/819d229d2c9ebc52.png",
+  "width": 83.0,
+  "image_width": 115,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|calm,": {
+  "file": "assets/type/6e80f28617d35790.png",
+  "width": 92.0,
+  "image_width": 124,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|can": {
+  "file": "assets/type/f93ca5cfee36bf1a.png",
+  "width": 62.0,
+  "image_width": 94,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|carries": {
+  "file": "assets/type/54de6d0527fe0fc3.png",
+  "width": 113.0,
+  "image_width": 145,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|carry": {
+  "file": "assets/type/b63e1fa6067e47ca.png",
+  "width": 86.0,
+  "image_width": 118,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|chase": {
+  "file": "assets/type/f9079403701182ee.png",
+  "width": 99.0,
+  "image_width": 131,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|clean": {
+  "file": "assets/type/3f622a0b75aec1ee.png",
+  "width": 91.0,
+  "image_width": 123,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|competent.": {
+  "file": "assets/type/6d682a70981db9bd.png",
+  "width": 194.0,
+  "image_width": 226,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|confident": {
+  "file": "assets/type/bae66b1f3ca8571b.png",
+  "width": 162.0,
+  "image_width": 194,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|contact,": {
+  "file": "assets/type/7f7fd4329d03cf28.png",
+  "width": 140.0,
+  "image_width": 172,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|control": {
+  "file": "assets/type/320705138400741b.png",
+  "width": 120.0,
+  "image_width": 152,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|day.": {
+  "file": "assets/type/7c328e493c876b25.png",
+  "width": 71.0,
+  "image_width": 103,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|discipline": {
+  "file": "assets/type/39e9101353c11ef2.png",
+  "width": 158.0,
+  "image_width": 190,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|do": {
+  "file": "assets/type/33a33fbf9954975e.png",
+  "width": 44.0,
+  "image_width": 76,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|dominating": {
+  "file": "assets/type/06c262555070cd48.png",
+  "width": 193.0,
+  "image_width": 225,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|dress,": {
+  "file": "assets/type/732f5f9471c5e439.png",
+  "width": 99.0,
+  "image_width": 131,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|early,": {
+  "file": "assets/type/1e23329cc9071727.png",
+  "width": 91.0,
+  "image_width": 123,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|earn": {
+  "file": "assets/type/0c1acd081f8b261c.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|emotions.": {
+  "file": "assets/type/e74ef10415ccfbb1.png",
+  "width": 166.0,
+  "image_width": 198,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|especially": {
+  "file": "assets/type/06b8152caac778d8.png",
+  "width": 165.0,
+  "image_width": 197,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|every": {
+  "file": "assets/type/5ad5398e9a7b8f68.png",
+  "width": 92.0,
+  "image_width": 124,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|eye": {
+  "file": "assets/type/3ffa0d549db89926.png",
+  "width": 60.0,
+  "image_width": 92,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|faked.": {
+  "file": "assets/type/05b4cf402005613d.png",
+  "width": 105.0,
+  "image_width": 137,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|fear,": {
+  "file": "assets/type/87fbc02b1bc7eda8.png",
+  "width": 76.0,
+  "image_width": 108,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|feel": {
+  "file": "assets/type/51fffec6dacb09b5.png",
+  "width": 63.0,
+  "image_width": 95,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|few": {
+  "file": "assets/type/6012701faafbdd94.png",
+  "width": 62.0,
+  "image_width": 94,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|finish": {
+  "file": "assets/type/1aa55b8577a98b97.png",
+  "width": 91.0,
+  "image_width": 123,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|five,": {
+  "file": "assets/type/bad04afee2598dad.png",
+  "width": 71.0,
+  "image_width": 103,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|focused,": {
+  "file": "assets/type/4cacdd7f7f05414a.png",
+  "width": 144.0,
+  "image_width": 176,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|for": {
+  "file": "assets/type/09f862acdcfd13ce.png",
+  "width": 48.0,
+  "image_width": 80,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|four,": {
+  "file": "assets/type/fb31fb3092c33d4a.png",
+  "width": 78.0,
+  "image_width": 110,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|impossible": {
+  "file": "assets/type/0ba2d797457cbcc7.png",
+  "width": 178.0,
+  "image_width": 210,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|in": {
+  "file": "assets/type/10587a7dc244058a.png",
+  "width": 31.0,
+  "image_width": 63,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|is": {
+  "file": "assets/type/eaf25c4fc6750e8c.png",
+  "width": 27.0,
+  "image_width": 59,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|it.": {
+  "file": "assets/type/8802e23c70300689.png",
+  "width": 33.0,
+  "image_width": 65,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|king.": {
+  "file": "assets/type/2359cb8ecd423430.png",
+  "width": 82.0,
+  "image_width": 114,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|less": {
+  "file": "assets/type/fbcba56c8003dc56.png",
+  "width": 64.0,
+  "image_width": 96,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|like": {
+  "file": "assets/type/d99a01dbb902d773.png",
+  "width": 59.0,
+  "image_width": 91,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|listen": {
+  "file": "assets/type/9dcafd46034b4a1c.png",
+  "width": 91.0,
+  "image_width": 123,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|loud.": {
+  "file": "assets/type/48f86979914d04b5.png",
+  "width": 83.0,
+  "image_width": 115,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|makes": {
+  "file": "assets/type/8cd91367ac7e4b8c.png",
+  "width": 111.0,
+  "image_width": 143,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|man": {
+  "file": "assets/type/ba9e6bc497d13c47.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|mastering": {
+  "file": "assets/type/1ce08ef495c9a3f5.png",
+  "width": 170.0,
+  "image_width": 202,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|men": {
+  "file": "assets/type/ed81ce36fc77ee72.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|money.": {
+  "file": "assets/type/b65cf9b5a69e2fa4.png",
+  "width": 124.0,
+  "image_width": 156,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|more": {
+  "file": "assets/type/f28e55e366ca2452.png",
+  "width": 88.0,
+  "image_width": 120,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|more.": {
+  "file": "assets/type/fd6d8ef50885ab61.png",
+  "width": 97.0,
+  "image_width": 129,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|movements.": {
+  "file": "assets/type/1572d9b76813dd7f.png",
+  "width": 208.0,
+  "image_width": 240,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|never": {
+  "file": "assets/type/f6c6ead9433c0d06.png",
+  "width": 94.0,
+  "image_width": 126,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|no": {
+  "file": "assets/type/83610b1bbec63655.png",
+  "width": 43.0,
+  "image_width": 75,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|not": {
+  "file": "assets/type/9b5d49d10d7db948.png",
+  "width": 57.0,
+  "image_width": 89,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|on": {
+  "file": "assets/type/26d52c6497186dd6.png",
+  "width": 43.0,
+  "image_width": 75,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|one,": {
+  "file": "assets/type/d834db93f630720d.png",
+  "width": 72.0,
+  "image_width": 104,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|or": {
+  "file": "assets/type/9d53e2e060f3c322.png",
+  "width": 35.0,
+  "image_width": 67,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|others.": {
+  "file": "assets/type/a1709fb3711b3359.png",
+  "width": 116.0,
+  "image_width": 148,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|own": {
+  "file": "assets/type/72d808e9dc59b7ed.png",
+  "width": 71.0,
+  "image_width": 103,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|posture,": {
+  "file": "assets/type/a8994b375d32f19d.png",
+  "width": 137.0,
+  "image_width": 169,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|power": {
+  "file": "assets/type/5bde635ecc7de3ff.png",
+  "width": 104.0,
+  "image_width": 136,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|powerful": {
+  "file": "assets/type/01877198ccc5ee54.png",
+  "width": 147.0,
+  "image_width": 179,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|react,": {
+  "file": "assets/type/b7df95043cf882b4.png",
+  "width": 97.0,
+  "image_width": 129,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|real": {
+  "file": "assets/type/5e334c3c2d66e832.png",
+  "width": 63.0,
+  "image_width": 95,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|regret.": {
+  "file": "assets/type/ad535e87fc0c9994.png",
+  "width": 112.0,
+  "image_width": 144,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|respect": {
+  "file": "assets/type/c6dc74b0079dff0e.png",
+  "width": 126.0,
+  "image_width": 158,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|respect.": {
+  "file": "assets/type/cd407b0af119b518.png",
+  "width": 135.0,
+  "image_width": 167,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|room.": {
+  "file": "assets/type/c02295658030dfed.png",
+  "width": 98.0,
+  "image_width": 130,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|say": {
+  "file": "assets/type/46510faed07f4086.png",
+  "width": 57.0,
+  "image_width": 89,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|set": {
+  "file": "assets/type/eb9d77e9e6e16e5c.png",
+  "width": 52.0,
+  "image_width": 84,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|shake.": {
+  "file": "assets/type/57ff8f5691afa1c6.png",
+  "width": 108.0,
+  "image_width": 140,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|six,": {
+  "file": "assets/type/dbbe3caeccb0ed1b.png",
+  "width": 57.0,
+  "image_width": 89,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|skill": {
+  "file": "assets/type/9c502a0a06a9ab1c.png",
+  "width": 65.0,
+  "image_width": 97,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|slow,": {
+  "file": "assets/type/36341d0702635ccd.png",
+  "width": 85.0,
+  "image_width": 117,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|speak": {
+  "file": "assets/type/c99d20e17feeec37.png",
+  "width": 99.0,
+  "image_width": 131,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|start,": {
+  "file": "assets/type/f7ec09830c7989ad.png",
+  "width": 88.0,
+  "image_width": 120,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|steady": {
+  "file": "assets/type/19ba09501acf1f5d.png",
+  "width": 113.0,
+  "image_width": 145,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|strong": {
+  "file": "assets/type/72edbd9fa699808e.png",
+  "width": 109.0,
+  "image_width": 141,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|the": {
+  "file": "assets/type/f65173a49bdabd65.png",
+  "width": 56.0,
+  "image_width": 88,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|they": {
+  "file": "assets/type/5385683159f5175a.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|things": {
+  "file": "assets/type/ebb490cce48f94d1.png",
+  "width": 105.0,
+  "image_width": 137,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|three,": {
+  "file": "assets/type/176c473c8569d04b.png",
+  "width": 98.0,
+  "image_width": 130,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|to": {
+  "file": "assets/type/3c262c5319e275bb.png",
+  "width": 36.0,
+  "image_width": 68,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|two,": {
+  "file": "assets/type/2fb8b95eef1f1e1e.png",
+  "width": 73.0,
+  "image_width": 105,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|up": {
+  "file": "assets/type/f83162a45c861b87.png",
+  "width": 43.0,
+  "image_width": 75,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|uses": {
+  "file": "assets/type/86070300b3e21930.png",
+  "width": 76.0,
+  "image_width": 108,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|valuable": {
+  "file": "assets/type/ae3b3f7bd9c8bc7d.png",
+  "width": 140.0,
+  "image_width": 172,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|wake": {
+  "file": "assets/type/f832f016b2f9b546.png",
+  "width": 89.0,
+  "image_width": 121,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|weak": {
+  "file": "assets/type/91ae0d1a2b35b048.png",
+  "width": 89.0,
+  "image_width": 121,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|weight": {
+  "file": "assets/type/b08ad9259c6c3ab0.png",
+  "width": 115.0,
+  "image_width": 147,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|what": {
+  "file": "assets/type/1bb966016451324f.png",
+  "width": 84.0,
+  "image_width": 116,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|when": {
+  "file": "assets/type/dffd6b897a28f864.png",
+  "width": 91.0,
+  "image_width": 123,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|who": {
+  "file": "assets/type/eeaf50985fb87df2.png",
+  "width": 71.0,
+  "image_width": 103,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|will": {
+  "file": "assets/type/44c99778ee457edf.png",
+  "width": 56.0,
+  "image_width": 88,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|without": {
+  "file": "assets/type/ad44fbab187772b8.png",
+  "width": 129.0,
+  "image_width": 161,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|words": {
+  "file": "assets/type/fbcf8c64834863fe.png",
+  "width": 102.0,
+  "image_width": 134,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|world": {
+  "file": "assets/type/26b79ff342e38319.png",
+  "width": 94.0,
+  "image_width": 126,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|you": {
+  "file": "assets/type/2821b70a8e5fbd65.png",
+  "width": 62.0,
+  "image_width": 94,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|you.": {
+  "file": "assets/type/be67afb42929e6a9.png",
+  "width": 71.0,
+  "image_width": 103,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|your": {
+  "file": "assets/type/0ccf3caa0ef51e27.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|yourself": {
+  "file": "assets/type/37bc94e117948f4c.png",
+  "width": 134.0,
+  "image_width": 166,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|yourself,": {
+  "file": "assets/type/1e1aa76ffacb41dd.png",
+  "width": 143.0,
+  "image_width": 175,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|36|-1|white|yourself.": {
+  "file": "assets/type/b5ee26550232baf3.png",
+  "width": 143.0,
+  "image_width": 175,
+  "image_height": 76,
+  "baseline": 51,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|0|#5A564F|NOT LOUD. NEVER DESPERATE.": {
+  "file": "assets/type/995dae2fe1b6fa43.png",
+  "width": 423.0,
+  "image_width": 455,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|0|#5A564F|BEFORE YOU REACT": {
+  "file": "assets/type/34dd75535015cd00.png",
+  "width": 271.0,
+  "image_width": 303,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|0|#5A564F|IN EVERY ROOM": {
+  "file": "assets/type/161ee2be982aa8e7.png",
+  "width": 214.0,
+  "image_width": 246,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|0|#5A564F|ESPECIALLY ON HARD DAYS": {
+  "file": "assets/type/72c302809d17b18a.png",
+  "width": 380.0,
+  "image_width": 412,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|0|#5A564F|EARNED, NEVER FAKED": {
+  "file": "assets/type/bb0fc3febbbab25c.png",
+  "width": 311.0,
+  "image_width": 343,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|0|#5A564F|NO APOLOGY. NO EXPLANATION.": {
+  "file": "assets/type/25b8a1f59e8d0be8.png",
+  "width": 448.0,
+  "image_width": 480,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|0|#5A564F|HOW HE CARRIES HIMSELF": {
+  "file": "assets/type/688d8b67f2ed6620.png",
+  "width": 355.0,
+  "image_width": 387,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|27|0|#5A564F|EARN RESPECT. EVERY DAY.": {
+  "file": "assets/type/3a51ecfdc8852590.png",
+  "width": 384.0,
+  "image_width": 416,
+  "image_height": 66,
+  "baseline": 43,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|A": {
+  "file": "assets/type/2184657ea4fbbedb.png",
+  "width": 24.0,
+  "image_width": 56,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|Confidence": {
+  "file": "assets/type/521c5e527cfccd4b.png",
+  "width": 173.0,
+  "image_width": 205,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|He": {
+  "file": "assets/type/ed4800bd41b4c350.png",
+  "width": 42.0,
+  "image_width": 74,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|It": {
+  "file": "assets/type/54cdb92b33e15fb1.png",
+  "width": 22.0,
+  "image_width": 54,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|Learn": {
+  "file": "assets/type/b8a142798e35a19a.png",
+  "width": 85.0,
+  "image_width": 117,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|Master": {
+  "file": "assets/type/20a75ed8763d7a8b.png",
+  "width": 104.0,
+  "image_width": 136,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|Number": {
+  "file": "assets/type/8bac13a07100308a.png",
+  "width": 122.0,
+  "image_width": 154,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|Pause": {
+  "file": "assets/type/a83e8f3089ee2a00.png",
+  "width": 91.0,
+  "image_width": 123,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|Remember,": {
+  "file": "assets/type/1ace181c8b8791e4.png",
+  "width": 174.0,
+  "image_width": 206,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|Say": {
+  "file": "assets/type/f4a2940ce304f645.png",
+  "width": 54.0,
+  "image_width": 86,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|Straight": {
+  "file": "assets/type/2289665ae7e9ac7e.png",
+  "width": 123.0,
+  "image_width": 155,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|Train": {
+  "file": "assets/type/acf206b5f0f1bd24.png",
+  "width": 78.0,
+  "image_width": 110,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|a": {
+  "file": "assets/type/990ac9d906e9dcca.png",
+  "width": 18.0,
+  "image_width": 50,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|ability": {
+  "file": "assets/type/ebed7ed38781c14c.png",
+  "width": 90.0,
+  "image_width": 122,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|about": {
+  "file": "assets/type/1036ad21ac2baaa1.png",
+  "width": 88.0,
+  "image_width": 120,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|and": {
+  "file": "assets/type/4d8636441e877366.png",
+  "width": 57.0,
+  "image_width": 89,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|anger": {
+  "file": "assets/type/d346be206a799c2a.png",
+  "width": 87.0,
+  "image_width": 119,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|any": {
+  "file": "assets/type/c1b0a1fa616aeed4.png",
+  "width": 53.0,
+  "image_width": 85,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|approval": {
+  "file": "assets/type/d10032392175e025.png",
+  "width": 128.0,
+  "image_width": 160,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|be": {
+  "file": "assets/type/f0feb1ce7c34ae34.png",
+  "width": 38.0,
+  "image_width": 70,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|because": {
+  "file": "assets/type/89dee533208bfecc.png",
+  "width": 124.0,
+  "image_width": 156,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|become": {
+  "file": "assets/type/42e4b0a4adcabe1a.png",
+  "width": 122.0,
+  "image_width": 154,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|before": {
+  "file": "assets/type/e774b58d2447ae9f.png",
+  "width": 98.0,
+  "image_width": 130,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|beg": {
+  "file": "assets/type/b181592e9956efa5.png",
+  "width": 58.0,
+  "image_width": 90,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|body,": {
+  "file": "assets/type/8798b020a286d6a7.png",
+  "width": 83.0,
+  "image_width": 115,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|boundaries.": {
+  "file": "assets/type/94736c1c8f39dc83.png",
+  "width": 175.0,
+  "image_width": 207,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|build": {
+  "file": "assets/type/503f495d81dccb72.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|built": {
+  "file": "assets/type/94de5b77e7c0bbf9.png",
+  "width": 68.0,
+  "image_width": 100,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|calm": {
+  "file": "assets/type/434a1d4231d50414.png",
+  "width": 73.0,
+  "image_width": 105,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|calm,": {
+  "file": "assets/type/038cb1519fb82b85.png",
+  "width": 81.0,
+  "image_width": 113,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|can": {
+  "file": "assets/type/e76b4572ee258399.png",
+  "width": 54.0,
+  "image_width": 86,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|carries": {
+  "file": "assets/type/5d6c4369ddbd560d.png",
+  "width": 100.0,
+  "image_width": 132,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|carry": {
+  "file": "assets/type/3d0f852f1b45b521.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|chase": {
+  "file": "assets/type/b841260471009e20.png",
+  "width": 87.0,
+  "image_width": 119,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|clean": {
+  "file": "assets/type/8386e2d93f18f07d.png",
+  "width": 80.0,
+  "image_width": 112,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|competent.": {
+  "file": "assets/type/58118f04e7114ceb.png",
+  "width": 175.0,
+  "image_width": 207,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|confident": {
+  "file": "assets/type/101b482ccc1a8d88.png",
+  "width": 145.0,
+  "image_width": 177,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|contact,": {
+  "file": "assets/type/3aeac0148de3f76d.png",
+  "width": 124.0,
+  "image_width": 156,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|control": {
+  "file": "assets/type/f4b80f571bb6f832.png",
+  "width": 108.0,
+  "image_width": 140,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|day.": {
+  "file": "assets/type/0d32405b23352430.png",
+  "width": 62.0,
+  "image_width": 94,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|discipline": {
+  "file": "assets/type/368f96c5405dffc9.png",
+  "width": 141.0,
+  "image_width": 173,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|do": {
+  "file": "assets/type/63f5e134f4fe06ef.png",
+  "width": 40.0,
+  "image_width": 72,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|dominating": {
+  "file": "assets/type/6752025f2f0f5f5d.png",
+  "width": 174.0,
+  "image_width": 206,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|dress,": {
+  "file": "assets/type/dab4d167f2865523.png",
+  "width": 89.0,
+  "image_width": 121,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|early,": {
+  "file": "assets/type/fb408b1e518765ca.png",
+  "width": 80.0,
+  "image_width": 112,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|earn": {
+  "file": "assets/type/189a6fd5ce616ffe.png",
+  "width": 67.0,
+  "image_width": 99,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|emotions.": {
+  "file": "assets/type/28e381df8e842521.png",
+  "width": 150.0,
+  "image_width": 182,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|especially": {
+  "file": "assets/type/25fba1038f942419.png",
+  "width": 145.0,
+  "image_width": 177,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|every": {
+  "file": "assets/type/e377578f3023d117.png",
+  "width": 81.0,
+  "image_width": 113,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|eye": {
+  "file": "assets/type/f43aa254ebb64e71.png",
+  "width": 53.0,
+  "image_width": 85,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|faked.": {
+  "file": "assets/type/4b8d930addc71773.png",
+  "width": 92.0,
+  "image_width": 124,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|fear,": {
+  "file": "assets/type/800acfe83bbc6e28.png",
+  "width": 67.0,
+  "image_width": 99,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|feel": {
+  "file": "assets/type/8474da8f458e921f.png",
+  "width": 56.0,
+  "image_width": 88,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|few": {
+  "file": "assets/type/831eda1130b4beee.png",
+  "width": 55.0,
+  "image_width": 87,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|finish": {
+  "file": "assets/type/1ad99c8b96650099.png",
+  "width": 81.0,
+  "image_width": 113,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|five,": {
+  "file": "assets/type/19187e228e13decb.png",
+  "width": 62.0,
+  "image_width": 94,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|focused,": {
+  "file": "assets/type/5512acd00e9fcd9d.png",
+  "width": 128.0,
+  "image_width": 160,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|for": {
+  "file": "assets/type/f3eb49e1eb06a98b.png",
+  "width": 43.0,
+  "image_width": 75,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|four,": {
+  "file": "assets/type/8026fd883ba068d8.png",
+  "width": 70.0,
+  "image_width": 102,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|impossible": {
+  "file": "assets/type/c37697deaf6ab698.png",
+  "width": 160.0,
+  "image_width": 192,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|in": {
+  "file": "assets/type/1e3dc6507e0f3058.png",
+  "width": 28.0,
+  "image_width": 60,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|is": {
+  "file": "assets/type/e1989ca87eba23bd.png",
+  "width": 24.0,
+  "image_width": 56,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|it.": {
+  "file": "assets/type/0808f2da7f037667.png",
+  "width": 30.0,
+  "image_width": 62,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|king.": {
+  "file": "assets/type/0467b7693847f227.png",
+  "width": 73.0,
+  "image_width": 105,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|less": {
+  "file": "assets/type/72a0844086702999.png",
+  "width": 57.0,
+  "image_width": 89,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|like": {
+  "file": "assets/type/b06596ae668063f4.png",
+  "width": 52.0,
+  "image_width": 84,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|listen": {
+  "file": "assets/type/ee945f8284d0468c.png",
+  "width": 82.0,
+  "image_width": 114,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|loud.": {
+  "file": "assets/type/199c90b35f2a4688.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|makes": {
+  "file": "assets/type/8b59a0477ce52682.png",
+  "width": 98.0,
+  "image_width": 130,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|man": {
+  "file": "assets/type/7bdd8c822c95202a.png",
+  "width": 67.0,
+  "image_width": 99,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|mastering": {
+  "file": "assets/type/3bf7f0fbe4d4f725.png",
+  "width": 153.0,
+  "image_width": 185,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|men": {
+  "file": "assets/type/54223e7dd8a8dead.png",
+  "width": 68.0,
+  "image_width": 100,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|money.": {
+  "file": "assets/type/dfd60b50fadabcf7.png",
+  "width": 111.0,
+  "image_width": 143,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|more": {
+  "file": "assets/type/3da48c235f0c87a4.png",
+  "width": 80.0,
+  "image_width": 112,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|more.": {
+  "file": "assets/type/64bded75afe68880.png",
+  "width": 88.0,
+  "image_width": 120,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|movements.": {
+  "file": "assets/type/fd514e732ab78e1e.png",
+  "width": 187.0,
+  "image_width": 219,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|never": {
+  "file": "assets/type/7e05937303ea7e5a.png",
+  "width": 84.0,
+  "image_width": 116,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|no": {
+  "file": "assets/type/f89ddce2c8e0374a.png",
+  "width": 39.0,
+  "image_width": 71,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|not": {
+  "file": "assets/type/a15c850623573c58.png",
+  "width": 52.0,
+  "image_width": 84,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|on": {
+  "file": "assets/type/08225ecce7104bee.png",
+  "width": 39.0,
+  "image_width": 71,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|one,": {
+  "file": "assets/type/6e578465d2fe3a27.png",
+  "width": 65.0,
+  "image_width": 97,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|or": {
+  "file": "assets/type/d23b9decb5f7131b.png",
+  "width": 32.0,
+  "image_width": 64,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|others.": {
+  "file": "assets/type/01f4ce2ec87a0dbd.png",
+  "width": 105.0,
+  "image_width": 137,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|own": {
+  "file": "assets/type/15314df088181674.png",
+  "width": 64.0,
+  "image_width": 96,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|posture,": {
+  "file": "assets/type/d55764c896bc3f36.png",
+  "width": 124.0,
+  "image_width": 156,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|power": {
+  "file": "assets/type/167097b3965ff5d2.png",
+  "width": 94.0,
+  "image_width": 126,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|powerful": {
+  "file": "assets/type/eae97f6859da64df.png",
+  "width": 132.0,
+  "image_width": 164,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|react,": {
+  "file": "assets/type/2d56fa6482240aa8.png",
+  "width": 86.0,
+  "image_width": 118,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|real": {
+  "file": "assets/type/e80fb493fc24e0ac.png",
+  "width": 56.0,
+  "image_width": 88,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|regret.": {
+  "file": "assets/type/b9fdf7fb73f6ae77.png",
+  "width": 102.0,
+  "image_width": 134,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|respect": {
+  "file": "assets/type/fd771e3788dae7b1.png",
+  "width": 113.0,
+  "image_width": 145,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|respect.": {
+  "file": "assets/type/6a93e2da407b9be2.png",
+  "width": 121.0,
+  "image_width": 153,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|room.": {
+  "file": "assets/type/698d926c47af6804.png",
+  "width": 89.0,
+  "image_width": 121,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|say": {
+  "file": "assets/type/e7a0b79c5d921704.png",
+  "width": 49.0,
+  "image_width": 81,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|set": {
+  "file": "assets/type/1edca507f207a238.png",
+  "width": 47.0,
+  "image_width": 79,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|shake.": {
+  "file": "assets/type/9cf8d4e569d258d1.png",
+  "width": 95.0,
+  "image_width": 127,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|six,": {
+  "file": "assets/type/d20e23362d687cd6.png",
+  "width": 50.0,
+  "image_width": 82,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|skill": {
+  "file": "assets/type/f36b085ab1d43d04.png",
+  "width": 57.0,
+  "image_width": 89,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|slow,": {
+  "file": "assets/type/a024cfb8794c34df.png",
+  "width": 76.0,
+  "image_width": 108,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|speak": {
+  "file": "assets/type/cedbf73caf2003d6.png",
+  "width": 87.0,
+  "image_width": 119,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|start,": {
+  "file": "assets/type/47e6b6936ad97a6a.png",
+  "width": 79.0,
+  "image_width": 111,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|steady": {
+  "file": "assets/type/21c2bd718d58d408.png",
+  "width": 100.0,
+  "image_width": 132,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|strong": {
+  "file": "assets/type/0889df5ed136beb8.png",
+  "width": 99.0,
+  "image_width": 131,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|the": {
+  "file": "assets/type/5b0f839810b50a4e.png",
+  "width": 51.0,
+  "image_width": 83,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|they": {
+  "file": "assets/type/1be75b6452883537.png",
+  "width": 67.0,
+  "image_width": 99,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|things": {
+  "file": "assets/type/407fe211d376b2c4.png",
+  "width": 95.0,
+  "image_width": 127,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|three,": {
+  "file": "assets/type/96d576fb0eca979a.png",
+  "width": 89.0,
+  "image_width": 121,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|to": {
+  "file": "assets/type/207a67ca29d9f94b.png",
+  "width": 33.0,
+  "image_width": 65,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|two,": {
+  "file": "assets/type/88f7db618633e5a9.png",
+  "width": 66.0,
+  "image_width": 98,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|up": {
+  "file": "assets/type/f82ce6b6749a2771.png",
+  "width": 39.0,
+  "image_width": 71,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|uses": {
+  "file": "assets/type/c2e2c1b6253a007a.png",
+  "width": 68.0,
+  "image_width": 100,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|valuable": {
+  "file": "assets/type/63ca471956e4208b.png",
+  "width": 123.0,
+  "image_width": 155,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|wake": {
+  "file": "assets/type/b0f1aa34196c25ed.png",
+  "width": 78.0,
+  "image_width": 110,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|weak": {
+  "file": "assets/type/02439fee75c79e55.png",
+  "width": 78.0,
+  "image_width": 110,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|weight": {
+  "file": "assets/type/b8703390e8847712.png",
+  "width": 104.0,
+  "image_width": 136,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|what": {
+  "file": "assets/type/27314f1fdf8e8005.png",
+  "width": 75.0,
+  "image_width": 107,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|when": {
+  "file": "assets/type/44821ca2e23bae45.png",
+  "width": 82.0,
+  "image_width": 114,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|who": {
+  "file": "assets/type/c9d9f8ced925f296.png",
+  "width": 64.0,
+  "image_width": 96,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|will": {
+  "file": "assets/type/f8cee2a4474ef9cf.png",
+  "width": 50.0,
+  "image_width": 82,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|without": {
+  "file": "assets/type/348d797df8e8709f.png",
+  "width": 117.0,
+  "image_width": 149,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|words": {
+  "file": "assets/type/7a7449ae3ea71467.png",
+  "width": 92.0,
+  "image_width": 124,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|world": {
+  "file": "assets/type/234a3932b789e638.png",
+  "width": 85.0,
+  "image_width": 117,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|you": {
+  "file": "assets/type/1d15b8f26c9a1041.png",
+  "width": 55.0,
+  "image_width": 87,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|you.": {
+  "file": "assets/type/2a6cd4b2b32c12fc.png",
+  "width": 63.0,
+  "image_width": 95,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|your": {
+  "file": "assets/type/e23facdc16ab864c.png",
+  "width": 67.0,
+  "image_width": 99,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|yourself": {
+  "file": "assets/type/87b95edc1fcc03a6.png",
+  "width": 119.0,
+  "image_width": 151,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|yourself,": {
+  "file": "assets/type/51b1de2709889bbb.png",
+  "width": 127.0,
+  "image_width": 159,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Instrument-Sans-1.ttf|32|-1|white|yourself.": {
+  "file": "assets/type/42227ae7c1a32609.png",
+  "width": 127.0,
+  "image_width": 159,
+  "image_height": 72,
+  "baseline": 48,
+  "pad": 16
+ },
+ "Anton-0.ttf|72|-0.5|#1E1C1A|A POWERFUL": {
+  "file": "assets/type/6d5ffb4e00504283.png",
+  "width": 323.5,
+  "image_width": 356,
+  "image_height": 141,
+  "baseline": 101,
+  "pad": 16
+ },
+ "Anton-0.ttf|72|-0.5|#D7372C|MAN": {
+  "file": "assets/type/755c9b4652f5a777.png",
+  "width": 124.0,
+  "image_width": 156,
+  "image_height": 141,
+  "baseline": 101,
+  "pad": 16
+ },
+ "Anton-0.ttf|66|-0.5|#1E1C1A|CONTROL YOUR": {
+  "file": "assets/type/4df177f0879bce25.png",
+  "width": 343.5,
+  "image_width": 376,
+  "image_height": 132,
+  "baseline": 94,
+  "pad": 16
+ },
+ "Anton-0.ttf|66|-0.5|#D7372C|EMOTIONS": {
+  "file": "assets/type/301f95a6e0104f46.png",
+  "width": 240.5,
+  "image_width": 273,
+  "image_height": 132,
+  "baseline": 94,
+  "pad": 16
+ },
+ "Anton-0.ttf|62|-0.5|#1E1C1A|SPEAK LESS.": {
+  "file": "assets/type/3ace174aca5d2f64.png",
+  "width": 276.0,
+  "image_width": 308,
+  "image_height": 126,
+  "baseline": 89,
+  "pad": 16
+ },
+ "Anton-0.ttf|62|-0.5|#1E1C1A|LISTEN ": {
+  "file": "assets/type/af2a3d5b7a142d53.png",
+  "width": 162.0,
+  "image_width": 194,
+  "image_height": 126,
+  "baseline": 89,
+  "pad": 16
+ },
+ "Anton-0.ttf|62|-0.5|#D7372C|MORE.": {
+  "file": "assets/type/0be3158bc89e5545.png",
+  "width": 144.0,
+  "image_width": 176,
+  "image_height": 126,
+  "baseline": 89,
+  "pad": 16
+ },
+ "Anton-0.ttf|58|-0.5|#1E1C1A|DISCIPLINE EVERY": {
+  "file": "assets/type/a7da6b2c68e2e9e3.png",
+  "width": 361.5,
+  "image_width": 394,
+  "image_height": 121,
+  "baseline": 85,
+  "pad": 16
+ },
+ "Anton-0.ttf|58|-0.5|#D7372C|DAY": {
+  "file": "assets/type/863eb0e959725764.png",
+  "width": 82.0,
+  "image_width": 114,
+  "image_height": 121,
+  "baseline": 85,
+  "pad": 16
+ },
+ "Anton-0.ttf|64|-0.5|#1E1C1A|BECOME": {
+  "file": "assets/type/58f34f134c60b05c.png",
+  "width": 189.5,
+  "image_width": 222,
+  "image_height": 130,
+  "baseline": 92,
+  "pad": 16
+ },
+ "Anton-0.ttf|64|-0.5|#D7372C|COMPETENT": {
+  "file": "assets/type/7e2c8925370347a2.png",
+  "width": 269.0,
+  "image_width": 301,
+  "image_height": 130,
+  "baseline": 92,
+  "pad": 16
+ },
+ "Anton-0.ttf|64|-0.5|#1E1C1A|SET STRONG": {
+  "file": "assets/type/488b731aa1af6f02.png",
+  "width": 271.5,
+  "image_width": 304,
+  "image_height": 130,
+  "baseline": 92,
+  "pad": 16
+ },
+ "Anton-0.ttf|64|-0.5|#D7372C|BOUNDARIES": {
+  "file": "assets/type/7d082cc64438b1f7.png",
+  "width": 284.5,
+  "image_width": 317,
+  "image_height": 130,
+  "baseline": 92,
+  "pad": 16
+ },
+ "Anton-0.ttf|56|-0.5|#1E1C1A|CARRY YOURSELF": {
+  "file": "assets/type/4640302320ca77dc.png",
+  "width": 338.5,
+  "image_width": 371,
+  "image_height": 117,
+  "baseline": 82,
+  "pad": 16
+ },
+ "Anton-0.ttf|56|-0.5|#1E1C1A|LIKE A ": {
+  "file": "assets/type/4769494d2eda1802.png",
+  "width": 134.0,
+  "image_width": 166,
+  "image_height": 117,
+  "baseline": 82,
+  "pad": 16
+ },
+ "Anton-0.ttf|56|-0.5|#D7372C|KING": {
+  "file": "assets/type/7999c49de77c9195.png",
+  "width": 92.5,
+  "image_width": 125,
+  "image_height": 117,
+  "baseline": 82,
+  "pad": 16
+ },
+ "Anton-0.ttf|66|-0.5|#1E1C1A|MASTER": {
+  "file": "assets/type/cd6f8d1474a5f183.png",
+  "width": 192.5,
+  "image_width": 225,
+  "image_height": 132,
+  "baseline": 94,
+  "pad": 16
+ },
+ "Anton-0.ttf|66|-0.5|#D7372C|YOURSELF": {
+  "file": "assets/type/5da07986170e3640.png",
+  "width": 228.5,
+  "image_width": 261,
+  "image_height": 132,
+  "baseline": 94,
+  "pad": 16
+ }
+}

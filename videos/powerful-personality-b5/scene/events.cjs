@@ -1,0 +1,10 @@
+module.exports={
+ scene1:0.000,
+ scene2:6.181,
+ scene3:14.890,
+ scene4:23.042,
+ scene5:33.028,
+ scene6:42.422,
+ scene7:50.876,
+ scene8:60.224,
+};

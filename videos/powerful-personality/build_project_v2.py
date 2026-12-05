@@ -189,9 +189,10 @@ def main():
             sfx.append({"time": round(s + dur * 0.30, 3), "kind": "paper", "gain": 0.02})
 
         # payoff chips
-        chip_gap = 92
+        chip_y_cursor = info_y
         for ci, (ctext, csize, ccolor, frac) in enumerate(chips):
-            cy = info_y + ci * (csize + 26)
+            cy = chip_y_cursor
+            chip_y_cursor = cy + round(csize * 1.45 + 18)
             layers.append({
                 "id": f"s{n}-chip{ci+1}", "type": "text", "text": ctext, "x": hx, "y": cy,
                 "w": 720 if prop else 1030, "size": csize, "bold": True, "color": ccolor,
@@ -223,7 +224,7 @@ def main():
             "layers": layers,
         })
         print(f"s{n} heading_lines={lines} scene_y={sc_y} scene={sc_w}x{sc_h} info_y={info_y} "
-              f"chips_bottom={info_y + sum(c[1] + 26 for c in chips)}")
+              f"chips_bottom={info_y + sum(round(c[1] * 1.45 + 18) for c in chips)}")
 
     project = {
         "version": 1, "style": "B1", "width": 720, "height": 1280, "fps": 30,

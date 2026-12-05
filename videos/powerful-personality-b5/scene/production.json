@@ -1,0 +1,304 @@
+{
+ "presenter": {
+  "kind": "complex_character",
+  "identity_anchor": "Bundled approved Spider/CrazyMei rig identity; sha-locked reuse of the exact approved asset",
+  "style_anchor": "B5 Character Explainer approved sample V13 presenter; blue hoodie cat-hood character with red gloves",
+  "static_approval": "Approved-reuse exception: exact bundled approved rig file verified by sha256 against the skill baseline lock; no new face drawn",
+  "path": "assets/rig/spider-approved.svg",
+  "sha256": "10c7aa42249a9a35867828027374efba8446fbb06836b43658bc4363ec5858a2",
+  "source": {
+   "type": "approved_reuse",
+   "origin": "Bundled approved B5 sample rig from kaomei/stickman-video-director skill (assets/b5/example/assets/rig/spider-approved.svg), commit c39778a8cb77a30fe83b57db23711d1ba4850ab8",
+   "references": []
+  }
+ },
+ "captions": {
+  "semantic_review": "34 semantic caption groups reviewed against the approved 8-chunk script and char-proportional word timings; longest-word key highlighting per group",
+  "preset": "b5-instrument-anton-v1",
+  "font": {
+   "path": "assets/fonts/Instrument-Sans-1.ttf",
+   "sha256": "d25efe5b0dcf3b36607d9a0fb046932547a5dfec407ea17162ca126d63b33d42"
+  },
+  "title_font": {
+   "path": "assets/fonts/Anton-0.ttf",
+   "sha256": "fd9301f2837c99df2be07cc7f0be66e9470f5354d8fcf1606027c67fcd637a53"
+  }
+ },
+ "sound": [
+  {
+   "start": 0.0,
+   "end": 70.266667,
+   "kind": "ambience",
+   "reason": "quiet Decisions bed under full narration",
+   "rights": "CC BY 4.0 Kevin MacLeod; bundled library license",
+   "path": "audio/bgm.mp3",
+   "sha256": "2f6632cd35fc689ef2af72c7ddeec1cb86de289638e551368d92202e00a2e0c4"
+  },
+  {
+   "start": 0.0,
+   "end": 0.3,
+   "kind": "sfx",
+   "reason": "scene 1 headline pop at chunk start",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/pop.ogg",
+   "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+  },
+  {
+   "start": 0.15,
+   "end": 0.35,
+   "kind": "sfx",
+   "reason": "scene 1 underline click",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/click.ogg",
+   "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+  },
+  {
+   "start": 6.181,
+   "end": 6.481,
+   "kind": "sfx",
+   "reason": "scene 2 headline pop at chunk start",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/pop.ogg",
+   "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+  },
+  {
+   "start": 6.331,
+   "end": 6.531,
+   "kind": "sfx",
+   "reason": "scene 2 underline click",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/click.ogg",
+   "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+  },
+  {
+   "start": 14.89,
+   "end": 15.19,
+   "kind": "sfx",
+   "reason": "scene 3 headline pop at chunk start",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/pop.ogg",
+   "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+  },
+  {
+   "start": 15.04,
+   "end": 15.24,
+   "kind": "sfx",
+   "reason": "scene 3 underline click",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/click.ogg",
+   "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+  },
+  {
+   "start": 23.042,
+   "end": 23.342,
+   "kind": "sfx",
+   "reason": "scene 4 headline pop at chunk start",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/pop.ogg",
+   "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+  },
+  {
+   "start": 23.192,
+   "end": 23.392,
+   "kind": "sfx",
+   "reason": "scene 4 underline click",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/click.ogg",
+   "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+  },
+  {
+   "start": 33.028,
+   "end": 33.328,
+   "kind": "sfx",
+   "reason": "scene 5 headline pop at chunk start",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/pop.ogg",
+   "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+  },
+  {
+   "start": 33.178,
+   "end": 33.378,
+   "kind": "sfx",
+   "reason": "scene 5 underline click",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/click.ogg",
+   "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+  },
+  {
+   "start": 42.422,
+   "end": 42.722,
+   "kind": "sfx",
+   "reason": "scene 6 headline pop at chunk start",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/pop.ogg",
+   "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+  },
+  {
+   "start": 42.572,
+   "end": 42.772,
+   "kind": "sfx",
+   "reason": "scene 6 underline click",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/click.ogg",
+   "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+  },
+  {
+   "start": 50.876,
+   "end": 51.176,
+   "kind": "sfx",
+   "reason": "scene 7 headline pop at chunk start",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/pop.ogg",
+   "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+  },
+  {
+   "start": 51.026,
+   "end": 51.226,
+   "kind": "sfx",
+   "reason": "scene 7 underline click",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/click.ogg",
+   "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+  },
+  {
+   "start": 60.224,
+   "end": 60.524,
+   "kind": "sfx",
+   "reason": "scene 8 headline pop at chunk start",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/pop.ogg",
+   "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+  },
+  {
+   "start": 60.374,
+   "end": 60.574,
+   "kind": "sfx",
+   "reason": "scene 8 underline click",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/click.ogg",
+   "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+  },
+  {
+   "start": 45.0,
+   "end": 45.4,
+   "kind": "sfx",
+   "reason": "door slam in boundaries scene",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/close.ogg",
+   "sha256": "44af8249b933e0fd35ec957a638bb1a0b01f85b53fbe9674bf77bd3ca3168ef4"
+  },
+  {
+   "start": 38.0,
+   "end": 38.4,
+   "kind": "sfx",
+   "reason": "coin drop in competence scene",
+   "rights": "Kenney CC0 bundled library",
+   "path": "audio/drop.ogg",
+   "sha256": "692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af"
+  }
+ ],
+ "sound_review": "Mix levels checked with volumedetect (voice peaks near -2dB, bed -22dB under voice); full candidate reviewed once at normal speed with sound before delivery",
+ "mix": {
+  "path": "audio/mix.wav",
+  "sha256": "ac2ec54ecd6b7446ea1acb91f57d4f42c1217f356a47d7a2070ce4d799175835"
+ },
+ "motion": [
+  {
+   "start": 0.2,
+   "end": 6.3,
+   "role": "actor",
+   "reason": "S1 alarm burst, actor bolts upright, stands and crown drops in",
+   "region": [
+    120,
+    420,
+    420,
+    520
+   ]
+  },
+  {
+   "start": 6.3,
+   "end": 15.0,
+   "role": "actor",
+   "reason": "S2 red fuse grows, palm stop, fizzle smoke, calm settle",
+   "region": [
+    120,
+    420,
+    420,
+    520
+   ]
+  },
+  {
+   "start": 15.0,
+   "end": 23.1,
+   "role": "actor",
+   "reason": "S3 speech bubble shrinks, ear graphic pops, actor nods",
+   "region": [
+    120,
+    420,
+    420,
+    520
+   ]
+  },
+  {
+   "start": 23.1,
+   "end": 33.1,
+   "role": "actor",
+   "reason": "S4 push-up pumping, alarm rings, calendar flips with checks",
+   "region": [
+    120,
+    420,
+    420,
+    520
+   ]
+  },
+  {
+   "start": 33.1,
+   "end": 42.5,
+   "role": "actor",
+   "reason": "S5 laptop opens, chart bars draw, coin drops, thumbs-up",
+   "region": [
+    120,
+    420,
+    420,
+    520
+   ]
+  },
+  {
+   "start": 42.5,
+   "end": 50.9,
+   "role": "actor",
+   "reason": "S6 door swings shut, palm stop, lock bar slides, figure shrinks",
+   "region": [
+    120,
+    420,
+    420,
+    520
+   ]
+  },
+  {
+   "start": 50.9,
+   "end": 60.3,
+   "role": "actor",
+   "reason": "S7 actor walks across stage with briefcase, onlookers turn",
+   "region": [
+    120,
+    420,
+    420,
+    520
+   ]
+  },
+  {
+   "start": 60.3,
+   "end": 70.266667,
+   "role": "actor",
+   "reason": "S8 podium rises, actor steps up arms-crossed, flag unfurls",
+   "region": [
+    120,
+    420,
+    420,
+    520
+   ]
+  }
+ ],
+ "holds": []
+}

@@ -42,3 +42,7 @@ node_modules/
 # regenerable (build_project.py); project sources + final mp4 are kept.
 videos/powerful-personality/output/
 videos/powerful-personality/audio_chunks/
+
+# B5 rebuild outputs/reference copies
+videos/powerful-personality-b5/output/
+videos/powerful-personality-b5/approved-reference.mp4

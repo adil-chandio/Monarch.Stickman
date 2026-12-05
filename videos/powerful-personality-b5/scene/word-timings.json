@@ -1,0 +1,930 @@
+{
+ "duration": 69.621,
+ "language": "en",
+ "words": [
+  {
+   "text": "A",
+   "screen": "A",
+   "start": 0.2,
+   "end": 0.298375
+  },
+  {
+   "text": "powerful",
+   "screen": "powerful",
+   "start": 0.298375,
+   "end": 1.085375
+  },
+  {
+   "text": "man",
+   "screen": "man",
+   "start": 1.085375,
+   "end": 1.3805
+  },
+  {
+   "text": "is",
+   "screen": "is",
+   "start": 1.3805,
+   "end": 1.57725
+  },
+  {
+   "text": "not",
+   "screen": "not",
+   "start": 1.57725,
+   "end": 1.872375
+  },
+  {
+   "text": "loud.",
+   "screen": "loud.",
+   "start": 1.872375,
+   "end": 2.36425
+  },
+  {
+   "text": "He",
+   "screen": "He",
+   "start": 2.36425,
+   "end": 2.561
+  },
+  {
+   "text": "is",
+   "screen": "is",
+   "start": 2.591,
+   "end": 2.770714
+  },
+  {
+   "text": "calm,",
+   "screen": "calm,",
+   "start": 2.770714,
+   "end": 3.22
+  },
+  {
+   "text": "focused,",
+   "screen": "focused,",
+   "start": 3.22,
+   "end": 3.938857
+  },
+  {
+   "text": "and",
+   "screen": "and",
+   "start": 3.938857,
+   "end": 4.208429
+  },
+  {
+   "text": "impossible",
+   "screen": "impossible",
+   "start": 4.208429,
+   "end": 5.107
+  },
+  {
+   "text": "to",
+   "screen": "to",
+   "start": 5.137,
+   "end": 5.303
+  },
+  {
+   "text": "shake.",
+   "screen": "shake.",
+   "start": 5.303,
+   "end": 5.801
+  },
+  {
+   "text": "Number",
+   "screen": "Number",
+   "start": 6.181,
+   "end": 6.710429
+  },
+  {
+   "text": "one,",
+   "screen": "one,",
+   "start": 6.710429,
+   "end": 7.063381
+  },
+  {
+   "text": "control",
+   "screen": "control",
+   "start": 7.063381,
+   "end": 7.681048
+  },
+  {
+   "text": "your",
+   "screen": "your",
+   "start": 7.681048,
+   "end": 8.034
+  },
+  {
+   "text": "emotions.",
+   "screen": "emotions.",
+   "start": 8.064,
+   "end": 8.847783
+  },
+  {
+   "text": "Pause",
+   "screen": "Pause",
+   "start": 8.847783,
+   "end": 9.283217
+  },
+  {
+   "text": "before",
+   "screen": "before",
+   "start": 9.283217,
+   "end": 9.805739
+  },
+  {
+   "text": "you",
+   "screen": "you",
+   "start": 9.805739,
+   "end": 10.067
+  },
+  {
+   "text": "react,",
+   "screen": "react,",
+   "start": 10.097,
+   "end": 10.625889
+  },
+  {
+   "text": "because",
+   "screen": "because",
+   "start": 10.625889,
+   "end": 11.242926
+  },
+  {
+   "text": "anger",
+   "screen": "anger",
+   "start": 11.242926,
+   "end": 11.683667
+  },
+  {
+   "text": "makes",
+   "screen": "makes",
+   "start": 11.683667,
+   "end": 12.124407
+  },
+  {
+   "text": "weak",
+   "screen": "weak",
+   "start": 12.124407,
+   "end": 12.477
+  },
+  {
+   "text": "men",
+   "screen": "men",
+   "start": 12.507,
+   "end": 12.768261
+  },
+  {
+   "text": "say",
+   "screen": "say",
+   "start": 12.768261,
+   "end": 13.029522
+  },
+  {
+   "text": "things",
+   "screen": "things",
+   "start": 13.029522,
+   "end": 13.552043
+  },
+  {
+   "text": "they",
+   "screen": "they",
+   "start": 13.552043,
+   "end": 13.900391
+  },
+  {
+   "text": "regret.",
+   "screen": "regret.",
+   "start": 13.900391,
+   "end": 14.51
+  },
+  {
+   "text": "Number",
+   "screen": "Number",
+   "start": 14.89,
+   "end": 15.445
+  },
+  {
+   "text": "two,",
+   "screen": "two,",
+   "start": 15.445,
+   "end": 15.815
+  },
+  {
+   "text": "speak",
+   "screen": "speak",
+   "start": 15.815,
+   "end": 16.2775
+  },
+  {
+   "text": "less",
+   "screen": "less",
+   "start": 16.2775,
+   "end": 16.6475
+  },
+  {
+   "text": "and",
+   "screen": "and",
+   "start": 16.6475,
+   "end": 16.925
+  },
+  {
+   "text": "listen",
+   "screen": "listen",
+   "start": 16.955,
+   "end": 17.530538
+  },
+  {
+   "text": "more.",
+   "screen": "more.",
+   "start": 17.530538,
+   "end": 18.010154
+  },
+  {
+   "text": "A",
+   "screen": "A",
+   "start": 18.010154,
+   "end": 18.106077
+  },
+  {
+   "text": "calm",
+   "screen": "calm",
+   "start": 18.106077,
+   "end": 18.489769
+  },
+  {
+   "text": "man",
+   "screen": "man",
+   "start": 18.489769,
+   "end": 18.777538
+  },
+  {
+   "text": "who",
+   "screen": "who",
+   "start": 18.777538,
+   "end": 19.065308
+  },
+  {
+   "text": "uses",
+   "screen": "uses",
+   "start": 19.065308,
+   "end": 19.449
+  },
+  {
+   "text": "few",
+   "screen": "few",
+   "start": 19.479,
+   "end": 19.756222
+  },
+  {
+   "text": "words",
+   "screen": "words",
+   "start": 19.756222,
+   "end": 20.218259
+  },
+  {
+   "text": "carries",
+   "screen": "carries",
+   "start": 20.218259,
+   "end": 20.865111
+  },
+  {
+   "text": "more",
+   "screen": "more",
+   "start": 20.865111,
+   "end": 21.234741
+  },
+  {
+   "text": "weight",
+   "screen": "weight",
+   "start": 21.234741,
+   "end": 21.789185
+  },
+  {
+   "text": "in",
+   "screen": "in",
+   "start": 21.789185,
+   "end": 21.974
+  },
+  {
+   "text": "any",
+   "screen": "any",
+   "start": 22.004,
+   "end": 22.25075
+  },
+  {
+   "text": "room.",
+   "screen": "room.",
+   "start": 22.25075,
+   "end": 22.662
+  },
+  {
+   "text": "Number",
+   "screen": "Number",
+   "start": 23.042,
+   "end": 23.506222
+  },
+  {
+   "text": "three,",
+   "screen": "three,",
+   "start": 23.506222,
+   "end": 23.970444
+  },
+  {
+   "text": "build",
+   "screen": "build",
+   "start": 23.970444,
+   "end": 24.357296
+  },
+  {
+   "text": "discipline",
+   "screen": "discipline",
+   "start": 24.357296,
+   "end": 25.131
+  },
+  {
+   "text": "every",
+   "screen": "every",
+   "start": 25.161,
+   "end": 25.573037
+  },
+  {
+   "text": "day.",
+   "screen": "day.",
+   "start": 25.573037,
+   "end": 25.902667
+  },
+  {
+   "text": "Train",
+   "screen": "Train",
+   "start": 25.902667,
+   "end": 26.314704
+  },
+  {
+   "text": "your",
+   "screen": "your",
+   "start": 26.314704,
+   "end": 26.644333
+  },
+  {
+   "text": "body,",
+   "screen": "body,",
+   "start": 26.644333,
+   "end": 27.05637
+  },
+  {
+   "text": "wake",
+   "screen": "wake",
+   "start": 27.05637,
+   "end": 27.386
+  },
+  {
+   "text": "up",
+   "screen": "up",
+   "start": 27.416,
+   "end": 27.584333
+  },
+  {
+   "text": "early,",
+   "screen": "early,",
+   "start": 27.584333,
+   "end": 28.089333
+  },
+  {
+   "text": "and",
+   "screen": "and",
+   "start": 28.089333,
+   "end": 28.341833
+  },
+  {
+   "text": "finish",
+   "screen": "finish",
+   "start": 28.341833,
+   "end": 28.846833
+  },
+  {
+   "text": "what",
+   "screen": "what",
+   "start": 28.846833,
+   "end": 29.1835
+  },
+  {
+   "text": "you",
+   "screen": "you",
+   "start": 29.1835,
+   "end": 29.436
+  },
+  {
+   "text": "start,",
+   "screen": "start,",
+   "start": 29.466,
+   "end": 29.9508
+  },
+  {
+   "text": "especially",
+   "screen": "especially",
+   "start": 29.9508,
+   "end": 30.7588
+  },
+  {
+   "text": "when",
+   "screen": "when",
+   "start": 30.7588,
+   "end": 31.082
+  },
+  {
+   "text": "you",
+   "screen": "you",
+   "start": 31.082,
+   "end": 31.3244
+  },
+  {
+   "text": "do",
+   "screen": "do",
+   "start": 31.3244,
+   "end": 31.486
+  },
+  {
+   "text": "not",
+   "screen": "not",
+   "start": 31.516,
+   "end": 31.758571
+  },
+  {
+   "text": "feel",
+   "screen": "feel",
+   "start": 31.758571,
+   "end": 32.082
+  },
+  {
+   "text": "like",
+   "screen": "like",
+   "start": 32.082,
+   "end": 32.405429
+  },
+  {
+   "text": "it.",
+   "screen": "it.",
+   "start": 32.405429,
+   "end": 32.648
+  },
+  {
+   "text": "Number",
+   "screen": "Number",
+   "start": 33.028,
+   "end": 33.496889
+  },
+  {
+   "text": "four,",
+   "screen": "four,",
+   "start": 33.496889,
+   "end": 33.88763
+  },
+  {
+   "text": "become",
+   "screen": "become",
+   "start": 33.88763,
+   "end": 34.356519
+  },
+  {
+   "text": "competent.",
+   "screen": "competent.",
+   "start": 34.356519,
+   "end": 35.138
+  },
+  {
+   "text": "Learn",
+   "screen": "Learn",
+   "start": 35.168,
+   "end": 35.587231
+  },
+  {
+   "text": "a",
+   "screen": "a",
+   "start": 35.587231,
+   "end": 35.671077
+  },
+  {
+   "text": "valuable",
+   "screen": "valuable",
+   "start": 35.671077,
+   "end": 36.341846
+  },
+  {
+   "text": "skill",
+   "screen": "skill",
+   "start": 36.341846,
+   "end": 36.761077
+  },
+  {
+   "text": "and",
+   "screen": "and",
+   "start": 36.761077,
+   "end": 37.012615
+  },
+  {
+   "text": "earn",
+   "screen": "earn",
+   "start": 37.012615,
+   "end": 37.348
+  },
+  {
+   "text": "your",
+   "screen": "your",
+   "start": 37.378,
+   "end": 37.699143
+  },
+  {
+   "text": "own",
+   "screen": "own",
+   "start": 37.699143,
+   "end": 37.94
+  },
+  {
+   "text": "money.",
+   "screen": "money.",
+   "start": 37.94,
+   "end": 38.421714
+  },
+  {
+   "text": "Confidence",
+   "screen": "Confidence",
+   "start": 38.421714,
+   "end": 39.224571
+  },
+  {
+   "text": "built",
+   "screen": "built",
+   "start": 39.224571,
+   "end": 39.626
+  },
+  {
+   "text": "on",
+   "screen": "on",
+   "start": 39.656,
+   "end": 39.827478
+  },
+  {
+   "text": "real",
+   "screen": "real",
+   "start": 39.827478,
+   "end": 40.170435
+  },
+  {
+   "text": "ability",
+   "screen": "ability",
+   "start": 40.170435,
+   "end": 40.770609
+  },
+  {
+   "text": "can",
+   "screen": "can",
+   "start": 40.770609,
+   "end": 41.027826
+  },
+  {
+   "text": "never",
+   "screen": "never",
+   "start": 41.027826,
+   "end": 41.456522
+  },
+  {
+   "text": "be",
+   "screen": "be",
+   "start": 41.456522,
+   "end": 41.628
+  },
+  {
+   "text": "faked.",
+   "screen": "faked.",
+   "start": 41.658,
+   "end": 42.042
+  },
+  {
+   "text": "Number",
+   "screen": "Number",
+   "start": 42.422,
+   "end": 42.9908
+  },
+  {
+   "text": "five,",
+   "screen": "five,",
+   "start": 42.9908,
+   "end": 43.4648
+  },
+  {
+   "text": "set",
+   "screen": "set",
+   "start": 43.4648,
+   "end": 43.7492
+  },
+  {
+   "text": "strong",
+   "screen": "strong",
+   "start": 43.7492,
+   "end": 44.318
+  },
+  {
+   "text": "boundaries.",
+   "screen": "boundaries.",
+   "start": 44.348,
+   "end": 45.3765
+  },
+  {
+   "text": "Say",
+   "screen": "Say",
+   "start": 45.3765,
+   "end": 45.657
+  },
+  {
+   "text": "no",
+   "screen": "no",
+   "start": 45.657,
+   "end": 45.844
+  },
+  {
+   "text": "without",
+   "screen": "without",
+   "start": 45.844,
+   "end": 46.4985
+  },
+  {
+   "text": "fear,",
+   "screen": "fear,",
+   "start": 46.4985,
+   "end": 46.966
+  },
+  {
+   "text": "and",
+   "screen": "and",
+   "start": 46.996,
+   "end": 47.288731
+  },
+  {
+   "text": "never",
+   "screen": "never",
+   "start": 47.288731,
+   "end": 47.776615
+  },
+  {
+   "text": "chase",
+   "screen": "chase",
+   "start": 47.776615,
+   "end": 48.2645
+  },
+  {
+   "text": "approval",
+   "screen": "approval",
+   "start": 48.2645,
+   "end": 49.045115
+  },
+  {
+   "text": "or",
+   "screen": "or",
+   "start": 49.045115,
+   "end": 49.240269
+  },
+  {
+   "text": "beg",
+   "screen": "beg",
+   "start": 49.240269,
+   "end": 49.533
+  },
+  {
+   "text": "for",
+   "screen": "for",
+   "start": 49.563,
+   "end": 49.817455
+  },
+  {
+   "text": "respect.",
+   "screen": "respect.",
+   "start": 49.817455,
+   "end": 50.496
+  },
+  {
+   "text": "Number",
+   "screen": "Number",
+   "start": 50.876,
+   "end": 51.398222
+  },
+  {
+   "text": "six,",
+   "screen": "six,",
+   "start": 51.398222,
+   "end": 51.74637
+  },
+  {
+   "text": "carry",
+   "screen": "carry",
+   "start": 51.74637,
+   "end": 52.181556
+  },
+  {
+   "text": "yourself",
+   "screen": "yourself",
+   "start": 52.181556,
+   "end": 52.877852
+  },
+  {
+   "text": "like",
+   "screen": "like",
+   "start": 52.877852,
+   "end": 53.226
+  },
+  {
+   "text": "a",
+   "screen": "a",
+   "start": 53.256,
+   "end": 53.342571
+  },
+  {
+   "text": "king.",
+   "screen": "king.",
+   "start": 53.342571,
+   "end": 53.775429
+  },
+  {
+   "text": "Straight",
+   "screen": "Straight",
+   "start": 53.775429,
+   "end": 54.468
+  },
+  {
+   "text": "posture,",
+   "screen": "posture,",
+   "start": 54.468,
+   "end": 55.160571
+  },
+  {
+   "text": "steady",
+   "screen": "steady",
+   "start": 55.160571,
+   "end": 55.68
+  },
+  {
+   "text": "eye",
+   "screen": "eye",
+   "start": 55.71,
+   "end": 55.97412
+  },
+  {
+   "text": "contact,",
+   "screen": "contact,",
+   "start": 55.97412,
+   "end": 56.67844
+  },
+  {
+   "text": "clean",
+   "screen": "clean",
+   "start": 56.67844,
+   "end": 57.11864
+  },
+  {
+   "text": "dress,",
+   "screen": "dress,",
+   "start": 57.11864,
+   "end": 57.64688
+  },
+  {
+   "text": "and",
+   "screen": "and",
+   "start": 57.64688,
+   "end": 57.911
+  },
+  {
+   "text": "slow,",
+   "screen": "slow,",
+   "start": 57.941,
+   "end": 58.337458
+  },
+  {
+   "text": "confident",
+   "screen": "confident",
+   "start": 58.337458,
+   "end": 59.051083
+  },
+  {
+   "text": "movements.",
+   "screen": "movements.",
+   "start": 59.051083,
+   "end": 59.844
+  },
+  {
+   "text": "Remember,",
+   "screen": "Remember,",
+   "start": 60.224,
+   "end": 61.01375
+  },
+  {
+   "text": "power",
+   "screen": "power",
+   "start": 61.01375,
+   "end": 61.4525
+  },
+  {
+   "text": "is",
+   "screen": "is",
+   "start": 61.4525,
+   "end": 61.628
+  },
+  {
+   "text": "not",
+   "screen": "not",
+   "start": 61.628,
+   "end": 61.89125
+  },
+  {
+   "text": "about",
+   "screen": "about",
+   "start": 61.89125,
+   "end": 62.33
+  },
+  {
+   "text": "dominating",
+   "screen": "dominating",
+   "start": 62.36,
+   "end": 63.226538
+  },
+  {
+   "text": "others.",
+   "screen": "others.",
+   "start": 63.226538,
+   "end": 63.833115
+  },
+  {
+   "text": "It",
+   "screen": "It",
+   "start": 63.833115,
+   "end": 64.006423
+  },
+  {
+   "text": "is",
+   "screen": "is",
+   "start": 64.006423,
+   "end": 64.179731
+  },
+  {
+   "text": "about",
+   "screen": "about",
+   "start": 64.179731,
+   "end": 64.613
+  },
+  {
+   "text": "mastering",
+   "screen": "mastering",
+   "start": 64.643,
+   "end": 65.377625
+  },
+  {
+   "text": "yourself.",
+   "screen": "yourself.",
+   "start": 65.377625,
+   "end": 66.11225
+  },
+  {
+   "text": "Master",
+   "screen": "Master",
+   "start": 66.11225,
+   "end": 66.602
+  },
+  {
+   "text": "yourself,",
+   "screen": "yourself,",
+   "start": 66.632,
+   "end": 67.421375
+  },
+  {
+   "text": "and",
+   "screen": "and",
+   "start": 67.421375,
+   "end": 67.6845
+  },
+  {
+   "text": "the",
+   "screen": "the",
+   "start": 67.6845,
+   "end": 67.947625
+  },
+  {
+   "text": "world",
+   "screen": "world",
+   "start": 67.947625,
+   "end": 68.386167
+  },
+  {
+   "text": "will",
+   "screen": "will",
+   "start": 68.386167,
+   "end": 68.737
+  },
+  {
+   "text": "respect",
+   "screen": "respect",
+   "start": 68.767,
+   "end": 69.310455
+  },
+  {
+   "text": "you.",
+   "screen": "you.",
+   "start": 69.310455,
+   "end": 69.621
+  }
+ ]
+}

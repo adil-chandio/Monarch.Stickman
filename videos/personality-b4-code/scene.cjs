@@ -62,4 +62,4 @@ function frame(t){let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" he
  s+=P('M0 1055 Q360 1040 720 1065 L720 1280 H0 Z','#293d4a','none',0)+title('BEFORE YOU REACT','PAUSE FIRST'); }
  const cap=caps.find(c=>t>=c[0]&&t<c[1]);if(cap)s+=`<rect x="0" y="1150" width="720" height="130" fill="#121d2b" opacity=".70"/>`+T(360,1215,cap[2],26,ivory,'700','middle',`paint-order="stroke" stroke="#101823" stroke-width="4" stroke-linejoin="round"`);
  return s+'</svg>';}
-module.exports={frame};
+module.exports={frame, defs, room, figure, foreground, closeFace, glove, title, P, R, C, G, T, ease, caps};

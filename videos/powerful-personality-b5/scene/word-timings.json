@@ -5,7 +5,7 @@
   {
    "text": "A",
    "screen": "A",
-   "start": 0.2,
+   "start": 0.0,
    "end": 0.298375
   },
   {
@@ -36,18 +36,18 @@
    "text": "loud.",
    "screen": "loud.",
    "start": 1.872375,
-   "end": 2.36425
+   "end": 2.23
   },
   {
    "text": "He",
    "screen": "He",
-   "start": 2.36425,
-   "end": 2.561
+   "start": 2.23,
+   "end": 2.535
   },
   {
    "text": "is",
    "screen": "is",
-   "start": 2.591,
+   "start": 2.535,
    "end": 2.770714
   },
   {
@@ -66,30 +66,30 @@
    "text": "and",
    "screen": "and",
    "start": 3.938857,
-   "end": 4.208429
+   "end": 4.1
   },
   {
    "text": "impossible",
    "screen": "impossible",
-   "start": 4.208429,
+   "start": 4.1,
    "end": 5.107
   },
   {
    "text": "to",
    "screen": "to",
-   "start": 5.137,
-   "end": 5.303
+   "start": 5.107,
+   "end": 5.43
   },
   {
    "text": "shake.",
    "screen": "shake.",
-   "start": 5.303,
+   "start": 5.43,
    "end": 5.801
   },
   {
    "text": "Number",
    "screen": "Number",
-   "start": 6.181,
+   "start": 5.801,
    "end": 6.710429
   },
   {
@@ -102,18 +102,18 @@
    "text": "control",
    "screen": "control",
    "start": 7.063381,
-   "end": 7.681048
+   "end": 7.55
   },
   {
    "text": "your",
    "screen": "your",
-   "start": 7.681048,
+   "start": 7.55,
    "end": 8.034
   },
   {
    "text": "emotions.",
    "screen": "emotions.",
-   "start": 8.064,
+   "start": 8.034,
    "end": 8.847783
   },
   {
@@ -126,30 +126,30 @@
    "text": "before",
    "screen": "before",
    "start": 9.283217,
-   "end": 9.805739
+   "end": 9.8
   },
   {
    "text": "you",
    "screen": "you",
-   "start": 9.805739,
-   "end": 10.067
+   "start": 9.8,
+   "end": 9.935
   },
   {
    "text": "react,",
    "screen": "react,",
-   "start": 10.097,
+   "start": 9.935,
    "end": 10.625889
   },
   {
    "text": "because",
    "screen": "because",
    "start": 10.625889,
-   "end": 11.242926
+   "end": 11.34
   },
   {
    "text": "anger",
    "screen": "anger",
-   "start": 11.242926,
+   "start": 11.34,
    "end": 11.683667
   },
   {
@@ -167,67 +167,67 @@
   {
    "text": "men",
    "screen": "men",
-   "start": 12.507,
+   "start": 12.477,
    "end": 12.768261
   },
   {
    "text": "say",
    "screen": "say",
    "start": 12.768261,
-   "end": 13.029522
+   "end": 13.06
   },
   {
    "text": "things",
    "screen": "things",
-   "start": 13.029522,
-   "end": 13.552043
+   "start": 13.06,
+   "end": 13.42
   },
   {
    "text": "they",
    "screen": "they",
-   "start": 13.552043,
-   "end": 13.900391
+   "start": 13.42,
+   "end": 14.015
   },
   {
    "text": "regret.",
    "screen": "regret.",
-   "start": 13.900391,
+   "start": 14.015,
    "end": 14.51
   },
   {
    "text": "Number",
    "screen": "Number",
-   "start": 14.89,
-   "end": 15.445
+   "start": 14.51,
+   "end": 15.335
   },
   {
    "text": "two,",
    "screen": "two,",
-   "start": 15.445,
+   "start": 15.335,
    "end": 15.815
   },
   {
    "text": "speak",
    "screen": "speak",
    "start": 15.815,
-   "end": 16.2775
+   "end": 16.19
   },
   {
    "text": "less",
    "screen": "less",
-   "start": 16.2775,
-   "end": 16.6475
+   "start": 16.19,
+   "end": 16.775
   },
   {
    "text": "and",
    "screen": "and",
-   "start": 16.6475,
+   "start": 16.775,
    "end": 16.925
   },
   {
    "text": "listen",
    "screen": "listen",
-   "start": 16.955,
+   "start": 16.925,
    "end": 17.530538
   },
   {
@@ -246,12 +246,12 @@
    "text": "calm",
    "screen": "calm",
    "start": 18.106077,
-   "end": 18.489769
+   "end": 18.355
   },
   {
    "text": "man",
    "screen": "man",
-   "start": 18.489769,
+   "start": 18.355,
    "end": 18.777538
   },
   {
@@ -269,7 +269,7 @@
   {
    "text": "few",
    "screen": "few",
-   "start": 19.479,
+   "start": 19.449,
    "end": 19.756222
   },
   {
@@ -305,74 +305,74 @@
   {
    "text": "any",
    "screen": "any",
-   "start": 22.004,
-   "end": 22.25075
+   "start": 21.974,
+   "end": 22.38
   },
   {
    "text": "room.",
    "screen": "room.",
-   "start": 22.25075,
+   "start": 22.38,
    "end": 22.662
   },
   {
    "text": "Number",
    "screen": "Number",
-   "start": 23.042,
-   "end": 23.506222
+   "start": 22.662,
+   "end": 23.635
   },
   {
    "text": "three,",
    "screen": "three,",
-   "start": 23.506222,
+   "start": 23.635,
    "end": 23.970444
   },
   {
    "text": "build",
    "screen": "build",
    "start": 23.970444,
-   "end": 24.357296
+   "end": 24.395
   },
   {
    "text": "discipline",
    "screen": "discipline",
-   "start": 24.357296,
-   "end": 25.131
+   "start": 24.395,
+   "end": 25.0
   },
   {
    "text": "every",
    "screen": "every",
-   "start": 25.161,
-   "end": 25.573037
+   "start": 25.0,
+   "end": 25.7
   },
   {
    "text": "day.",
    "screen": "day.",
-   "start": 25.573037,
-   "end": 25.902667
+   "start": 25.7,
+   "end": 25.985
   },
   {
    "text": "Train",
    "screen": "Train",
-   "start": 25.902667,
+   "start": 25.985,
    "end": 26.314704
   },
   {
    "text": "your",
    "screen": "your",
    "start": 26.314704,
-   "end": 26.644333
+   "end": 26.51
   },
   {
    "text": "body,",
    "screen": "body,",
-   "start": 26.644333,
+   "start": 26.51,
    "end": 27.05637
   },
   {
    "text": "wake",
    "screen": "wake",
    "start": 27.05637,
-   "end": 27.386
+   "end": 27.416
   },
   {
    "text": "up",
@@ -384,36 +384,36 @@
    "text": "early,",
    "screen": "early,",
    "start": 27.584333,
-   "end": 28.089333
+   "end": 27.955
   },
   {
    "text": "and",
    "screen": "and",
-   "start": 28.089333,
-   "end": 28.341833
+   "start": 27.955,
+   "end": 28.43
   },
   {
    "text": "finish",
    "screen": "finish",
-   "start": 28.341833,
+   "start": 28.43,
    "end": 28.846833
   },
   {
    "text": "what",
    "screen": "what",
    "start": 28.846833,
-   "end": 29.1835
+   "end": 29.195
   },
   {
    "text": "you",
    "screen": "you",
-   "start": 29.1835,
+   "start": 29.195,
    "end": 29.436
   },
   {
    "text": "start,",
    "screen": "start,",
-   "start": 29.466,
+   "start": 29.436,
    "end": 29.9508
   },
   {
@@ -443,7 +443,7 @@
   {
    "text": "not",
    "screen": "not",
-   "start": 31.516,
+   "start": 31.486,
    "end": 31.758571
   },
   {
@@ -456,18 +456,18 @@
    "text": "like",
    "screen": "like",
    "start": 32.082,
-   "end": 32.405429
+   "end": 32.47
   },
   {
    "text": "it.",
    "screen": "it.",
-   "start": 32.405429,
+   "start": 32.47,
    "end": 32.648
   },
   {
    "text": "Number",
    "screen": "Number",
-   "start": 33.028,
+   "start": 32.648,
    "end": 33.496889
   },
   {
@@ -480,24 +480,24 @@
    "text": "become",
    "screen": "become",
    "start": 33.88763,
-   "end": 34.356519
+   "end": 34.225
   },
   {
    "text": "competent.",
    "screen": "competent.",
-   "start": 34.356519,
-   "end": 35.138
+   "start": 34.225,
+   "end": 35.245
   },
   {
    "text": "Learn",
    "screen": "Learn",
-   "start": 35.168,
-   "end": 35.587231
+   "start": 35.245,
+   "end": 35.48
   },
   {
    "text": "a",
    "screen": "a",
-   "start": 35.587231,
+   "start": 35.48,
    "end": 35.671077
   },
   {
@@ -510,24 +510,24 @@
    "text": "skill",
    "screen": "skill",
    "start": 36.341846,
-   "end": 36.761077
+   "end": 36.63
   },
   {
    "text": "and",
    "screen": "and",
-   "start": 36.761077,
-   "end": 37.012615
+   "start": 36.63,
+   "end": 36.925
   },
   {
    "text": "earn",
    "screen": "earn",
-   "start": 37.012615,
-   "end": 37.348
+   "start": 36.925,
+   "end": 37.215
   },
   {
    "text": "your",
    "screen": "your",
-   "start": 37.378,
+   "start": 37.215,
    "end": 37.699143
   },
   {
@@ -546,18 +546,18 @@
    "text": "Confidence",
    "screen": "Confidence",
    "start": 38.421714,
-   "end": 39.224571
+   "end": 39.265
   },
   {
    "text": "built",
    "screen": "built",
-   "start": 39.224571,
+   "start": 39.265,
    "end": 39.626
   },
   {
    "text": "on",
    "screen": "on",
-   "start": 39.656,
+   "start": 39.626,
    "end": 39.827478
   },
   {
@@ -582,19 +582,19 @@
    "text": "never",
    "screen": "never",
    "start": 41.027826,
-   "end": 41.456522
+   "end": 41.575
   },
   {
    "text": "be",
    "screen": "be",
-   "start": 41.456522,
-   "end": 41.628
+   "start": 41.575,
+   "end": 41.725
   },
   {
    "text": "faked.",
    "screen": "faked.",
-   "start": 41.658,
-   "end": 42.042
+   "start": 41.725,
+   "end": 42.422
   },
   {
    "text": "Number",
@@ -606,19 +606,19 @@
    "text": "five,",
    "screen": "five,",
    "start": 42.9908,
-   "end": 43.4648
+   "end": 43.33
   },
   {
    "text": "set",
    "screen": "set",
-   "start": 43.4648,
-   "end": 43.7492
+   "start": 43.33,
+   "end": 43.875
   },
   {
    "text": "strong",
    "screen": "strong",
-   "start": 43.7492,
-   "end": 44.318
+   "start": 43.875,
+   "end": 44.348
   },
   {
    "text": "boundaries.",
@@ -630,48 +630,48 @@
    "text": "Say",
    "screen": "Say",
    "start": 45.3765,
-   "end": 45.657
+   "end": 45.525
   },
   {
    "text": "no",
    "screen": "no",
-   "start": 45.657,
+   "start": 45.525,
    "end": 45.844
   },
   {
    "text": "without",
    "screen": "without",
    "start": 45.844,
-   "end": 46.4985
+   "end": 46.615
   },
   {
    "text": "fear,",
    "screen": "fear,",
-   "start": 46.4985,
+   "start": 46.615,
    "end": 46.966
   },
   {
    "text": "and",
    "screen": "and",
-   "start": 46.996,
+   "start": 46.966,
    "end": 47.288731
   },
   {
    "text": "never",
    "screen": "never",
    "start": 47.288731,
-   "end": 47.776615
+   "end": 47.875
   },
   {
    "text": "chase",
    "screen": "chase",
-   "start": 47.776615,
-   "end": 48.2645
+   "start": 47.875,
+   "end": 48.265
   },
   {
    "text": "approval",
    "screen": "approval",
-   "start": 48.2645,
+   "start": 48.265,
    "end": 49.045115
   },
   {
@@ -684,30 +684,30 @@
    "text": "beg",
    "screen": "beg",
    "start": 49.240269,
-   "end": 49.533
+   "end": 49.425
   },
   {
    "text": "for",
    "screen": "for",
-   "start": 49.563,
-   "end": 49.817455
+   "start": 49.425,
+   "end": 49.72
   },
   {
    "text": "respect.",
    "screen": "respect.",
-   "start": 49.817455,
+   "start": 49.72,
    "end": 50.496
   },
   {
    "text": "Number",
    "screen": "Number",
-   "start": 50.876,
-   "end": 51.398222
+   "start": 50.496,
+   "end": 51.485
   },
   {
    "text": "six,",
    "screen": "six,",
-   "start": 51.398222,
+   "start": 51.485,
    "end": 51.74637
   },
   {
@@ -720,91 +720,91 @@
    "text": "yourself",
    "screen": "yourself",
    "start": 52.181556,
-   "end": 52.877852
+   "end": 52.755
   },
   {
    "text": "like",
    "screen": "like",
-   "start": 52.877852,
-   "end": 53.226
+   "start": 52.755,
+   "end": 53.13
   },
   {
    "text": "a",
    "screen": "a",
-   "start": 53.256,
-   "end": 53.342571
+   "start": 53.13,
+   "end": 53.47
   },
   {
    "text": "king.",
    "screen": "king.",
-   "start": 53.342571,
+   "start": 53.47,
    "end": 53.775429
   },
   {
    "text": "Straight",
    "screen": "Straight",
    "start": 53.775429,
-   "end": 54.468
+   "end": 54.53
   },
   {
    "text": "posture,",
    "screen": "posture,",
-   "start": 54.468,
-   "end": 55.160571
+   "start": 54.53,
+   "end": 55.14
   },
   {
    "text": "steady",
    "screen": "steady",
-   "start": 55.160571,
-   "end": 55.68
+   "start": 55.14,
+   "end": 55.61
   },
   {
    "text": "eye",
    "screen": "eye",
-   "start": 55.71,
-   "end": 55.97412
+   "start": 55.61,
+   "end": 56.055
   },
   {
    "text": "contact,",
    "screen": "contact,",
-   "start": 55.97412,
+   "start": 56.055,
    "end": 56.67844
   },
   {
    "text": "clean",
    "screen": "clean",
    "start": 56.67844,
-   "end": 57.11864
+   "end": 57.245
   },
   {
    "text": "dress,",
    "screen": "dress,",
-   "start": 57.11864,
-   "end": 57.64688
+   "start": 57.245,
+   "end": 57.555
   },
   {
    "text": "and",
    "screen": "and",
-   "start": 57.64688,
+   "start": 57.555,
    "end": 57.911
   },
   {
    "text": "slow,",
    "screen": "slow,",
-   "start": 57.941,
-   "end": 58.337458
+   "start": 57.911,
+   "end": 58.315
   },
   {
    "text": "confident",
    "screen": "confident",
-   "start": 58.337458,
+   "start": 58.315,
    "end": 59.051083
   },
   {
    "text": "movements.",
    "screen": "movements.",
    "start": 59.051083,
-   "end": 59.844
+   "end": 60.224
   },
   {
    "text": "Remember,",
@@ -828,30 +828,30 @@
    "text": "not",
    "screen": "not",
    "start": 61.628,
-   "end": 61.89125
+   "end": 61.96
   },
   {
    "text": "about",
    "screen": "about",
-   "start": 61.89125,
-   "end": 62.33
+   "start": 61.96,
+   "end": 62.365
   },
   {
    "text": "dominating",
    "screen": "dominating",
-   "start": 62.36,
-   "end": 63.226538
+   "start": 62.365,
+   "end": 63.355
   },
   {
    "text": "others.",
    "screen": "others.",
-   "start": 63.226538,
-   "end": 63.833115
+   "start": 63.355,
+   "end": 63.7
   },
   {
    "text": "It",
    "screen": "It",
-   "start": 63.833115,
+   "start": 63.7,
    "end": 64.006423
   },
   {
@@ -864,42 +864,42 @@
    "text": "about",
    "screen": "about",
    "start": 64.179731,
-   "end": 64.613
+   "end": 64.615
   },
   {
    "text": "mastering",
    "screen": "mastering",
-   "start": 64.643,
-   "end": 65.377625
+   "start": 64.615,
+   "end": 65.505
   },
   {
    "text": "yourself.",
    "screen": "yourself.",
-   "start": 65.377625,
-   "end": 66.11225
+   "start": 65.505,
+   "end": 66.01
   },
   {
    "text": "Master",
    "screen": "Master",
-   "start": 66.11225,
-   "end": 66.602
+   "start": 66.01,
+   "end": 66.47
   },
   {
    "text": "yourself,",
    "screen": "yourself,",
-   "start": 66.632,
+   "start": 66.47,
    "end": 67.421375
   },
   {
    "text": "and",
    "screen": "and",
    "start": 67.421375,
-   "end": 67.6845
+   "end": 67.625
   },
   {
    "text": "the",
    "screen": "the",
-   "start": 67.6845,
+   "start": 67.625,
    "end": 67.947625
   },
   {
@@ -917,13 +917,13 @@
   {
    "text": "respect",
    "screen": "respect",
-   "start": 68.767,
-   "end": 69.310455
+   "start": 68.737,
+   "end": 69.44
   },
   {
    "text": "you.",
    "screen": "you.",
-   "start": 69.310455,
+   "start": 69.44,
    "end": 69.621
   }
  ]

@@ -43,7 +43,7 @@ function FK(p, A, B, a, b) {
   return [p, m, {x: m.x + Math.cos(b) * B, y: m.y + Math.sin(b) * B}];
 }
 function actorSVG(o = {}) {
-  const {x = 0, y = 0, s = 1, r = 0, mood = 'calm', look = 0, arms = 'cross', legs = 'stand', headTilt = 0, phase = 0} = o;
+  const {x = 0, y = 0, s = 1, r = 0, mood = 'calm', look = 0, arms = 'cross', legs = 'stand', headTilt = 0, phase = 0, sx = 1, sy = 1} = o;
   const hip = {x: 0, y: 0}, sh = {x: 0, y: -115 * s}, neck = {x: 0, y: -130 * s};
   let legL, legR;
   if (legs === 'walk') {
@@ -77,7 +77,7 @@ function actorSVG(o = {}) {
   else if (mood === 'sad') mouth = P(`M${-21 * s} ${35 * s}Q0 ${19 * s} ${21 * s} ${35 * s}`, 7 * s);
   else mouth = P(`M${-21 * s} ${20 * s}Q0 ${39 * s} ${21 * s} ${20 * s}`, 7 * s);
   sSvg += G(0, -195 * s, 1, headTilt, head + mouth);
-  return G(x, y, 1, r, sSvg);
+  return G(x, y + (1 - sy) * 154 * s, 1, r, `<g transform="scale(${sx} ${sy})">${sSvg}</g>`);
 }
 function crown(x, y, s = 1, rot = 0, opacity = 1) {
   const body = P(`M-62 28L-58 -26L-28 8L0 -40L28 8L58 -26L62 28Z`, 8, GOLD) +
@@ -177,7 +177,7 @@ function header(t, sc, helpers) {
   const uy = y - 6;
   s += helpers.drawStroke(`M52 ${uy}Q260 ${uy + 12} 472 ${uy - 6}`, 440, t, sc.start + .55, .6);
   const su = q(lt, .8, 1.2);
-  if (su > 0) s += G(48, uy + 44, 1, 0, helpers.tile(sc.sub, 'Instrument-Sans-1.ttf', 27, '#5A564F', 0, 0, 0), su);
+  if (su > 0) s += G(48, uy + 32, 1, 0, helpers.tile(sc.sub, 'Instrument-Sans-1.ttf', 27, '#5A564F', 0, 0, 0), su);
   const bu = q(lt, .4, .62, 'back');
   if (bu > 0) {
     const bw = Math.round(BADGE_W[sc.badge] || 180) + 44;
@@ -200,11 +200,12 @@ function s1(t) {
   s += P('M90 880H470', 10, 'none', TAN) + P('M470 880V752M470 752Q562 712 562 796V880', 9, 'none', TAN) +
        P('M100 880V950M450 880V950', 9, 'none', TAN) + P('M120 856H300Q330 856 330 830V806H120Z', 8, WHITE);
   if (clockU > 0) s += alarmClock(138 + shake, 795, 1.45 * clockU, shake * .5, ring);
-  const ay = mix(845, hipFor(1.2), standU) + Math.sin(lt * 2.1) * 2 * standU;
-  s += actorSVG({x: 325, y: ay, s: 1.2, mood: lt > 2.8 ? 'calm' : 'shock',
+  const ay = mix(845, hipFor(1.2), standU) + Math.sin(lt * 2.1) * 2 * standU - Math.sin(clamp(standU * 1.2, 0, 1) * Math.PI) * 16 * (lt < 2.9 ? 1 : 0);
+  const landSq = Math.exp(-Math.pow((lt - 2.75) / .09, 2));
+  s += actorSVG({x: 325, y: ay, s: 1.2, mood: lt > 2.8 ? 'calm' : 'shock', sx: 1 + .13 * landSq, sy: 1 - .15 * landSq,
     arms: standU > .9 ? 'cross' : 'down', legs: standU > .5 ? 'stand' : 'sit', look: .4, headTilt: lt < 1.2 ? -8 : 0});
   if (crownU > 0) {
-    s += crown(325, 582 - (1 - crownU) * 180, 1.05 * crownU, -6 * (1 - crownU));
+    s += crown(325, 582 - (1 - crownU) * 180 + (lt > 4.0 && lt < 4.9 ? Math.sin((lt - 4.0) * 16) * 7 * Math.exp(-(lt - 4.0) * 3.2) : 0), 1.05 * crownU, -6 * (1 - crownU) + (lt > 4.0 && lt < 4.9 ? Math.sin((lt - 4.0) * 13) * 4 * Math.exp(-(lt - 4.0) * 3) : 0));
     s += rays(t, 3.85, 4.65, 325, 582, 125);
     s += shockRing(325, GY, t, 3.95);
   }
@@ -236,7 +237,7 @@ function s2(t) {
     s += G(0, 0, 1, 0, P(`M150 832Q240 ${822 + breath * 2} 330 832`, 5, 'none', GRAY), calmU * .7);
     if (lt > 5.2) s += G(300, 630 - (lt - 5.2) * 14, .7, 0, P('M0 0Q22 -26 4 -46Q-12 -62 6 -82', 6, 'none', GRAY), clamp(1 - (lt - 5.2) / 2.5));
   }
-  s += actorSVG({x: 330, y: hipFor(1.3) + breath, s: 1.3, mood: calmU > .5 ? 'calm' : 'firm',
+  s += actorSVG({x: 330, y: hipFor(1.3) + breath, s: 1.3, r: -7 * Math.sin(Math.PI * clamp((lt - 2.45) / .55, 0, 1)), mood: calmU > .5 ? 'calm' : 'firm',
     arms: stopU > .5 ? 'stop' : 'down', legs: 'stand', look: -.3});
   if (stopU > 0) {
     s += rays(t, 8.68, 9.45, 539, 670, 85);
@@ -354,7 +355,7 @@ function s6(t) {
     if (shrinkU < .8) s += G(498, 738, fs * 1.5, 0, P('M-40 -30Q0 -52 40 -30Q52 0 24 14Q0 24 -24 14Q-52 0 -40 -30Z', 7, WHITE), (1 - shrinkU) * .9);
     if (shrinkU > .05 && shrinkU < .85) s += G(462, 720 - shrinkU * 60, .8, 25, P('M0 -16Q-14 4 -6 12Q2 18 14 12Q22 4 0 -16Z', 5, '#9AAEB8'), .9);
   }
-  s += actorSVG({x: 222, y: hipFor(1.25), s: 1.25, mood: closeU > .5 ? 'firm' : 'calm',
+  s += actorSVG({x: 222, y: hipFor(1.25), s: 1.25, r: 5 * closeU, mood: closeU > .5 ? 'firm' : 'calm',
     arms: closeU > .3 ? 'stop' : 'down', legs: 'stand', look: .8});
   if (closeU > .5) s += G(448, 688, .38 * closeU, -6, art.drawings.hand(false).svg, closeU);
   if (closeU > .85) s += shockRing(320, GY, t, 44.85);
@@ -385,7 +386,7 @@ function s7(t) {
 function s8(t) {
   const lt = t - 60.224;
   const riseU = q(lt, .5, 1.6, 'out');
-  const stepU = q(lt, 1.8, 2.6, 'out');
+  const stepU = q(lt, 1.8, 2.6, 'back');
   const flagU = q(lt, 3.2, 4.2, 'out');
   const settle = lt > 4.4 ? Math.sin(lt * 1.7) * 3 : 0;
   let s = '';
@@ -393,7 +394,8 @@ function s8(t) {
   if (riseU > .1 && lt < 1.8) s += G(320, GY, 1, 0, burst(0, 0, 0, t, 0, 'none'));
   const ay = mix(hipFor(1.25), 730, stepU);
   const ax = mix(225, 320, stepU);
-  if (stepU > 0) s += actorSVG({x: ax, y: ay + settle, s: 1.25, mood: 'calm', arms: 'cross', legs: 'stand', look: 0});
+  const podSq = Math.exp(-Math.pow((lt - 2.62) / .09, 2));
+  if (stepU > 0) s += actorSVG({x: ax, y: ay + settle, s: 1.25, sx: 1 + .12 * podSq, sy: 1 - .14 * podSq, mood: 'calm', arms: 'cross', legs: 'stand', look: 0});
   if (flagU > 0) {
     s += flag(488, 795, 1.3, flagU);
     s += rays(t, 64.2, 65.1, 320, 555, 135);
@@ -424,12 +426,32 @@ function cameraShake(t) {
   }
   return {dx, dy};
 }
+const GRID = (() => {
+  let g = '';
+  for (let x = 70; x <= 620; x += 52) for (let y = 250; y <= 1090; y += 52)
+    g += `<circle cx="${x}" cy="${y}" r="2.2" fill="#D3CCBE"/>`;
+  return g;
+})();
 function draw(t, helpers) {
   const sc = SCENES.find(s => t >= s.start && t < s.end) || SCENES[SCENES.length - 1];
   const idx = SCENES.indexOf(sc);
+  const sceneT = t - sc.start, dur = sc.end - sc.start;
+  const u = clamp(sceneT / dur, 0, 1);
+  let z = 1 + .06 * (u * u * (3 - 2 * u));           // slow push-in per scene
+  for (const [at] of IMPACTS) {                        // punch zoom on impacts
+    const d = t - at;
+    if (d >= 0 && d < .8) z += .08 * Math.exp(-d * 5) * Math.cos(d * 16);
+  }
   const {dx, dy} = cameraShake(t);
+  let panX = dx * .6 + 8 * Math.sin(sceneT * .45);
+  let panY = dy * .6 + 5 * Math.sin(sceneT * .33 + 1);
+  if (idx === 6) panX += -16 * clamp(q(t - 50.876, .4, 1.0, 'out') * 1.15);  // follow the walk
+  const gz = 1 + (z - 1) * .4;
   const artBody = ground() + SCENE_FNS[idx](t);
   return `<defs><clipPath id="stage-bounds"><rect x="35" y="210" width="580" height="910"/></clipPath></defs>` +
-    `<g clip-path="url(#stage-bounds)"><g transform="translate(${n(dx)} ${n(dy)})">${artBody}</g></g>` + header(t, sc, helpers);
+    `<g clip-path="url(#stage-bounds)">` +
+    `<g transform="translate(360 720) scale(${n(gz)}) translate(${-360 - panX * .45} ${-720 - panY * .45})">${GRID}</g>` +
+    `<g transform="translate(360 720) scale(${n(z)}) translate(${-360 - panX} ${-720 - panY})">${artBody}</g></g>` +
+    header(t, sc, helpers);
 }
 module.exports = {draw, scene: draw, events: EVENTS};

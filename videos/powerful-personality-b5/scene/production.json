@@ -209,10 +209,10 @@
    "role": "actor",
    "reason": "S1 alarm burst, actor bolts upright, stands and crown drops in",
    "region": [
-    120,
-    420,
-    420,
-    520
+    60,
+    360,
+    540,
+    640
    ]
   },
   {
@@ -221,10 +221,10 @@
    "role": "actor",
    "reason": "S2 red fuse grows, palm stop, fizzle smoke, calm settle",
    "region": [
-    120,
-    420,
-    420,
-    520
+    60,
+    360,
+    540,
+    640
    ]
   },
   {
@@ -233,10 +233,10 @@
    "role": "actor",
    "reason": "S3 speech bubble shrinks, ear graphic pops, actor nods",
    "region": [
-    120,
-    420,
-    420,
-    520
+    60,
+    360,
+    540,
+    640
    ]
   },
   {
@@ -245,10 +245,10 @@
    "role": "actor",
    "reason": "S4 push-up pumping, alarm rings, calendar flips with checks",
    "region": [
-    120,
-    420,
-    420,
-    520
+    60,
+    360,
+    540,
+    640
    ]
   },
   {
@@ -257,10 +257,10 @@
    "role": "actor",
    "reason": "S5 laptop opens, chart bars draw, coin drops, thumbs-up",
    "region": [
-    120,
-    420,
-    420,
-    520
+    60,
+    360,
+    540,
+    640
    ]
   },
   {
@@ -269,10 +269,10 @@
    "role": "actor",
    "reason": "S6 door swings shut, palm stop, lock bar slides, figure shrinks",
    "region": [
-    120,
-    420,
-    420,
-    520
+    60,
+    360,
+    540,
+    640
    ]
   },
   {
@@ -281,10 +281,10 @@
    "role": "actor",
    "reason": "S7 actor walks across stage with briefcase, onlookers turn",
    "region": [
-    120,
-    420,
-    420,
-    520
+    60,
+    360,
+    540,
+    640
    ]
   },
   {
@@ -293,10 +293,10 @@
    "role": "actor",
    "reason": "S8 podium rises, actor steps up arms-crossed, flag unfurls",
    "region": [
-    120,
-    420,
-    420,
-    520
+    60,
+    360,
+    540,
+    640
    ]
   }
  ],

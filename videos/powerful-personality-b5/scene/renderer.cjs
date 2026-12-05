@@ -70,25 +70,25 @@ function presenter(t){
  const gesture=gestures.pose(t);
  // Face area reduced 42%; reference-sized head plus shoulders, not head-only.
  // Voice-driven mouth, seeded blinks and semantic glove gestures are untouched.
- return rig('narrator',t,{x:config.presenter.x,y:config.presenter.y-6*react-3*emph,s:config.presenter.scale,tilt:1.2*Math.sin(t*1.6)-3*emph-5*react,amp:speech.amp,blink,...gesture,legs:.15,sad:0});
+ return rig('narrator',t,{x:config.presenter.x,y:config.presenter.y-8*react-4*emph,s:config.presenter.scale,tilt:2.0*Math.sin(t*1.7)-5*emph-7*react,amp:speech.amp,blink,...gesture,legs:.15,sad:Math.min(.4,pulse(t,8.7,.3)*.35+pulse(t,44.9,.3)*.3)});
 }
 function captions(t){
  let gi=groups.findIndex((g,i)=>t>=words[g.lines[0][0]].start&&(i===groups.length-1?t<DURATION:t<words[groups[i+1].lines[0][0]].start-.015));
- if(gi<0)return '';let g=groups[gi],html='',bases=[380,462,544];
+ if(gi<0)return '';let g=groups[gi],html='',bases=[205,257,309,361];
  for(let li=0;li<g.lines.length;li++){
-  let x=405,baseline=bases[li];
+  let x=435,baseline=bases[li];
   for(let index of g.lines[li]){
-   let w=words[index],a=atlas[`Instrument-Sans-1.ttf|32|-1|white|${w.screen}`],key=index===g.key;
+   let w=words[index],a=atlas[`Instrument-Sans-1.ttf|36|-1|white|${w.screen}`],key=index===g.key;
    let wwidth=a.width+(key?24:0),dt=t-w.start;
    if(dt>=0){
     let dy=key?0:4*(1-out(dt/.2)),u=clamp(dt/.2),col=key?mixColor('#F6CEC8','#FBFAF8',u):mixColor('#B5AFA7',ink,u);
     let b=clamp(dt/.23)-1,scale=key?.91+.09*(1+2.8*b*b*b+1.8*b*b):1;
     let px=x+(key?12:0)-a.pad,py=baseline-a.baseline+dy;
     let elem=`<defs><mask id="text-${index}" maskUnits="userSpaceOnUse" x="${px}" y="${py}" width="${a.image_width}" height="${a.image_height}"><image x="${px}" y="${py}" width="${a.image_width}" height="${a.image_height}" href="${a.uri}"/></mask></defs><rect x="${px}" y="${py}" width="${a.image_width}" height="${a.image_height}" fill="${col}" mask="url(#text-${index})"/>`;
-    if(key)elem=`<rect x="${x}" y="${baseline-38}" width="${wwidth}" height="46" rx="3" fill="${red}"/>`+elem;
+    if(key)elem=`<rect x="${x}" y="${baseline-40}" width="${wwidth}" height="50" rx="3" fill="${red}"/>`+elem;
     html+=`<g transform="translate(${x+wwidth/2} ${baseline-25}) scale(${scale}) translate(${-x-wwidth/2} ${-baseline+25})">${elem}</g>`;
    }
-   x+=wwidth+7;
+   x+=wwidth+8;
   }
  }
  return html;
@@ -96,8 +96,8 @@ function captions(t){
 function mixColor(a,b,u){return '#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),u)).toString(16).padStart(2,'0')).join('')}
 function frame(t){
  let account=config.account?imageTile(config.account,'Instrument-Sans-1.ttf',25,gray,112,80,0):'';
- return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${paper}"/><image width="${W}" height="${H}" href="${paperURI}" opacity=".48"/>${account}${stage.draw(t,{title,drawStroke,tile:(text,fam,size,color,x,y,tr)=>imageTile(text,fam,size,color,x,y,tr),tileCentered:(text,fam,size,color,cx,baseline,tr,anchor='middle')=>{const a=atlas[`${fam}|${size}|${tr}|${color}|${text}`];if(!a)throw Error('No tile '+text);const x=anchor==='end'?cx-a.width:anchor==='start'?cx:cx-a.width/2;return imageTile(text,fam,size,color,x,baseline,tr)}})}${presenter(t)}${captions(t)}</svg>`);
+ return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${paper}"/><image width="${W}" height="${H}" href="${paperURI}" opacity=".48"/>${account}${stage.draw(t,{title,drawStroke,tile:(text,fam,size,color,x,y,tr)=>imageTile(text,fam,size,color,x,y,tr),measure:(text,fam,size,color,tr)=>{const a=atlas[`${fam}|${size}|${tr}|${color}|${text}`];if(!a)throw Error('No tile '+text);return a.width},tileCentered:(text,fam,size,color,cx,baseline,tr,anchor='middle')=>{const a=atlas[`${fam}|${size}|${tr}|${color}|${text}`];if(!a)throw Error('No tile '+text);const x=anchor==='end'?cx-a.width:anchor==='start'?cx:cx-a.width/2;return imageTile(text,fam,size,color,x,baseline,tr)}})}${presenter(t)}${captions(t)}</svg>`);
 }
-function qualityFrame(t){return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${paper}"/>${stage.draw(t,{title,drawStroke,tile:(text,fam,size,color,x,y,tr)=>imageTile(text,fam,size,color,x,y,tr),tileCentered:(text,fam,size,color,cx,baseline,tr,anchor='middle')=>{const a=atlas[`${fam}|${size}|${tr}|${color}|${text}`];if(!a)throw Error('No tile '+text);const x=anchor==='end'?cx-a.width:anchor==='start'?cx:cx-a.width/2;return imageTile(text,fam,size,color,x,baseline,tr)}})}</svg>`)}
+function qualityFrame(t){return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${paper}"/>${stage.draw(t,{title,drawStroke,tile:(text,fam,size,color,x,y,tr)=>imageTile(text,fam,size,color,x,y,tr),measure:(text,fam,size,color,tr)=>{const a=atlas[`${fam}|${size}|${tr}|${color}|${text}`];if(!a)throw Error('No tile '+text);return a.width},tileCentered:(text,fam,size,color,cx,baseline,tr,anchor='middle')=>{const a=atlas[`${fam}|${size}|${tr}|${color}|${text}`];if(!a)throw Error('No tile '+text);const x=anchor==='end'?cx-a.width:anchor==='start'?cx:cx-a.width/2;return imageTile(text,fam,size,color,x,baseline,tr)}})}</svg>`)}
 const productionAssets=[{path:'assets/rig/spider-approved.svg',sha256:require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT,'assets/rig/spider-approved.svg'))).digest('hex')}];
 module.exports={frame,qualityFrame,productionAssets,presenter,captions,levels,blinks};

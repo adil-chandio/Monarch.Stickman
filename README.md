@@ -29,3 +29,19 @@ Every single Law (`Law 1` to `Law 48`, plus the Book Preface and Grand Finale) i
 ```bash
 python3 compile_audiobook.py
 ```
+
+---
+
+## 🎬 Stickman Video Director Skill (installed)
+
+[kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director) ka AI Agent Skill
+(`directing-stickman-videos`) is repo mein install hai — kisi bhi topic/script se animated stickman
+videos (voiceover + captions + SFX, 18+ styles) banane ke liye.
+
+- Install record: **`skills-lock.json`** (pinned commit `c39778a8cb77a30fe83b57db23711d1ba4850ab8`)
+- Poori guide (restore commands, doctor check, Monarch ke liye istemal): **[STICKMAN_SKILL.md](STICKMAN_SKILL.md)**
+
+```bash
+# Fresh clone par skill wapas install karne ke liye:
+npx skills add kaomei/stickman-video-director --skill directing-stickman-videos -y --agent codex claude-code
+```

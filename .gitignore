@@ -26,3 +26,14 @@ video_law1/audio_v3/sfx_raw/
 video_law1/v3out/video_v4_silent.mp4
 video_law1/audio_v4/
 video_law1/audio_v4/sfx_gh/
+
+# Stickman Video Director skill (kaomei/stickman-video-director), installed via
+# `npx skills add`. The ~567 MB copy is regenerable from skills-lock.json
+# (pinned commit) — see STICKMAN_SKILL.md. Do not commit the copy.
+.agents/skills/directing-stickman-videos/
+.claude/skills/directing-stickman-videos
+
+# Local tooling for this sandbox (ffmpeg via PyPI venv + ffprobe shim) and
+# Node dependencies of the installed skill.
+.tools/
+node_modules/

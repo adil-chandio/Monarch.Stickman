@@ -1,0 +1,667 @@
+{
+ "presenter": {
+  "kind": "complex_character",
+  "path": "assets/rig/spider-approved.svg",
+  "sha256": "10c7aa42249a9a35867828027374efba8446fbb06836b43658bc4363ec5858a2",
+  "identity_anchor": "Bundled, previously accepted Spider-Man abstract cartoon head: red mask with black web strands, large white tapered eyes, small web-line mouth; short stick body with red glove/boot accents.",
+  "style_anchor": "B5 ink-contour explainer: clean dark contours, warm paper field, restrained red and gold accents, simple stick limbs on the normal 60/86/84/80/80 rig.",
+  "static_approval": "Approved reuse of the bundled B5 Spider baseline (assets/b5/approved-sample.mp4, V13 composite). That approval covers this identity only, and the portrait layout here is reviewed separately as a new story.",
+  "source": {
+   "type": "approved_reuse",
+   "origin": "B5 accepted baseline: .agents/skills/directing-stickman-videos/assets/rig/spider-approved.svg, locked in the example project and preserved byte-identical here.",
+   "references": []
+  }
+ },
+ "captions": {
+  "preset": "b5-instrument-anton-v1",
+  "font": {
+   "path": "assets/fonts/Instrument-Sans-1.ttf",
+   "sha256": "d25efe5b0dcf3b36607d9a0fb046932547a5dfec407ea17162ca126d63b33d42"
+  },
+  "title_font": {
+   "path": "assets/fonts/Anton-0.ttf",
+   "sha256": "fd9301f2837c99df2be07cc7f0be66e9470f5354d8fcf1606027c67fcd637a53"
+  },
+  "semantic_review": "All 147 spoken words of the approved Urdnglish script appear once and in order, split into 19 semantic blocks of at most three lines, each retained across a real meaning break rather than a fixed word count. Blocks are laid inside their own beat's measured duration by syllable weight, so block boundaries fall where the voice actually pauses; the emphasis word of each block (SMART, WARNING, KING, ROYAL, JALAN, GIRAFTAR, JAIL, INSECURE, INAAM, CREDIT, TALENT, KAMYABI, BEIZZATI, Follow) is tinted red with a progressive per-word reveal. Word timing is an authored allocation against exact beat durations, not phoneme alignment; caption drift was checked against the encoded narration."
+ },
+ "sound": [
+  {
+   "kind": "ambience",
+   "start": 0.0,
+   "end": 61.04,
+   "path": "audio/bed.wav",
+   "rights": "Original composition, self-authored for this project. Synthesised from sine/triangle partials by tools/build_music.py in this repository; no sampled, downloaded or third-party recording is used, so there is no external licence to clear.",
+   "reason": "Continuous score following the story's ten beats: a bare fifth for the warning, the minor theme stated for the law, open period fifths for France, a souring rise for TOO ROYAL, a warm turn at the smile, low closed voicing for the arrest, minor for INSECURE, a generous subdominant for CREDIT, thinning for the memory beat and a full tonic cadence at the close.",
+   "sha256": "b177f58c4ecf01d949743c03078cf8583414ef251036c573f1bad1d0c3c95fbb"
+  },
+  {
+   "kind": "ambience",
+   "start": 0.0,
+   "end": 61.04,
+   "path": "audio/room-tone.ogg",
+   "rights": "CC0-1.0 (freesound user kresiek, amb_outdoor1_loop) \u2014 public domain, no attribution required",
+   "reason": "Low room tone bed under the whole film so the mix never drops to digital silence.",
+   "sha256": "5af2486b996457462cebb0f50beeb7014a9ca973b00605171c05b11671124fc6"
+  },
+  {
+   "kind": "sfx",
+   "start": 8.46,
+   "end": 8.9,
+   "path": "audio/artisticdude-swishes/swish-1.wav",
+   "rights": "CC0-1.0 (Kenney / artisticdude swish pack) \u2014 public domain",
+   "reason": "Air-movement swish as the figure starts climbing the crown on NEVER.",
+   "sha256": "9a15c881345c1ce1c39cc31f52f081c8c4dc81fa41111e0079400f39d3ba0e45"
+  },
+  {
+   "kind": "sfx",
+   "start": 8.63,
+   "end": 9.4,
+   "path": "audio/kenney-impact/impactBell_heavy_000.ogg",
+   "rights": "CC0-1.0 (Kenney impact sounds)",
+   "reason": "Sharp bell transient on the word NEVER; the strongest transient sits on the picture accent.",
+   "sha256": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+  },
+  {
+   "kind": "sfx",
+   "start": 5.73,
+   "end": 6.4,
+   "path": "audio/kenney-rpg/bookFlip1.ogg",
+   "rights": "CC0-1.0 (Kenney RPG audio)",
+   "reason": "Paper flip as the 48 LAWS card opens on the word '48'.",
+   "sha256": "fa81ac2fedc8c641661b87e349630a36c9800e795e0c800e029214efdbe26a7d"
+  },
+  {
+   "kind": "sfx",
+   "start": 19.6,
+   "end": 20.6,
+   "path": "audio/kenney-rpg/creak1.ogg",
+   "rights": "CC0-1.0 (Kenney RPG audio)",
+   "reason": "Timber creak as the palace terraces complete on PALACE.",
+   "sha256": "8a346186fd297254248cab8e8117060a52a5cf2a84f603153a762108550ea95e"
+  },
+  {
+   "kind": "sfx",
+   "start": 33.14,
+   "end": 34.2,
+   "path": "audio/kenney-impact/impactMetal_heavy_000.ogg",
+   "rights": "CC0-1.0 (Kenney impact sounds)",
+   "reason": "Heavy metal clang as the prison bars land on GIRAFTAR.",
+   "sha256": "e07045693e4a2b3d165c424e3dab4c781d9ff8880a386880ac89a51315d7f831"
+  },
+  {
+   "kind": "sfx",
+   "start": 44.26,
+   "end": 45.1,
+   "path": "audio/kenney-rpg/handleCoins.ogg",
+   "rights": "CC0-1.0 (Kenney RPG audio)",
+   "reason": "Coin handling as the reward is handed down on INAAM.",
+   "sha256": "8a91f969e932df709df80ee124d86a51389eed9b67f22e5e716bc2bbf60d8dab"
+  },
+  {
+   "kind": "sfx",
+   "start": 54.7,
+   "end": 55.5,
+   "path": "audio/kenney-impact/impactBell_heavy_000.ogg",
+   "rights": "CC0-1.0 (Kenney impact sounds)",
+   "reason": "Bell sting as the insult brand lands on BEIZZATI.",
+   "sha256": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+  },
+  {
+   "kind": "sfx",
+   "start": 59.21,
+   "end": 60.0,
+   "path": "audio/kenney-interface/close_003.ogg",
+   "rights": "CC0-1.0 (Kenney interface sounds)",
+   "reason": "UI close as the Follow chip lands on FOLLOW.",
+   "sha256": "39a1a7f3bc001766c1881841e9903c6b16f5a10b5666e0791d7f6444677d8b05"
+  }
+ ],
+ "sound_review": "Reviewed the encoded candidate at normal speed with sound. Narration is the approved original-speed Urdnglish recording and remains dominant: measured like-for-like against the voice-only track, the music and effects together lift level by only +0.1 to +1.0 dB across sampled windows, so nothing masks a word. Each effect is placed on the measured word onset of the action it depicts (metal clang on GIRAFTAR, bell on NEVER, coins on INAAM, UI close on Follow) and sits under the voice. The score is continuous across all 61.04 s and changes character with each story beat, and the room-tone bed keeps every interval free of digital silence. The music is an original synthesis written for this film, not a downloaded track, so its rights statement is a provenance statement rather than a licence.",
+ "mix": {
+  "path": "audio/mix.wav",
+  "sha256": "84553f9e993de474a3dffbc0106698baba1ee82d03cfe1930a328e44a5b36bf1"
+ },
+ "motion": [
+  {
+   "start": 0.0,
+   "end": 1.6,
+   "role": "prop",
+   "reason": "Warning triangle draws itself in and the stage settles on the opening line.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 1.6,
+   "end": 2.66,
+   "role": "information",
+   "reason": "The exclamation mark stamps into the warning triangle on the word SMART.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 2.66,
+   "end": 4.52,
+   "role": "information",
+   "reason": "A red video tag drops in under the warning triangle on \"to yeh video\".",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 4.52,
+   "end": 5.73,
+   "role": "information",
+   "reason": "Alert ticks fire outward from the triangle on the word WARNING.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 5.73,
+   "end": 7.47,
+   "role": "information",
+   "reason": "48 LAWS card opens with a bookmark dropping onto Law 1.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 7.47,
+   "end": 8.63,
+   "role": "information",
+   "reason": "The card is lifted away as the narrator says Law No. 1.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 8.63,
+   "end": 9.21,
+   "role": "actor",
+   "reason": "Figure climbs up and stands on the master's crown as NEVER OUTSHINE is spoken.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 9.21,
+   "end": 10.07,
+   "role": "information",
+   "reason": "The figure reaches the top of the crown on OUTSHINE.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 10.07,
+   "end": 12.39,
+   "role": "information",
+   "reason": "The climb completes above the crown on THE MASTER.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 12.39,
+   "end": 13.96,
+   "role": "actor",
+   "reason": "A hand presses the figure back down and the crown is struck flat on NEEChA.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 13.96,
+   "end": 15.72,
+   "role": "information",
+   "reason": "FRANCE 1661 title lands and the palace base begins to build.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 15.72,
+   "end": 16.78,
+   "role": "information",
+   "reason": "Palace towers assemble over Fouquet's commission.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 16.78,
+   "end": 17.13,
+   "role": "prop",
+   "reason": "The king's crown appears above the rising palace on KING LOUIS.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 17.13,
+   "end": 19.59,
+   "role": "information",
+   "reason": "The palace's upper storey rises on LOUIS.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 19.59,
+   "end": 20.3,
+   "role": "information",
+   "reason": "Court terraces complete the palace on the word PALACE.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 20.3,
+   "end": 21.73,
+   "role": "information",
+   "reason": "The last terrace stone settles on BANWAYA.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 21.73,
+   "end": 23.25,
+   "role": "prop",
+   "reason": "Crown descends onto the palace as the guest verdict is reported.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 23.25,
+   "end": 24.78,
+   "role": "prop",
+   "reason": "The crown lifts off the palace as the guest verdict begins on \"Yeh to\".",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 24.78,
+   "end": 25.39,
+   "role": "information",
+   "reason": "The TOO ROYAL stamp tilts into the air on ZYADA.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 25.39,
+   "end": 26.62,
+   "role": "information",
+   "reason": "TOO ROYAL stamp slams in on the guest's compliment.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 26.62,
+   "end": 27.61,
+   "role": "actor",
+   "reason": "King's face enters in close-up wearing the forced smile.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 27.61,
+   "end": 28.86,
+   "role": "actor",
+   "reason": "The smile holds through the compliment being spoken.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 28.86,
+   "end": 30.11,
+   "role": "actor",
+   "reason": "The smile tightens as the narration turns inward on ANDAR.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 30.11,
+   "end": 30.85,
+   "role": "actor",
+   "reason": "Smile inverts, brow drops and flames ignite behind the eyes on JALAN.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 30.85,
+   "end": 31.99,
+   "role": "actor",
+   "reason": "The jealous flame spreads to both eyes on JANAM.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 31.99,
+   "end": 33.36,
+   "role": "prop",
+   "reason": "Calendar pages peel away for the weeks that pass.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 33.36,
+   "end": 34.73,
+   "role": "prop",
+   "reason": "Prison bars slam down over the palace exactly on GIRAFTAR.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 34.73,
+   "end": 35.83,
+   "role": "prop",
+   "reason": "A second row of bars drops in on BAAKI.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 35.83,
+   "end": 36.65,
+   "role": "prop",
+   "reason": "The hourglass turns for a whole lifetime on ZINDAGI.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 36.65,
+   "end": 37.32,
+   "role": "prop",
+   "reason": "The key turns over on JAIL.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 37.32,
+   "end": 39.55,
+   "role": "information",
+   "reason": "A ground rule draws back in as the law is restated on Law No. 1.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 39.55,
+   "end": 40.54,
+   "role": "actor",
+   "reason": "Bracket pins the small figure beneath the huge crown on INSECURE.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 40.54,
+   "end": 42.03,
+   "role": "actor",
+   "reason": "The bracket clamps shut on KARO.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 42.03,
+   "end": 44.26,
+   "role": "information",
+   "reason": "A second gold pin lands on HAI.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 44.26,
+   "end": 46.3,
+   "role": "prop",
+   "reason": "Trophy is handed down on INAAM.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 46.3,
+   "end": 47.73,
+   "role": "prop",
+   "reason": "Trophy travels from the figure to the master on CREDIT, then ticks.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 47.73,
+   "end": 49.62,
+   "role": "information",
+   "reason": "Star rises beside him: talent stays, unhidden.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 49.62,
+   "end": 51.05,
+   "role": "information",
+   "reason": "The tray is set down, ending the transfer on BAS.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 51.05,
+   "end": 51.92,
+   "role": "information",
+   "reason": "The downward arrow is refused and crossed out on DIKHAO.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 51.92,
+   "end": 52.75,
+   "role": "information",
+   "reason": "Success rows tick in on KAMYABI.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 52.75,
+   "end": 54.7,
+   "role": "information",
+   "reason": "The success rows begin to blank out on BHOOL.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 54.7,
+   "end": 55.53,
+   "role": "information",
+   "reason": "Success fades but the BEIZZATI brand and flame stay lit.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 55.53,
+   "end": 57.25,
+   "role": "information",
+   "reason": "The brand holds as the line closes on KABHI.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 57.25,
+   "end": 59.21,
+   "role": "information",
+   "reason": "Crown settles above LAW ONE with the gold rule.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  },
+  {
+   "start": 59.21,
+   "end": 61.04,
+   "role": "information",
+   "reason": "Follow chip lands and holds to the last frame.",
+   "region": [
+    40,
+    66,
+    1000,
+    1150
+   ]
+  }
+ ],
+ "holds": []
+}

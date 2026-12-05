@@ -1,0 +1,40 @@
+{
+  "status": "required_not_observed",
+  "resources": [
+    {
+      "id": "filled-mei-example",
+      "path": "/home/user/Monarch.Stickman/.agents/skills/directing-stickman-videos/references/b5-mei-filled-example.md",
+      "sha256": "d92153e0a437a18bda285569226109e5bc8b0f6ef2c3923e72b629fbd0436225"
+    },
+    {
+      "id": "verified-original-prompt",
+      "path": "/home/user/Monarch.Stickman/.agents/skills/directing-stickman-videos/references/b5-mei-original-prompt.md",
+      "sha256": "8cbe8dca5a65a3d92c965e51ab67a4f7d236fa7f1d9e5fa4761e8c94abe8634b"
+    },
+    {
+      "id": "mei-event-relay",
+      "path": "/home/user/Monarch.Stickman/.agents/skills/directing-stickman-videos/assets/b5/local-baselines/mei-event-relay/approved-sample.mp4",
+      "sha256": "de2d3b0e22ddebb213d9b58cb787479ad5c53f96f87b80d17542c6bcf894aa9b"
+    },
+    {
+      "id": "relay-user-approval",
+      "path": "/home/user/Monarch.Stickman/.agents/skills/directing-stickman-videos/assets/b5/local-baselines/mei-event-relay/user-approval.json",
+      "sha256": "c480d8564fe229e52a65d4f5b2bf27241eeaa115a834bc8a6603e145ffc9d0ef"
+    },
+    {
+      "id": "actual-relay-source-guide",
+      "path": "/home/user/Monarch.Stickman/.agents/skills/directing-stickman-videos/examples/b5-mei-event-relay/README.md",
+      "sha256": "ae5c88847feaacc4ca772efe6e85209f61b7b7dd083b6a36824f2c49f4a78c46"
+    },
+    {
+      "id": "actual-relay-source",
+      "path": "/home/user/Monarch.Stickman/.agents/skills/directing-stickman-videos/examples/b5-mei-event-relay/stage.cjs",
+      "sha256": "786e66cdc7ecfc71d5d7073bbcf843a07421d75ef0322a594e9b9e060130cf19"
+    },
+    {
+      "id": "actual-relay-rig",
+      "path": "/home/user/Monarch.Stickman/.agents/skills/directing-stickman-videos/examples/b5-mei-event-relay/mei-reference-rig.cjs",
+      "sha256": "172ef35bae227fa47ec1cca0365b127b004c24fee9b4b1cca5290b9c08bb956b"
+    }
+  ]
+}

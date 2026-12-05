@@ -1,0 +1,14 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 61.04,
+  "account": "",
+  "presenter": {
+    "x": 858,
+    "y": 1556,
+    "scale": 0.55,
+    "rig": "assets/rig/spider-approved.svg"
+  },
+  "role": "Law 1 portrait new story; authored stage, captions and presenter band"
+}

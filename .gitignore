@@ -26,3 +26,16 @@ video_law1/audio_v3/sfx_raw/
 video_law1/v3out/video_v4_silent.mp4
 video_law1/audio_v4/
 video_law1/audio_v4/sfx_gh/
+
+# Installed agent skill runtime deps (recreate with: cd .agents/skills/directing-stickman-videos && npm install)
+.agents/skills/directing-stickman-videos/node_modules/
+.agents/skills/__pycache__/
+
+# Law 1 B5 portrait project: keep authored source + final film; drop regenerable bulk
+video_law1_b5/node_modules/
+video_law1_b5/assets/beat*.mp3
+video_law1_b5/audio/
+video_law1_b5/scene/audio/*.wav
+video_law1_b5/scene/audio/*.ogg
+video_law1_b5/frames_law1/
+video_law1_b5/narration.wav

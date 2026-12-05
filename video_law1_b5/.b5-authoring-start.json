@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "style": "B5",
+  "status": "scaffold_initialized",
+  "project": "/home/user/Monarch.Stickman/video_law1_b5",
+  "created_at": "2026-12-05T20:45:42.105Z",
+  "implementation": [
+    {
+      "path": "scene/events.cjs",
+      "sha256": "1e05c6588d24078e8e64265bdd8506a26d8af8417c93477c34ea4edfcd85d54d"
+    },
+    {
+      "path": "scene/presenter-gestures.cjs",
+      "sha256": "6dbe228baec01612ea7c37e9eeec8d185846eca5a5ed98e012b8e1279fc1cc3d"
+    },
+    {
+      "path": "scene/renderer.cjs",
+      "sha256": "828610a6ab20bfb1c55ad1cdda14d94103ade8d3607dc14eb2344dfe47f9dd7b"
+    },
+    {
+      "path": "scene/runtime/b5-art-kit.cjs",
+      "sha256": "db6a0453685832aaf603c0f14679db423ca6c96597e01938eeacbe925296d069"
+    },
+    {
+      "path": "scene/stage-legacy.cjs",
+      "sha256": "b4538f27e615d662d3d11e5e8321bbd9625743f398783fd671cba9078fd88821"
+    },
+    {
+      "path": "scene/stage-v7.cjs",
+      "sha256": "5a8450412cd26f36d068d22070f8baebec49b96fb04a12e645ace6ada95503a6"
+    },
+    {
+      "path": "scene/stage.cjs",
+      "sha256": "6f4dec5f750c949e5c9d825ac4550741e6175be3456bfebabdba787cd067117c"
+    }
+  ],
+  "limits": [
+    "Local receipts bind declared planning order and exact media; they are not tamper-proof or an authenticated timestamp service.",
+    "The initial checkpoint requires unchanged init scaffold code; a later revision must chain to it. Existing authored work cannot acquire a first checkpoint retroactively.",
+    "Reviewer identity, independence, actual viewing/listening and aesthetic judgment are declared, not authenticated by this CLI.",
+    "Preview readiness is neither formal visual acceptance nor user acceptance. Internal candidates lacking this gate must not be presented as ready previews."
+  ]
+}

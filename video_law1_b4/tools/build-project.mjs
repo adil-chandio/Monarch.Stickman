@@ -113,8 +113,11 @@ for (const s of shots.slice(1)) {
     const {w: iw, h: ih} = pngSize(l.path);
     const bh = l.h, bw = round(bh * iw / ih);
     const cx = l.cx ?? PLANE_W / 2;
-    const byFeet = l.feet !== undefined;
-    const cy = byFeet ? (l.feet - bh / 2) : l.cy;
+    // `scene()` hands back both a feet line and a derived cy; the FEET line is the
+    // authored anchor, so it wins. Only a cy-only layer keys its centre.
+    const cyAnchor = l.cy !== undefined && l.feet === undefined;
+    const byFeet = !cyAnchor;
+    const cy = byFeet ? ((l.feet ?? l.cy) - bh / 2) : l.cy;
     const layer = {id: l.id, type: 'image', path: path.relative(OUTDIR, abs(l.path)),
       x: round(cx - bw / 2), y: round(cy - bh / 2), w: bw, h: round(bh)};
     if (l.from) layer.from = round(l.from);

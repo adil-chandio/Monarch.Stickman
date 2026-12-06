@@ -2,7 +2,7 @@
 // local picture motion (before/mid/after/hold). Figures are authored by FEET position on the
 // plate floor plus body height, in PLANE units (1280x720) — see ground.mjs.
 import fs from 'node:fs';
-import {ground, H} from './ground.mjs';
+import {scene, H, SCALE, scaleFor, seat, throne, table, ground} from './ground.mjs';
 
 const captions = JSON.parse(fs.readFileSync('/home/user/Monarch.Stickman/video_law1_b4/ledger/captions.json', 'utf8'))
   .map(({start, end, text}) => ({start, end, text}));
@@ -21,10 +21,15 @@ export const opening = {
 };
 
 const T = (s0, o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, +(s0 + v).toFixed(3)]));
-// A figure stands on the plate floor by default; an authored `cy` means the shot
-// frames it by its centre instead (a close-up), so drop the ground line then.
-const fig = (plate, id, pose, cx, height, extra = {}) =>
-  ({id, path: `art/poses/${pose}.png`, cx, h: height, ...(extra.cy !== undefined ? {} : {feet: ground(plate)}), ...extra});
+// A figure is placed by the ANCHOR its cutout was drawn for (see ground.mjs `scene`):
+// standing on the plate floor, seated on the throne seat, seen from behind, or standing
+// on a drawing. Guessing one universal ground line is what put courtiers on tabletops.
+const fig = (plate, id, pose, cx, height, extra = {}) => {
+  const {dir, role, ...placed} = extra;
+  const h = role ? scaleFor(plate, role, height) : height;
+  const at = scene(plate, {dir, height: h, share: cx / 1280, pose});  // scene() strips art/ + .png
+  return {id, path: `art/poses/${pose}.png`, cx, h, ...at, ...placed};
+};
 const prop = (id, file, cx, cy, h, extra = {}) =>
   ({id, path: `art/props/${file}.png`, cx, cy, h, ...extra});
 
@@ -36,7 +41,8 @@ const add = o => S.push(o);
   const plate = 'art/p-warning-wall.png';
   add({start: 2.60, end: 5.50, plate,
     layers: [
-      fig(plate, 'hero', 'hero-stand', 470, H.heroMid, {keys: [{t: 0.10, alpha: 0}, {t: 0.60, alpha: 1}]}),
+      fig(plate, 'hero', 'hero-stand', 470, 300, {dir: 'ground',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.60, alpha: 1}]}),
       prop('prop-warn', 'stamp', 700, 200, 90, {from: 1.45, keys: [{t: 1.45, alpha: 0}, {t: 1.95, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero', 'prop-warn'],
@@ -51,8 +57,8 @@ const add = o => S.push(o);
 {
   let plate = 'art/p-law-book.png';
   add({start: 5.50, end: 8.20, plate,
-    layers: [fig(plate, 'hero', 'hero-step', 470, H.heroMid,
-      {keys: [{t: 0.10, alpha: 0}, {t: 0.70, alpha: 1}, {t: 1.9, alpha: 1, x: 486}]})],
+    layers: [fig(plate, 'hero', 'hero-step', 470, H.heroMid, {dir: 'ground',
+      keys: [{t: 0.10, alpha: 0}, {t: 0.70, alpha: 1}, {t: 1.9, alpha: 1, x: 486}]})],
     motion: {kind: 'local_action', layer_ids: ['hero'],
       intent: 'The courtier walks up to the enormous open law book.',
       before: 'The open law book alone on the table.',
@@ -61,9 +67,9 @@ const add = o => S.push(o);
 
   plate = 'art/p-law-page.png';
   add({start: 8.20, end: 10.90, plate,
-    layers: [fig(plate, 'hero', 'hero-present', 640, H.heroClose, {cy: 300,
-      keys: [{t: 0.10, alpha: 0, y: 330}, {t: 0.55, alpha: 0.45, y: 315},
-             {t: 1.05, alpha: 1, y: 300}, {t: 2.2, alpha: 1, y: 292}]})],
+    layers: [fig(plate, 'hero', 'hero-present', 640, H.heroClose, {dir: 'on',
+      keys: [{t: 0.10, alpha: 0, y: 470}, {t: 0.55, alpha: 0.45, y: 462},
+             {t: 1.05, alpha: 1, y: 452}, {t: 2.2, alpha: 1, y: 444}]})],
     motion: {kind: 'local_action', layer_ids: ['hero'],
       intent: 'On the blank page the courtier rises arms-up in place, showing off the rule.',
       before: 'A blank parchment page.',
@@ -72,8 +78,8 @@ const add = o => S.push(o);
 
   plate = 'art/p-throne-side.png';
   add({start: 10.90, end: 13.10, plate,
-    layers: [fig(plate, 'king', 'king-seated', 900, H.king,
-      {keys: [{t: 0.10, alpha: 0}, {t: 0.72, alpha: 1}]})],
+    layers: [fig(plate, 'king', 'king-seated', 905, H.king, {dir: 'seat', role: 'king',
+      keys: [{t: 0.10, alpha: 0}, {t: 0.72, alpha: 1}]})],
     motion: {kind: 'local_action', layer_ids: ['king'],
       intent: 'The master appears seated on his throne in side view.',
       before: 'An empty side view of the throne.',
@@ -81,8 +87,10 @@ const add = o => S.push(o);
       times: T(10.90, {before: 0.20, mid: 0.72, after: 1.05, hold: 2.00})}});
   add({start: 13.10, end: 14.06, plate,
     layers: [
-      fig(plate, 'king', 'king-seated', 900, H.king, {keys: [{t: 0.02, alpha: 1}, {t: 0.9, alpha: 1, y: 457}]}),
-      fig(plate, 'hero', 'hero-offer', 430, H.heroMid, {from: 0.05, keys: [{t: 0.05, alpha: 0}, {t: 0.46, alpha: 1}]}),
+      fig(plate, 'king', 'king-seated', 905, H.king, {dir: 'seat', role: 'king',
+        keys: [{t: 0.02, alpha: 1, angle: 0}, {t: 0.9, alpha: 1, angle: -0.022}]}),
+      fig(plate, 'hero', 'hero-offer', 430, H.heroMid, {dir: 'ground', role: 'hero',
+        from: 0.05, keys: [{t: 0.05, alpha: 0}, {t: 0.46, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero'],
       intent: 'The courtier steps in and holds the document up to the master.',
@@ -95,8 +103,8 @@ const add = o => S.push(o);
 {
   let plate = 'art/p-palace-dusk.png';
   add({start: 14.06, end: 16.80, plate,
-    layers: [fig(plate, 'hero', 'hero-present', 600, 330,
-      {feet: 470, keys: [{t: 0.10, alpha: 0}, {t: 0.55, alpha: 0.45}, {t: 1.05, alpha: 1}, {t: 2.3, alpha: 1, y: 462}]})],
+    layers: [fig(plate, 'hero', 'hero-present', 600, 330, {dir: 'ground',
+      keys: [{t: 0.10, alpha: 0}, {t: 0.55, alpha: 0.45}, {t: 1.05, alpha: 1}, {t: 2.3, alpha: 1, y: 616}]})],
     motion: {kind: 'local_action', layer_ids: ['hero'], region: {x: 470, y: 120, w: 300, h: 360},
       intent: 'Fouquet stands before his palace and throws both arms up to present it to the world.',
       before: 'The palace across its gardens with nobody in front of it.',
@@ -106,10 +114,10 @@ const add = o => S.push(o);
   plate = 'art/p-salon.png';
   add({start: 16.80, end: 19.40, plate,
     layers: [
-      fig(plate, 'hero', 'hero-offer', 430, H.heroMid,
-        {keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 1.9, alpha: 1, x: 445}]}),
-      fig(plate, 'guest-a', 'courtier-whisper', 800, H.courtier,
-        {from: 0.75, keys: [{t: 0.75, alpha: 0}, {t: 1.45, alpha: 1}]}),
+      fig(plate, 'hero', 'hero-offer', 300, H.heroMid, {dir: 'ground',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 1.9, alpha: 1, x: 315}]}),
+      fig(plate, 'guest-a', 'courtier-whisper', 1145, H.courtier, {dir: 'ground',
+        from: 0.75, keys: [{t: 0.75, alpha: 0}, {t: 1.45, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero', 'guest-a'],
       intent: 'Fouquet sets a document on the table; a guest leans in to whisper.',
@@ -118,10 +126,10 @@ const add = o => S.push(o);
       times: T(16.80, {before: 0.25, mid: 0.95, after: 1.60, hold: 2.45})}});
   add({start: 19.40, end: 21.29, plate,
     layers: [
-      fig(plate, 'guest-a', 'courtier-whisper', 560, H.courtier,
-        {keys: [{t: 0.05, alpha: 1}, {t: 1.4, alpha: 1, x: 575}]}),
-      fig(plate, 'guest-b', 'courtier-clasp', 880, H.courtier,
-        {from: 0.35, keys: [{t: 0.35, alpha: 0}, {t: 1.05, alpha: 1}]}),
+      fig(plate, 'guest-a', 'courtier-whisper', 320, H.courtier, {dir: 'ground',
+        keys: [{t: 0.05, alpha: 1}, {t: 1.4, alpha: 1, x: 335}]}),
+      fig(plate, 'guest-b', 'courtier-clasp', 1120, H.courtier, {dir: 'ground',
+        from: 0.35, keys: [{t: 0.35, alpha: 0}, {t: 1.05, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['guest-a', 'guest-b'],
       intent: 'Two guests turn to each other and lean in as the whisper spreads.',
@@ -135,12 +143,12 @@ const add = o => S.push(o);
   let plate = 'art/p-palace-dusk.png';
   add({start: 21.29, end: 23.80, plate,
     layers: [
-      fig(plate, 'hero', 'hero-present', 450, H.heroWide,
-        {keys: [{t: 0.10, alpha: 0}, {t: 0.85, alpha: 1}, {t: 2.2, alpha: 1, y: 424}]}),
-      fig(plate, 'guest-a', 'courtier-whisper', 700, H.heroWide - 30,
-        {from: 0.70, keys: [{t: 0.70, alpha: 0}, {t: 1.40, alpha: 1}]}),
-      fig(plate, 'guest-b', 'courtier-clasp', 900, H.heroWide - 40,
-        {from: 1.30, keys: [{t: 1.30, alpha: 0}, {t: 1.95, alpha: 1}]}),
+      fig(plate, 'hero', 'hero-present', 450, H.heroWide, {dir: 'ground',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.85, alpha: 1}, {t: 2.2, alpha: 1, y: 614}]}),
+      fig(plate, 'guest-a', 'courtier-whisper', 700, H.heroWide - 30, {dir: 'ground',
+        from: 0.70, keys: [{t: 0.70, alpha: 0}, {t: 1.40, alpha: 1}]}),
+      fig(plate, 'guest-b', 'courtier-clasp', 900, H.heroWide - 40, {dir: 'ground',
+        from: 1.30, keys: [{t: 1.30, alpha: 0}, {t: 1.95, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero', 'guest-a', 'guest-b'],
       intent: 'Fouquet presents the finished palace; guests gather in front of it.',
@@ -151,26 +159,26 @@ const add = o => S.push(o);
   plate = 'art/p-garden-party.png';
   add({start: 23.80, end: 26.35, plate,
     layers: [
-      fig(plate, 'guest-a', 'courtier-whisper', 500, H.courtier,
-        {keys: [{t: 0.05, alpha: 1}, {t: 1.5, alpha: 1, x: 515}]}),
-      fig(plate, 'guest-b', 'courtier-clasp', 830, H.courtier,
-        {from: 0.45, keys: [{t: 0.45, alpha: 0}, {t: 1.15, alpha: 1}]}),
-      prop('prop-medal', 'medal', 1030, 233, 67,
-        {from: 1.45, keys: [{t: 1.45, alpha: 0}, {t: 2.05, alpha: 1}]}),
+      fig(plate, 'guest-a', 'courtier-whisper', 640, H.courtier, {dir: 'ground',
+        keys: [{t: 0.05, alpha: 1}, {t: 1.5, alpha: 1, x: 655}]}),
+      fig(plate, 'guest-b', 'courtier-clasp', 880, H.courtier, {dir: 'ground',
+        from: 0.45, keys: [{t: 0.45, alpha: 0}, {t: 1.15, alpha: 1}]}),
+      prop('prop-medal', 'medal', 1005, 250, 96, {from: 0.55,
+        keys: [{t: 0.55, alpha: 0}, {t: 1.10, alpha: 1, angle: -0.5}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['guest-a', 'guest-b', 'prop-medal'],
       intent: 'At the garden party the guests lean together, then a royal medallion is held up.',
       before: 'A garden party with one whispering guest.',
       after: 'Two guests with a gold medallion raised between them.',
-      times: T(23.80, {before: 0.25, mid: 0.95, after: 1.50, hold: 2.30})}});
+      times: T(23.80, {before: 0.25, mid: 0.95, after: 1.70, hold: 2.30})}});
 }
 
 // ---------------- beat 5: the smile and the envy (26.35 - 32.02) ----------------
 {
   let plate = 'art/p-throne-side.png';
   add({start: 26.35, end: 28.95, plate,
-    layers: [fig(plate, 'king', 'king-smile', 880, H.king,
-      {keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}]})],
+    layers: [fig(plate, 'king', 'king-smile', 905, H.king, {dir: 'ground',
+      keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}]})],
     motion: {kind: 'local_action', layer_ids: ['king'],
       intent: 'The master puts on a wide praising smile.',
       before: 'An empty side view of the throne.',
@@ -180,11 +188,11 @@ const add = o => S.push(o);
   plate = 'art/p-court-medallion.png';
   add({start: 28.95, end: 31.40, plate,
     layers: [
-      fig(plate, 'king', 'king-smile', 640, H.kingClose,
-        {pivotY: H.kingClose, keys: [{t: 0.05, alpha: 1},
-          {t: 1.60, alpha: 1, y: 452, angle: -0.085}]}),
-      prop('prop-medal', 'medal', 950, 287, 118,
-        {from: 0.60, keys: [{t: 0.60, alpha: 0}, {t: 1.30, alpha: 1, x: 902, y: 268, angle: -0.66}]}),
+      fig(plate, 'king', 'king-smile', 700, H.kingClose, {dir: 'ground',
+        pivotY: H.kingClose, keys: [{t: 0.05, alpha: 1},
+          {t: 1.60, alpha: 1, y: 632, angle: -0.085}]}),
+      prop('prop-medal', 'medal', 812, 408, 96,
+        {from: 0.60, keys: [{t: 0.60, alpha: 0}, {t: 1.30, alpha: 1, x: 748, angle: -0.66}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['king', 'prop-medal'],
       intent: 'The king keeps smiling while he turns a royal medallion over in his hands.',
@@ -192,8 +200,8 @@ const add = o => S.push(o);
       after: 'The king smiles, holding the medallion.',
       times: T(28.95, {before: 0.20, mid: 0.80, after: 1.40, hold: 2.25})}});
   add({start: 31.40, end: 32.02, plate,
-    layers: [fig(plate, 'king', 'king-press', 880, H.king,
-      {keys: [{t: 0.05, alpha: 0}, {t: 0.26, alpha: 1}]})],
+    layers: [fig(plate, 'king', 'king-press', 905, H.king, {dir: 'ground', role: 'king',
+      keys: [{t: 0.05, alpha: 0}, {t: 0.26, alpha: 1}]})],
     motion: {kind: 'local_action', layer_ids: ['king'],
       intent: 'The smile drops; the king presses his hand down on the armrest.',
       before: 'The throne, side view.',
@@ -206,10 +214,10 @@ const add = o => S.push(o);
   let plate = 'art/p-night-corridor.png';
   add({start: 32.02, end: 34.60, plate,
     layers: [
-      fig(plate, 'hero', 'hero-step', 500, H.heroMid,
-        {keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 2.0, alpha: 1, x: 516}]}),
-      fig(plate, 'guard', 'guard-advance', 930, H.guard,
-        {from: 0.75, keys: [{t: 0.75, alpha: 0}, {t: 1.45, alpha: 1}]}),
+      fig(plate, 'hero', 'hero-step', 470, H.heroMid, {dir: 'ground',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 2.0, alpha: 1, x: 486}]}),
+      fig(plate, 'guard', 'guard-advance', 960, H.guard, {dir: 'ground',
+        from: 0.75, keys: [{t: 0.75, alpha: 0}, {t: 1.45, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero', 'guard'],
       intent: 'A guard with a halberd steps out of the dark corridor toward the courtier.',
@@ -219,8 +227,8 @@ const add = o => S.push(o);
 
   plate = 'art/p-cell.png';
   add({start: 34.60, end: 36.70, plate,
-    layers: [fig(plate, 'hero', 'prisoner-kneel', 600, H.prisoner,
-      {keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}]})],
+    layers: [fig(plate, 'hero', 'prisoner-kneel', 600, H.prisoner, {dir: 'ground',
+      keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}]})],
     motion: {kind: 'local_action', layer_ids: ['hero'],
       intent: 'Fouquet sinks to his knees on the cell floor.',
       before: 'An empty stone cell.',
@@ -228,8 +236,9 @@ const add = o => S.push(o);
       times: T(34.60, {before: 0.20, mid: 0.75, after: 1.25, hold: 1.85})}});
   add({start: 36.70, end: 37.68, plate,
     layers: [
-      fig(plate, 'hero', 'prisoner-kneel', 600, H.prisoner, {keys: [{t: 0.05, alpha: 1}, {t: 0.9, alpha: 1}]}),
-      prop('prop-bars', 'bars', 600, 347, 440, {from: 0.05,
+      fig(plate, 'hero', 'prisoner-kneel', 600, H.prisoner, {dir: 'ground',
+        keys: [{t: 0.05, alpha: 1}, {t: 0.9, alpha: 1}]}),
+      prop('prop-bars', 'bars', 600, 400, 440, {from: 0.05,
         keys: [{t: 0.05, alpha: 0}, {t: 0.60, alpha: 1}, {t: 0.90, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['prop-bars'],
@@ -244,8 +253,10 @@ const add = o => S.push(o);
   let plate = 'art/p-business-chart.png';
   add({start: 37.68, end: 40.60, plate,
     layers: [
-      fig(plate, 'hero', 'hero-offer', 450, H.heroMid, {keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}]}),
-      fig(plate, 'king', 'king-stand', 900, H.king, {from: 0.65, keys: [{t: 0.65, alpha: 0}, {t: 1.35, alpha: 1}]}),
+      fig(plate, 'hero', 'hero-offer', 330, H.heroMid, {dir: 'ground',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}]}),
+      fig(plate, 'king', 'king-stand', 990, H.king, {dir: 'ground', from: 0.65,
+        keys: [{t: 0.65, alpha: 0}, {t: 1.35, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero', 'king'],
       intent: 'The two figures stand either side of the chart that explains the rule.',
@@ -256,8 +267,10 @@ const add = o => S.push(o);
   plate = 'art/p-gallery-records.png';
   add({start: 40.60, end: 43.20, plate,
     layers: [
-      fig(plate, 'hero', 'hero-present', 800, H.heroMid, {keys: [{t: 0.05, alpha: 1}, {t: 1.9, alpha: 1, y: 464}]}),
-      fig(plate, 'king', 'king-stand', 470, H.king, {from: 0.20, keys: [{t: 0.20, alpha: 0}, {t: 0.95, alpha: 1}]}),
+      fig(plate, 'hero', 'hero-present', 800, H.heroMid, {dir: 'ground',
+        keys: [{t: 0.05, alpha: 1}, {t: 1.9, alpha: 1, y: 604}]}),
+      fig(plate, 'king', 'king-stand', 470, H.king, {dir: 'ground', from: 0.20,
+        keys: [{t: 0.20, alpha: 0}, {t: 0.95, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero', 'king'],
       intent: 'The courtier lifts both arms in credit; the master stands over the ledgers.',
@@ -268,8 +281,10 @@ const add = o => S.push(o);
   plate = 'art/p-throne-side.png';
   add({start: 43.20, end: 45.53, plate,
     layers: [
-      fig(plate, 'king', 'king-seated', 700, H.king, {keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}]}),
-      prop('prop-seal', 'stamp', 1000, 313, 73, {from: 0.75, keys: [{t: 0.75, alpha: 0}, {t: 1.40, alpha: 1}]}),
+      fig(plate, 'king', 'king-seated', 905, H.king, {dir: 'seat', role: 'king',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}]}),
+      prop('prop-seal', 'stamp', 1040, 400, 73, {from: 0.75,
+        keys: [{t: 0.75, alpha: 0}, {t: 1.40, alpha: 1, y: 440, x: 950}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['king', 'prop-seal'],
       intent: 'The master seats himself at the desk and picks up the great seal.',
@@ -282,8 +297,8 @@ const add = o => S.push(o);
 {
   let plate = 'art/p-salon.png';
   add({start: 45.53, end: 48.20, plate,
-    layers: [fig(plate, 'hero', 'hero-offer', 560, H.heroMid,
-      {keys: [{t: 0.10, alpha: 0}, {t: 0.85, alpha: 1}, {t: 2.0, alpha: 1, x: 575}]})],
+    layers: [fig(plate, 'hero', 'hero-offer', 300, H.heroMid, {dir: 'ground',
+      keys: [{t: 0.10, alpha: 0}, {t: 0.85, alpha: 1}, {t: 2.0, alpha: 1, x: 315}]})],
     motion: {kind: 'local_action', layer_ids: ['hero'],
       intent: 'In the bright hall the courtier walks forward, then offers the document with both hands.',
       before: 'An empty bright throne hall.',
@@ -293,10 +308,10 @@ const add = o => S.push(o);
   plate = 'art/p-salon.png';
   add({start: 48.20, end: 50.60, plate,
     layers: [
-      fig(plate, 'hero', 'hero-step', 500, H.heroMid,
-        {keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 1.9, alpha: 1, x: 515}]}),
-      fig(plate, 'guest-a', 'courtier-bow', 870, H.courtier,
-        {from: 0.85, keys: [{t: 0.85, alpha: 0}, {t: 1.50, alpha: 1}]}),
+      fig(plate, 'hero', 'hero-step', 300, H.heroMid, {dir: 'ground',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 1.9, alpha: 1, x: 315}]}),
+      fig(plate, 'guest-a', 'courtier-bow', 1140, H.courtier, {dir: 'ground', from: 0.85,
+        keys: [{t: 0.85, alpha: 0}, {t: 1.50, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero', 'guest-a'],
       intent: 'The courtier gives the credit away; a guest bows in receiving it.',
@@ -306,9 +321,9 @@ const add = o => S.push(o);
 
   plate = 'art/p-throne-side.png';
   add({start: 50.60, end: 52.10, plate,
-    layers: [fig(plate, 'king', 'king-seated', 880, H.king,
-      {pivotY: H.king, keys: [{t: 0.05, alpha: 1},
-        {t: 1.2, alpha: 1, y: 456, angle: -0.10}]})],
+    layers: [fig(plate, 'king', 'king-seated', 905, H.king, {dir: 'seat', role: 'king',
+      pivotY: H.king, keys: [{t: 0.05, alpha: 1},
+        {t: 1.2, alpha: 1, angle: -0.075}]})],
     motion: {kind: 'local_action', layer_ids: ['king'],
       intent: 'The master sits back, satisfied; the throne holds the power.',
       before: 'A side view of the throne.',
@@ -321,10 +336,10 @@ const add = o => S.push(o);
   let plate = 'art/p-garden-party.png';
   add({start: 52.10, end: 54.80, plate,
     layers: [
-      fig(plate, 'guest-a', 'courtier-whisper', 620, H.courtier,
-        {keys: [{t: 0.05, alpha: 1}, {t: 1.7, alpha: 1, x: 635}]}),
-      fig(plate, 'guest-b', 'courtier-clasp', 900, H.courtier,
-        {from: 0.40, keys: [{t: 0.40, alpha: 0}, {t: 1.05, alpha: 1}]}),
+      fig(plate, 'guest-a', 'courtier-whisper', 640, H.courtier, {dir: 'ground',
+        keys: [{t: 0.05, alpha: 1}, {t: 1.7, alpha: 1, x: 655}]}),
+      fig(plate, 'guest-b', 'courtier-clasp', 880, H.courtier, {dir: 'ground',
+        from: 0.40, keys: [{t: 0.40, alpha: 0}, {t: 1.05, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['guest-a', 'guest-b'],
       intent: 'The party guests turn and whisper again, remembering.',
@@ -334,8 +349,8 @@ const add = o => S.push(o);
 
   plate = 'art/p-night-corridor.png';
   add({start: 54.80, end: 57.29, plate,
-    layers: [fig(plate, 'hero', 'prisoner-kneel', 790, H.prisoner,
-      {keys: [{t: 0.10, alpha: 0}, {t: 0.85, alpha: 1}]})],
+    layers: [fig(plate, 'hero', 'prisoner-kneel', 790, H.prisoner, {dir: 'ground',
+      keys: [{t: 0.10, alpha: 0}, {t: 0.85, alpha: 1}]})],
     motion: {kind: 'local_action', layer_ids: ['hero'],
       intent: 'Fouquet kneels in the corner of the cell; the iron door fills the frame.',
       before: 'The studded iron cell door alone.',
@@ -348,7 +363,8 @@ const add = o => S.push(o);
   let plate = 'art/p-salon.png';
   add({start: 57.29, end: 59.40, plate,
     layers: [
-      fig(plate, 'hero', 'hero-step', 560, H.heroMid, {keys: [{t: 0.10, alpha: 0}, {t: 0.75, alpha: 1}]}),
+      fig(plate, 'hero', 'hero-step', 300, H.heroMid, {dir: 'ground',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.75, alpha: 1}]}),
       prop('prop-flame', 'flame', 900, 287, 87,
         {from: 0.90, keys: [{t: 0.90, alpha: 0, y: 301}, {t: 1.22, alpha: 0.55, y: 294}, {t: 1.58, alpha: 1, y: 287}]}),
     ],
@@ -361,7 +377,8 @@ const add = o => S.push(o);
   plate = 'art/p-night-corridor.png';
   add({start: 59.40, end: 61.04, plate,
     layers: [
-      fig(plate, 'hero', 'hero-stand', 640, H.heroMid, {keys: [{t: 0.05, alpha: 1}, {t: 1.6, alpha: 1, y: 464}]}),
+      fig(plate, 'hero', 'hero-stand', 640, H.heroMid, {dir: 'ground',
+        keys: [{t: 0.05, alpha: 1}, {t: 1.6, alpha: 1, y: 634}]}),
       prop('prop-lantern', 'lantern', 990, 287, 100,
         {from: 0.35, keys: [{t: 0.35, alpha: 0}, {t: 0.70, alpha: 0.55, y: 283}, {t: 1.05, alpha: 1, y: 277}]}),
     ],

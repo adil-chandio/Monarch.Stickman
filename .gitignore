@@ -30,3 +30,6 @@ video_law1_v6_silent.mp4
 video_law1/v3out/video_v6_silent.mp4
 video_law1/v3out/render_v6.log
 video_law1/v3out/Law1_v6_CINEMATIC_9x16.mp4
+
+# v14 build artifacts (code + docs are versioned; renders are regenerable)
+video_law1/v14out/

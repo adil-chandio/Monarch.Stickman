@@ -30,6 +30,8 @@ import {makeKaraoke} from './karaoke-captions.mjs';
 import {buildSfx} from './sound-design.mjs';
 import {speechRegion} from './caption-timing.mjs';
 import {EXPRESSION_NAMES} from './expressions.mjs';
+import {buildRig, auditCoverage} from './rigs.mjs';
+import {warp, poseAt} from './puppet.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
@@ -64,6 +66,18 @@ function probeDuration(file) {
 // ---------------------------------------------------------------------------
 // Plates
 // ---------------------------------------------------------------------------
+/** Pre-scale a plate to a working buffer and read its pixels once. */
+async function plateBuffer(img, outW, outH) {
+  const scale = Math.max(outW / img.width, outH / img.height);
+  const w = Math.round(img.width * scale);
+  const h = Math.round(img.height * scale);
+  const c = createCanvas(w, h);
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0, w, h);
+  const data = g.getImageData(0, 0, w, h);
+  return {w, h, data: new Uint8ClampedArray(data.data)};
+}
+
 async function loadPlates() {
   const dir = join(ROOT, 'art/plates/v2');
   if (!existsSync(join(dir, 'p3-kid.png'))) throw new Error('v2 plates missing p3-kid.png');
@@ -489,6 +503,41 @@ async function main() {
   log('shots', shots.length, shots.map(s => `${s.move}@${s.start.toFixed(2)}`).join(' '));
 
   const plates = await loadPlates();
+
+  // ---- puppet rigs -------------------------------------------------------
+  // The plate is bent, not slid. Each plate gets a pre-scaled pixel buffer and a
+  // mesh whose rest pose covers it exactly (asserted, not assumed).
+  const USE_RIG = process.env.RIG !== '0';
+  const rigged = {};
+  if (USE_RIG) {
+    for (const [key, img] of Object.entries(plates)) {
+      const buf = await plateBuffer(img, W * 2, H * 2);
+      const rig = buildRig(key, buf.w, buf.h, W * 2, H * 2);
+      const cov = auditCoverage(rig, buf.w, buf.h, 4);
+      if (cov.coverage < 0.995) throw new Error(`rig ${key} covers only ${(cov.coverage * 100).toFixed(2)}% — it will tear`);
+      rigged[key] = {
+        buf, rig,
+        warped: createCanvas(buf.w, buf.h),
+        out: new Uint8ClampedArray(buf.w * buf.h * 4),
+      };
+      log(`rig ${key}: ${rig.nt} tris, coverage ${(cov.coverage * 100).toFixed(1)}%`);
+    }
+  }
+
+  /** Warp a plate to this frame's pose and return a drawable canvas. */
+  function posed(key, t, {speaker = 'idle', energy = 0, sinceOnset = 99} = {}) {
+    const R = rigged[key];
+    if (!R) return plates[key];
+    R.out.fill(0);
+    const pose = poseAt(t, {speaker, energy, sinceOnset});
+    warp(R.buf.data, R.buf.w, R.buf.h, R.rig, pose, R.out);
+    const g = R.warped.getContext('2d');
+    // `ImageData` is not exposed by this canvas build; createImageData is.
+    const id = g.createImageData(R.buf.w, R.buf.h);
+    id.data.set(R.out);
+    g.putImageData(id, 0, 0);
+    return R.warped;
+  }
   const faces = await loadFaces();
   const karaoke = makeKaraoke({width: W, height: H, font: 'Karaoke'});
 
@@ -522,11 +571,18 @@ async function main() {
     ctx.clearRect(0, 0, W, H);
 
     const cam = cameraAt(shot, t, {handheld: HANDHELD, fps: FPS});
-    const geom = drawPlate(ctx, plates[shot.plate], cam, cam.roll, cam.shakeX, cam.shakeY);
+
+    // seconds since this shot's line started, so body language has an attack
+    // and a settle instead of looping
+    const sinceOnset = Math.max(0, t - shot.start);
+    const drawn = USE_RIG
+      ? posed(shot.plate, t, {speaker: shot.speaker, energy: 0, sinceOnset})
+      : plates[shot.plate];
+    const geom = drawPlate(ctx, drawn, cam, cam.roll, cam.shakeX, cam.shakeY);
     geom.roll = cam.roll;
 
     // expression swap on the kid plate
-    if (shot.plate === 'p3-kid') {
+    if (shot.plate === 'p3-kid' && process.env.FACE !== '0') {
       const expr = exprAt(t);
       drawFace(ctx, plates[shot.plate], faces, shot.plate, expr, geom, cam);
     }

@@ -84,6 +84,60 @@ function autoCrop(img, pad = 6) {
  * @param {string} outDir
  * @returns {Promise<Record<string, string>>} name -> png path
  */
+/**
+ * Remove the sprite's own red collar.
+ *
+ * The expression cells include a red polo collar that does not exist on the
+ * body plate (the plate's t-shirt has a plain U-neck). Compositing the sprite
+ * therefore paints a second collar on top of the first, which reads as a
+ * crescent crack under the jaw — the artefact that survived three attempts at
+ * fixing it with rig weights and mesh density, because it was never a rig bug.
+ *
+ * Red is easy to isolate: it is the only saturated red in the sprite. Everything
+ * below the chin that is red is dropped to alpha 0, with a 1 px feather so the
+ * jaw line does not get chewed.
+ */
+function dropCollar(img, {chinFrac = 0.55, cutFrac = 0.80} = {}) {
+  const {width: w, height: h, data: d} = img;
+  const chin = Math.round(h * chinFrac);
+  for (let y = chin; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (d[i + 3] === 0) continue;
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      const red = r > 70 && r > g * 1.45 && r > b * 1.45;
+      if (red) {
+        d[i + 3] = 0;
+      }
+    }
+  }
+  // Hard cut at the neck. Everything below the cut is dropped outright: the
+  // plate already draws the collar, and any sprite pixels that sit near it
+  // produce a ghost outline because the sprite's anti-aliased edge is a
+  // different colour from the plate's line art.
+  const cut = Math.round(h * cutFrac);
+  for (let y = cut; y < h; y++) {
+    for (let x = 0; x < w; x++) d[(y * w + x) * 4 + 3] = 0;
+  }
+
+  // feather: any pixel whose 4-neighbourhood is mostly transparent goes too,
+  // so the boundary does not leave a 1 px red arc
+  for (let y = chin; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (d[i + 3] === 0) continue;
+      let clear = 0;
+      for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + ox, ny = y + oy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) { clear++; continue; }
+        if (d[(ny * w + nx) * 4 + 3] === 0) clear++;
+      }
+      if (clear >= 3) d[i + 3] = 0;
+    }
+  }
+  return img;
+}
+
 export async function extractExpressions(sheetPath, names, outDir) {
   mkdirSync(outDir, {recursive: true});
   const img = await loadImage(sheetPath);
@@ -98,7 +152,7 @@ export async function extractExpressions(sheetPath, names, outDir) {
       const canvas = createCanvas(cw, ch);
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, c * cw, r * ch, cw, ch, 0, 0, cw, ch);
-      const keyed = keyBackground(ctx);
+      const keyed = dropCollar(keyBackground(ctx));
       const box = autoCrop(keyed);
 
       const sprite = createCanvas(box.w, box.h);

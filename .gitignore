@@ -56,4 +56,14 @@ video_law1_shorts/node_modules
 video_law1_shorts/audio/
 video_law1_shorts/ledger/output/*
 !video_law1_shorts/ledger/output/short.mp4
+!video_law1_shorts/ledger/output/short-g3.mp4
 video_law1_shorts/ledger/cues.json
+
+# Generation 3 shorts: keep the master + tools + plates, drop render stalls
+video_law1_shorts/ledger/output/silent-g3.mp4
+video_law1_shorts/ledger/output/voice-g3.wav
+video_law1_shorts/ledger/output/master-g3.wav
+video_law1_shorts/ledger/output/master-g3-pre.wav
+video_law1_shorts/ledger/output/stills/
+video_law1_shorts/audio/sfx/
+video_law1_shorts/audio/bed-g3.wav

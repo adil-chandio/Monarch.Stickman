@@ -1,156 +1,126 @@
 {
-  "title": "40 Years of Experience at Just 30!",
-  "note": "Vertical interview gag. Hinglish delivery, English on-screen captions with green stress words.",
-  "lead": 0.3,
-  "gap": 0.26,
-  "tail": 0.6,
+  "_note": "Caption groups are phrases, not words. Measured from the reference: 0.5 caption events/second, groups of 2-4 words, whole phrase held. Ours previously shipped 17 cues over 13.5s (1.26/s) — 2.5x the reference rate, which is why it felt like a subtitle track instead of a bit.",
+  "hook": {
+    "text": "40 saal ka experience",
+    "sub": "age 30",
+    "rationale": "The contradiction is the product. It has to be readable in the first 0.6s, before any voice, so a scroller who is on mute still gets the premise."
+  },
   "lines": [
     {
+      "id": "l1",
       "speaker": "boss",
-      "plate": "p1-wide",
+      "plate": "p2-boss",
       "file": "audio/l1-boss.wav",
-      "text": "Apni last job me kitne saal kaam kiya?",
+      "expression": "flat",
+      "text": "Tumari age tees hai.",
       "cues": [
         {
-          "text": "How long",
+          "text": "Tumari age",
           "stress": [
-            "long"
+            "age"
           ],
           "w": 2
         },
         {
-          "text": "did you work",
+          "text": "tees hai",
           "stress": [
-            "work"
-          ],
-          "w": 2
-        },
-        {
-          "text": "at your",
-          "stress": [],
-          "w": 2
-        },
-        {
-          "text": "last job?",
-          "stress": [
-            "last"
+            "tees"
           ],
           "w": 2
         }
       ]
     },
     {
+      "id": "l2",
       "speaker": "kid",
-      "plate": "p1-wide",
+      "plate": "p3-kid",
       "file": "audio/l2-kid.wav",
-      "text": "Chalees saal.",
+      "expression": "proud",
+      "text": "Bilkul.",
       "cues": [
         {
-          "text": "Forty",
+          "text": "Bilkul.",
           "stress": [
-            "Forty"
+            "Bilkul"
           ],
-          "w": 1
-        },
-        {
-          "text": "years.",
-          "stress": [],
           "w": 1
         }
       ]
     },
     {
+      "id": "l3",
       "speaker": "boss",
       "plate": "p2-boss",
       "file": "audio/l3-boss.wav",
-      "text": "Tumari age toh tees hai.",
+      "expression": "skeptical",
+      "text": "Aur chalees saal ka experience?",
       "cues": [
         {
-          "text": "You are",
+          "text": "Aur chalees saal",
           "stress": [
-            "are"
+            "chalees"
           ],
           "w": 3
         },
         {
-          "text": "THIRTY.",
-          "stress": [
-            "THIRTY"
-          ],
+          "text": "ka experience?",
+          "stress": [],
           "w": 2
         }
       ]
     },
     {
+      "id": "l4",
       "speaker": "kid",
       "plate": "p3-kid",
       "file": "audio/l4-kid.wav",
-      "text": "Bilkul. Chalees saal ka experience, tees ki age me.",
+      "expression": "confident",
+      "text": "Chalees saal. Tees ki umar.",
       "cues": [
         {
-          "text": "Exactly.",
-          "stress": [],
-          "w": 1
+          "text": "Chalees saal.",
+          "stress": [
+            "Chalees"
+          ],
+          "w": 2
         },
         {
-          "text": "Forty years",
+          "text": "Tees ki umar.",
           "stress": [
-            "Forty"
+            "Tees"
           ],
           "w": 3
-        },
-        {
-          "text": "of experience",
-          "stress": [
-            "experience"
-          ],
-          "w": 2
-        },
-        {
-          "text": "in thirty",
-          "stress": [
-            "thirty"
-          ],
-          "w": 2
-        },
-        {
-          "text": "years.",
-          "stress": [],
-          "w": 1
         }
       ]
     },
     {
+      "id": "l5",
       "speaker": "boss",
       "plate": "p2-boss",
       "file": "audio/l5-boss.wav",
+      "expression": "broken",
       "text": "Yeh kaise mumkin hai?",
       "cues": [
         {
-          "text": "HOW",
-          "stress": [
-            "HOW"
-          ],
-          "w": 1
-        },
-        {
-          "text": "is that",
+          "text": "Yeh kaise",
           "stress": [],
           "w": 2
         },
         {
-          "text": "possible?",
+          "text": "mumkin hai?",
           "stress": [
-            "possible"
+            "mumkin"
           ],
-          "w": 1
+          "w": 2
         }
       ]
     },
     {
+      "id": "l6",
       "speaker": "kid",
       "plate": "p3-kid",
       "file": "audio/l6-kid.wav",
+      "expression": "smug",
       "text": "Overtime.",
       "cues": [
         {
@@ -161,11 +131,34 @@
           "w": 1
         }
       ]
+    },
+    {
+      "id": "l7",
+      "speaker": "kid",
+      "plate": "p3-kid",
+      "file": "audio/l7-kid.wav",
+      "expression": "smug",
+      "text": "Overtime.",
+      "cues": [
+        {
+          "text": "Overtime.",
+          "stress": [],
+          "w": 1
+        }
+      ]
     }
   ],
   "end_card": {
-    "plate": "p3-kid",
-    "text": "40 years of experience at 30",
-    "sub": "Overtime. That's how."
-  }
+    "text": "40 years of experience",
+    "sub": "at thirty. Overtime.",
+    "type": "button"
+  },
+  "expressions_used": [
+    "flat",
+    "skeptical",
+    "broken",
+    "proud",
+    "confident",
+    "smug"
+  ]
 }

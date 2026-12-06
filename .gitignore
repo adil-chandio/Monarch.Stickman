@@ -49,3 +49,11 @@ video_law1_b5/scene/audio/*.wav
 video_law1_b5/scene/audio/*.ogg
 video_law1_b5/frames_law1/
 video_law1_b5/narration.wav
+
+# Vertical shorts (Law 1 shorts series): authored source + final short are versioned;
+# voice takes, score, silent pass, stills and node_modules are regenerable
+video_law1_shorts/node_modules
+video_law1_shorts/audio/
+video_law1_shorts/ledger/output/*
+!video_law1_shorts/ledger/output/short.mp4
+video_law1_shorts/ledger/cues.json

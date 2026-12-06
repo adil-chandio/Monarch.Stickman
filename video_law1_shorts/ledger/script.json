@@ -1,0 +1,171 @@
+{
+  "title": "40 Years of Experience at Just 30!",
+  "note": "Vertical interview gag. Hinglish delivery, English on-screen captions with green stress words.",
+  "lead": 0.3,
+  "gap": 0.26,
+  "tail": 0.6,
+  "lines": [
+    {
+      "speaker": "boss",
+      "plate": "p1-wide",
+      "file": "audio/l1-boss.wav",
+      "text": "Apni last job me kitne saal kaam kiya?",
+      "cues": [
+        {
+          "text": "How long",
+          "stress": [
+            "long"
+          ],
+          "w": 2
+        },
+        {
+          "text": "did you work",
+          "stress": [
+            "work"
+          ],
+          "w": 2
+        },
+        {
+          "text": "at your",
+          "stress": [],
+          "w": 2
+        },
+        {
+          "text": "last job?",
+          "stress": [
+            "last"
+          ],
+          "w": 2
+        }
+      ]
+    },
+    {
+      "speaker": "kid",
+      "plate": "p1-wide",
+      "file": "audio/l2-kid.wav",
+      "text": "Chalees saal.",
+      "cues": [
+        {
+          "text": "Forty",
+          "stress": [
+            "Forty"
+          ],
+          "w": 1
+        },
+        {
+          "text": "years.",
+          "stress": [],
+          "w": 1
+        }
+      ]
+    },
+    {
+      "speaker": "boss",
+      "plate": "p2-boss",
+      "file": "audio/l3-boss.wav",
+      "text": "Tumari age toh tees hai.",
+      "cues": [
+        {
+          "text": "You are",
+          "stress": [
+            "are"
+          ],
+          "w": 3
+        },
+        {
+          "text": "THIRTY.",
+          "stress": [
+            "THIRTY"
+          ],
+          "w": 2
+        }
+      ]
+    },
+    {
+      "speaker": "kid",
+      "plate": "p3-kid",
+      "file": "audio/l4-kid.wav",
+      "text": "Bilkul. Chalees saal ka experience, tees ki age me.",
+      "cues": [
+        {
+          "text": "Exactly.",
+          "stress": [],
+          "w": 1
+        },
+        {
+          "text": "Forty years",
+          "stress": [
+            "Forty"
+          ],
+          "w": 3
+        },
+        {
+          "text": "of experience",
+          "stress": [
+            "experience"
+          ],
+          "w": 2
+        },
+        {
+          "text": "in thirty",
+          "stress": [
+            "thirty"
+          ],
+          "w": 2
+        },
+        {
+          "text": "years.",
+          "stress": [],
+          "w": 1
+        }
+      ]
+    },
+    {
+      "speaker": "boss",
+      "plate": "p2-boss",
+      "file": "audio/l5-boss.wav",
+      "text": "Yeh kaise mumkin hai?",
+      "cues": [
+        {
+          "text": "HOW",
+          "stress": [
+            "HOW"
+          ],
+          "w": 1
+        },
+        {
+          "text": "is that",
+          "stress": [],
+          "w": 2
+        },
+        {
+          "text": "possible?",
+          "stress": [
+            "possible"
+          ],
+          "w": 1
+        }
+      ]
+    },
+    {
+      "speaker": "kid",
+      "plate": "p3-kid",
+      "file": "audio/l6-kid.wav",
+      "text": "Overtime.",
+      "cues": [
+        {
+          "text": "OVERTIME.",
+          "stress": [
+            "OVERTIME"
+          ],
+          "w": 1
+        }
+      ]
+    }
+  ],
+  "end_card": {
+    "plate": "p3-kid",
+    "text": "40 years of experience at 30",
+    "sub": "Overtime. That's how."
+  }
+}

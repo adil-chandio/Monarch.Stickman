@@ -1,7 +1,9 @@
 # Law 1 — v14 · NEXT LEVEL
 
-> **Deliverable:** `v14out/Law1_v14_NEXT_LEVEL_9x16.mp4`
+> **Deliverable:** `v14out/Law1_v14_NEXT_LEVEL_9x16.mp4` (40.6 MB)
 > 1080×1920 · 30 fps · 63.3 s · H.264 CRF 18 + AAC 256 k · **−14.0 LUFS / −1.0 dBTP**
+> Google Drive (public): https://drive.google.com/file/d/1OcjYoR8ab0mXKc2GdgVhpVwKa-_gVN49/view
+> direct download: https://drive.google.com/uc?export=download&id=1OcjYoR8ab0mXKc2GdgVhpVwKa-_gVN49
 
 v14 koi naya style nahi hai — yeh **AUDIT_2026-12-06.md ki naapi hui har galti ka code-level jawab** hai.
 Har claim neeche ek number ke saath hai, aur woh number `qa_v14.py` khud measure karta hai.

@@ -11,18 +11,6 @@
   "peak_dbfs": -1.0,
   "pass": true
  },
- "Law1_v6_CINEMATIC_9x16.mp4": {
-  "duration_s": 63.25,
-  "motionless_pct": 2.8,
-  "frozen_stretch_s": 0.5,
-  "caption_churn": 6.35,
-  "ink_pct": 24.6,
-  "cut_events": 12,
-  "lufs": -12.1,
-  "lra": 1.8,
-  "peak_dbfs": -1.0,
-  "pass": false
- },
  "MonarchVoice_Law1_Never_Outshine_The_Master_9x16.mp4": {
   "duration_s": 65.75,
   "motionless_pct": 65.6,

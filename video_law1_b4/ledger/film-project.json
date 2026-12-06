@@ -1,0 +1,2220 @@
+{
+  "version": 1,
+  "style": "B4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": {
+    "path": "../narration.wav",
+    "lead": 0,
+    "tail": 0,
+    "name": "Brian",
+    "id": "nPczCjzI2devNBz1zQrb"
+  },
+  "captions": [
+    {
+      "start": 0.15,
+      "end": 1.596,
+      "text": "Agar aap apne boss se"
+    },
+    {
+      "start": 1.616,
+      "end": 2.803,
+      "text": "zyada SMART hain..."
+    },
+    {
+      "start": 2.823,
+      "end": 3.665,
+      "text": "to yeh video"
+    },
+    {
+      "start": 3.685,
+      "end": 5.476,
+      "text": "aapke liye ek WARNING hai."
+    },
+    {
+      "start": 5.646,
+      "end": 7.398,
+      "text": "The 48 Laws of Power"
+    },
+    {
+      "start": 7.418,
+      "end": 8.063,
+      "text": "— Law No. 1 —"
+    },
+    {
+      "start": 8.083,
+      "end": 9.503,
+      "text": "NEVER OUTSHINE"
+    },
+    {
+      "start": 9.523,
+      "end": 10.5,
+      "text": "THE MASTER."
+    },
+    {
+      "start": 10.52,
+      "end": 12.383,
+      "text": "Apne master ko kabhi"
+    },
+    {
+      "start": 12.403,
+      "end": 14.044,
+      "text": "neecha mat dikhao."
+    },
+    {
+      "start": 14.214,
+      "end": 15.317,
+      "text": "FRANCE, 1661."
+    },
+    {
+      "start": 15.337,
+      "end": 17.113,
+      "text": "Nicolas Fouquet ne"
+    },
+    {
+      "start": 17.133,
+      "end": 19.135,
+      "text": "King Louis XIV ke liye"
+    },
+    {
+      "start": 19.155,
+      "end": 21.268,
+      "text": "ek aisa palace banwaya..."
+    },
+    {
+      "start": 21.438,
+      "end": 23.317,
+      "text": "...ke har mehman ne kaha:"
+    },
+    {
+      "start": 23.337,
+      "end": 24.88,
+      "text": "“Yeh to KING se bhi"
+    },
+    {
+      "start": 24.9,
+      "end": 26.332,
+      "text": "zyada ROYAL hai!”"
+    },
+    {
+      "start": 26.502,
+      "end": 28.03,
+      "text": "King ne muskura kar"
+    },
+    {
+      "start": 28.05,
+      "end": 28.804,
+      "text": "tareef ki..."
+    },
+    {
+      "start": 28.824,
+      "end": 30.448,
+      "text": "lekin andar hi andar"
+    },
+    {
+      "start": 30.468,
+      "end": 31.996,
+      "text": "JALAN ne janam liya."
+    },
+    {
+      "start": 32.166,
+      "end": 33.433,
+      "text": "Kuch hafton baad,"
+    },
+    {
+      "start": 33.453,
+      "end": 35.087,
+      "text": "Fouquet GIRAFTAR tha."
+    },
+    {
+      "start": 35.107,
+      "end": 36.925,
+      "text": "Aur baaki saari zindagi"
+    },
+    {
+      "start": 36.945,
+      "end": 37.66,
+      "text": "JAIL mein."
+    },
+    {
+      "start": 37.83,
+      "end": 38.418,
+      "text": "Law No. 1:"
+    },
+    {
+      "start": 38.438,
+      "end": 39.633,
+      "text": "apne MASTER ko"
+    },
+    {
+      "start": 39.653,
+      "end": 41.659,
+      "text": "kabhi INSECURE mat karo."
+    },
+    {
+      "start": 41.679,
+      "end": 44.293,
+      "text": "Usay lagta hai tumhari kamyabi"
+    },
+    {
+      "start": 44.313,
+      "end": 45.508,
+      "text": "uska inaam hai."
+    },
+    {
+      "start": 45.678,
+      "end": 46.484,
+      "text": "SMART raho..."
+    },
+    {
+      "start": 46.504,
+      "end": 48.412,
+      "text": "lekin CREDIT master ko do."
+    },
+    {
+      "start": 48.432,
+      "end": 50.064,
+      "text": "Talent chhupana nahi —"
+    },
+    {
+      "start": 50.084,
+      "end": 52.084,
+      "text": "bas usay neecha mat dikhao."
+    },
+    {
+      "start": 52.254,
+      "end": 53.261,
+      "text": "Log KAMYABI"
+    },
+    {
+      "start": 53.281,
+      "end": 54.597,
+      "text": "bhool jate hain."
+    },
+    {
+      "start": 54.617,
+      "end": 56.343,
+      "text": "Lekin apni BEIZZATI"
+    },
+    {
+      "start": 56.363,
+      "end": 57.268,
+      "text": "kabhi nahi."
+    },
+    {
+      "start": 57.438,
+      "end": 58.368,
+      "text": "Yeh thi LAW ONE."
+    },
+    {
+      "start": 58.388,
+      "end": 59.95,
+      "text": "Agli law mein milte hain."
+    },
+    {
+      "start": 59.97,
+      "end": 61.02,
+      "text": "Follow karna mat bhoolna."
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 2.6,
+      "layers": [
+        {
+          "id": "hook-before",
+          "type": "image",
+          "path": "../art/graded/open-plate-a.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "id": "hook-after",
+          "type": "image",
+          "path": "../art/graded/open-plate-b.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720,
+          "from": 1.04,
+          "keys": [
+            {
+              "t": 1.04,
+              "alpha": 0
+            },
+            {
+              "t": 1.34,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "id": "hook-shadow",
+          "type": "shadow",
+          "x": 0,
+          "y": 0,
+          "w": 760,
+          "h": 720
+        },
+        {
+          "id": "hook-setup",
+          "type": "text",
+          "b4Hook": "setup",
+          "text": "Everyone has a boss.",
+          "x": 60,
+          "y": 30,
+          "w": 560,
+          "size": 44,
+          "bold": true,
+          "color": "#fff3df"
+        },
+        {
+          "id": "hook-payoff",
+          "type": "text",
+          "b4Hook": "payoff",
+          "text": "What if you outshine him?",
+          "x": 60,
+          "y": 112,
+          "w": 560,
+          "size": 58,
+          "bold": true,
+          "color": "#ee695b",
+          "from": 0.65,
+          "pivotX": 280,
+          "pivotY": 66.69999999999999,
+          "keys": [
+            {
+              "t": 0.65,
+              "scaleX": 1.035,
+              "scaleY": 1.035
+            },
+            {
+              "t": 0.8500000000000001,
+              "scaleX": 1,
+              "scaleY": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2.6,
+      "end": 5.5,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-stand.png",
+          "x": 427.773,
+          "y": 216,
+          "w": 84.454,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.757,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.327,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "id": "prop-warn",
+          "type": "image",
+          "path": "../art/props/stamp.png",
+          "x": 666.798,
+          "y": 155,
+          "w": 66.404,
+          "h": 90,
+          "from": 1.45,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 1.029,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.822,
+              "alpha": 1
+            },
+            {
+              "t": 1.95,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 5.5,
+      "end": 8.2,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-step.png",
+          "x": 396.347,
+          "y": 216,
+          "w": 147.306,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.546,
+              "alpha": 0.4
+            },
+            {
+              "t": 0.943,
+              "alpha": 1
+            },
+            {
+              "t": 1.9,
+              "alpha": 1,
+              "x": 486
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 8.2,
+      "end": 10.9,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-present.png",
+          "x": 597.638,
+          "y": 198,
+          "w": 84.725,
+          "h": 268,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.687,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.199,
+              "alpha": 1
+            },
+            {
+              "t": 2.2,
+              "alpha": 1,
+              "y": 292
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 10.9,
+      "end": 13.1,
+      "layers": [
+        {
+          "id": "king",
+          "type": "image",
+          "path": "../art/poses/king-seated.png",
+          "x": 853.62,
+          "y": 191,
+          "w": 92.761,
+          "h": 275,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.525,
+              "alpha": 0.4
+            },
+            {
+              "t": 0.905,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 13.1,
+      "end": 14.06,
+      "layers": [
+        {
+          "id": "king",
+          "type": "image",
+          "path": "../art/poses/king-seated.png",
+          "x": 853.62,
+          "y": 191,
+          "w": 92.761,
+          "h": 275,
+          "keys": [
+            {
+              "t": 0.02,
+              "alpha": 1
+            },
+            {
+              "t": 0.9,
+              "alpha": 1,
+              "y": 457
+            }
+          ]
+        },
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-offer.png",
+          "x": 368.251,
+          "y": 216,
+          "w": 123.499,
+          "h": 250,
+          "from": 0.05,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.412,
+              "alpha": 0.4
+            },
+            {
+              "t": 0.7,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 14.06,
+      "end": 16.8,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-present.png",
+          "x": 502.03,
+          "y": 0,
+          "w": 135.94,
+          "h": 430,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.687,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.199,
+              "alpha": 1
+            },
+            {
+              "t": 2.3,
+              "alpha": 1,
+              "y": 424
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 16.8,
+      "end": 19.4,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-offer.png",
+          "x": 368.251,
+          "y": 216,
+          "w": 123.499,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.687,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.199,
+              "alpha": 1
+            },
+            {
+              "t": 1.9,
+              "alpha": 1,
+              "x": 445
+            }
+          ]
+        },
+        {
+          "id": "guest-a",
+          "type": "image",
+          "path": "../art/poses/courtier-whisper.png",
+          "x": 739.511,
+          "y": 231,
+          "w": 120.979,
+          "h": 235,
+          "from": 0.75,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.931,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.644,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 19.4,
+      "end": 21.29,
+      "layers": [
+        {
+          "id": "guest-a",
+          "type": "image",
+          "path": "../art/poses/courtier-whisper.png",
+          "x": 499.511,
+          "y": 231,
+          "w": 120.979,
+          "h": 235,
+          "keys": [
+            {
+              "t": 0.05,
+              "alpha": 1
+            },
+            {
+              "t": 1.4,
+              "alpha": 1,
+              "x": 575
+            }
+          ]
+        },
+        {
+          "id": "guest-b",
+          "type": "image",
+          "path": "../art/poses/courtier-clasp.png",
+          "x": 838.981,
+          "y": 231,
+          "w": 82.039,
+          "h": 235,
+          "from": 0.35,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.546,
+              "alpha": 0.4
+            },
+            {
+              "t": 0.943,
+              "alpha": 1
+            },
+            {
+              "t": 1.05,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 21.29,
+      "end": 23.8,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-present.png",
+          "x": 419.967,
+          "y": 276,
+          "w": 60.067,
+          "h": 190,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.722,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.263,
+              "alpha": 1
+            },
+            {
+              "t": 2.2,
+              "alpha": 1,
+              "y": 424
+            }
+          ]
+        },
+        {
+          "id": "guest-a",
+          "type": "image",
+          "path": "../art/poses/courtier-whisper.png",
+          "x": 658.816,
+          "y": 306,
+          "w": 82.368,
+          "h": 160,
+          "from": 0.7,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.851,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.498,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "id": "guest-b",
+          "type": "image",
+          "path": "../art/poses/courtier-clasp.png",
+          "x": 873.818,
+          "y": 316,
+          "w": 52.365,
+          "h": 150,
+          "from": 1.3,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.98,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.733,
+              "alpha": 1
+            },
+            {
+              "t": 1.95,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 23.8,
+      "end": 26.35,
+      "layers": [
+        {
+          "id": "guest-a",
+          "type": "image",
+          "path": "../art/poses/courtier-whisper.png",
+          "x": 439.511,
+          "y": 231,
+          "w": 120.979,
+          "h": 235,
+          "keys": [
+            {
+              "t": 0.05,
+              "alpha": 1
+            },
+            {
+              "t": 1.5,
+              "alpha": 1,
+              "x": 515
+            }
+          ]
+        },
+        {
+          "id": "guest-b",
+          "type": "image",
+          "path": "../art/poses/courtier-clasp.png",
+          "x": 788.981,
+          "y": 231,
+          "w": 82.039,
+          "h": 235,
+          "from": 0.45,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.687,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.199,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "id": "prop-medal",
+          "type": "image",
+          "path": "../art/props/medal.png",
+          "x": 1008.651,
+          "y": 199.5,
+          "w": 42.698,
+          "h": 67,
+          "from": 1.45,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.931,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.644,
+              "alpha": 1
+            },
+            {
+              "t": 2.05,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 26.35,
+      "end": 28.95,
+      "layers": [
+        {
+          "id": "king",
+          "type": "image",
+          "path": "../art/poses/king-smile.png",
+          "x": 807.966,
+          "y": 191,
+          "w": 144.068,
+          "h": 275,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.616,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.071,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 28.95,
+      "end": 31.4,
+      "layers": [
+        {
+          "id": "king",
+          "type": "image",
+          "path": "../art/poses/king-smile.png",
+          "x": 564.037,
+          "y": 176,
+          "w": 151.926,
+          "h": 290,
+          "keys": [
+            {
+              "t": 0.05,
+              "alpha": 1
+            },
+            {
+              "t": 1.6,
+              "alpha": 1,
+              "y": 452
+            }
+          ]
+        },
+        {
+          "id": "prop-medal",
+          "type": "image",
+          "path": "../art/props/medal.png",
+          "x": 922.278,
+          "y": 243.5,
+          "w": 55.444,
+          "h": 87,
+          "from": 0.6,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.581,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.007,
+              "alpha": 1
+            },
+            {
+              "t": 1.3,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 31.4,
+      "end": 32.02,
+      "layers": [
+        {
+          "id": "king",
+          "type": "image",
+          "path": "../art/poses/king-press.png",
+          "x": 805.817,
+          "y": 191,
+          "w": 148.366,
+          "h": 275,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.203,
+              "alpha": 0.4
+            },
+            {
+              "t": 0.32,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 32.02,
+      "end": 34.6,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-step.png",
+          "x": 426.347,
+          "y": 216,
+          "w": 147.306,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.687,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.199,
+              "alpha": 1
+            },
+            {
+              "t": 2,
+              "alpha": 1,
+              "x": 516
+            }
+          ]
+        },
+        {
+          "id": "guard",
+          "type": "image",
+          "path": "../art/poses/guard-advance.png",
+          "x": 803.284,
+          "y": 181,
+          "w": 253.432,
+          "h": 285,
+          "from": 0.75,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.931,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.644,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 34.6,
+      "end": 36.7,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/prisoner-kneel.png",
+          "x": 525.885,
+          "y": 241,
+          "w": 148.23,
+          "h": 225,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.546,
+              "alpha": 0.4
+            },
+            {
+              "t": 0.943,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 36.7,
+      "end": 37.68,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/prisoner-kneel.png",
+          "x": 525.885,
+          "y": 241,
+          "w": 148.23,
+          "h": 225,
+          "keys": [
+            {
+              "t": 0.05,
+              "alpha": 1
+            },
+            {
+              "t": 0.9,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "id": "prop-bars",
+          "type": "image",
+          "path": "../art/props/bars.png",
+          "x": 385.809,
+          "y": 127,
+          "w": 428.383,
+          "h": 440,
+          "from": 0.05,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.401,
+              "alpha": 0.4
+            },
+            {
+              "t": 0.68,
+              "alpha": 1
+            },
+            {
+              "t": 0.9,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 37.68,
+      "end": 40.6,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-offer.png",
+          "x": 388.251,
+          "y": 216,
+          "w": 123.499,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.687,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.199,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "id": "king",
+          "type": "image",
+          "path": "../art/poses/king-stand.png",
+          "x": 824.906,
+          "y": 191,
+          "w": 150.189,
+          "h": 275,
+          "from": 0.65,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.931,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.644,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 40.6,
+      "end": 43.2,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-present.png",
+          "x": 760.483,
+          "y": 216,
+          "w": 79.035,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.05,
+              "alpha": 1
+            },
+            {
+              "t": 1.9,
+              "alpha": 1,
+              "y": 464
+            }
+          ]
+        },
+        {
+          "id": "king",
+          "type": "image",
+          "path": "../art/poses/king-stand.png",
+          "x": 394.906,
+          "y": 191,
+          "w": 150.189,
+          "h": 275,
+          "from": 0.2,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.581,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.007,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 43.2,
+      "end": 45.53,
+      "layers": [
+        {
+          "id": "king",
+          "type": "image",
+          "path": "../art/poses/king-seated.png",
+          "x": 653.62,
+          "y": 191,
+          "w": 92.761,
+          "h": 275,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.581,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.007,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "id": "prop-seal",
+          "type": "image",
+          "path": "../art/props/stamp.png",
+          "x": 973.07,
+          "y": 276.5,
+          "w": 53.861,
+          "h": 73,
+          "from": 0.75,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.784,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.377,
+              "alpha": 1
+            },
+            {
+              "t": 1.4,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 45.53,
+      "end": 48.2,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-offer.png",
+          "x": 498.251,
+          "y": 216,
+          "w": 123.499,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.651,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.135,
+              "alpha": 1
+            },
+            {
+              "t": 2,
+              "alpha": 1,
+              "x": 575
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 48.2,
+      "end": 50.6,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-step.png",
+          "x": 426.347,
+          "y": 216,
+          "w": 147.306,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.687,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.199,
+              "alpha": 1
+            },
+            {
+              "t": 1.9,
+              "alpha": 1,
+              "x": 515
+            }
+          ]
+        },
+        {
+          "id": "guest-a",
+          "type": "image",
+          "path": "../art/poses/courtier-bow.png",
+          "x": 791.042,
+          "y": 231,
+          "w": 157.917,
+          "h": 235,
+          "from": 0.85,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.931,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.644,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 50.6,
+      "end": 52.1,
+      "layers": [
+        {
+          "id": "king",
+          "type": "image",
+          "path": "../art/poses/king-seated.png",
+          "x": 833.62,
+          "y": 191,
+          "w": 92.761,
+          "h": 275,
+          "keys": [
+            {
+              "t": 0.05,
+              "alpha": 1
+            },
+            {
+              "t": 1.2,
+              "alpha": 1,
+              "y": 456
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 52.1,
+      "end": 54.8,
+      "layers": [
+        {
+          "id": "guest-a",
+          "type": "image",
+          "path": "../art/poses/courtier-whisper.png",
+          "x": 559.511,
+          "y": 231,
+          "w": 120.979,
+          "h": 235,
+          "keys": [
+            {
+              "t": 0.05,
+              "alpha": 1
+            },
+            {
+              "t": 1.7,
+              "alpha": 1,
+              "x": 635
+            }
+          ]
+        },
+        {
+          "id": "guest-b",
+          "type": "image",
+          "path": "../art/poses/courtier-clasp.png",
+          "x": 858.981,
+          "y": 231,
+          "w": 82.039,
+          "h": 235,
+          "from": 0.4,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.546,
+              "alpha": 0.4
+            },
+            {
+              "t": 0.943,
+              "alpha": 1
+            },
+            {
+              "t": 1.05,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 54.8,
+      "end": 57.29,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/prisoner-kneel.png",
+          "x": 715.885,
+          "y": 241,
+          "w": 148.23,
+          "h": 225,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.651,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.135,
+              "alpha": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 57.29,
+      "end": 59.4,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-step.png",
+          "x": 486.347,
+          "y": 216,
+          "w": 147.306,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.616,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.071,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "id": "prop-flame",
+          "type": "image",
+          "path": "../art/props/flame.png",
+          "x": 874.43,
+          "y": 243.5,
+          "w": 51.14,
+          "h": 87,
+          "from": 0.9,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.833,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.466,
+              "alpha": 1
+            },
+            {
+              "t": 1.58,
+              "alpha": 1,
+              "y": 287
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 59.4,
+      "end": 61.04,
+      "layers": [
+        {
+          "id": "hero",
+          "type": "image",
+          "path": "../art/poses/hero-stand.png",
+          "x": 597.773,
+          "y": 216,
+          "w": 84.454,
+          "h": 250,
+          "keys": [
+            {
+              "t": 0.05,
+              "alpha": 1
+            },
+            {
+              "t": 1.6,
+              "alpha": 1,
+              "y": 464
+            }
+          ]
+        },
+        {
+          "id": "prop-lantern",
+          "type": "image",
+          "path": "../art/props/lantern.png",
+          "x": 963.127,
+          "y": 237,
+          "w": 53.746,
+          "h": 100,
+          "from": 0.35,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.511,
+              "alpha": 0.4
+            },
+            {
+              "t": 0.879,
+              "alpha": 1
+            },
+            {
+              "t": 1.05,
+              "alpha": 1,
+              "y": 277
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sfx": [],
+  "dialogue": [],
+  "audio_cuts": [],
+  "ambience": [
+    {
+      "path": "../audio/bed-hall.wav",
+      "start": 0,
+      "end": 61.04,
+      "gain": 0.06,
+      "loop": true,
+      "fadeIn": 0.6,
+      "fadeOut": 0.8
+    }
+  ],
+  "picture_motion": {
+    "author_id": "monarch-b4-director",
+    "shots": [
+      {
+        "shot": 0,
+        "kind": "state_reveal",
+        "intent": "An empty throne room; a crowned shadow rises across the wall behind the throne.",
+        "before": "Empty throne room, plain wall.",
+        "after": "A crowned king's shadow towers over the throne.",
+        "layer_ids": [
+          "hook-before",
+          "hook-after"
+        ],
+        "region": {
+          "x": 680,
+          "y": 57.6,
+          "w": 540,
+          "h": 503.99999999999994
+        },
+        "times": {
+          "before": 0.6,
+          "mid": 1.24,
+          "after": 1.6,
+          "hold": 2.3
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 1,
+        "kind": "local_action",
+        "intent": "The courtier appears under the painted warning sign, then the seal-stamp lands beside him.",
+        "before": "Bare corridor wall under the warning sign.",
+        "after": "The courtier stands at the warning wall with the seal-stamp beside him.",
+        "layer_ids": [
+          "hero",
+          "prop-warn"
+        ],
+        "region": {
+          "x": 419,
+          "y": 147,
+          "w": 322,
+          "h": 327
+        },
+        "times": {
+          "before": 2.9,
+          "mid": 3.65,
+          "after": 4.95,
+          "hold": 5.22
+        },
+        "reuse_reason": "The great seal is the story motif: it stamps the warning here and later seals the records at the desk."
+      },
+      {
+        "shot": 2,
+        "kind": "local_action",
+        "intent": "The courtier walks up to the enormous open law book.",
+        "before": "The open law book alone on the table.",
+        "after": "The courtier has stepped up beside the book.",
+        "layer_ids": [
+          "hero"
+        ],
+        "region": {
+          "x": 388,
+          "y": 208,
+          "w": 164,
+          "h": 266
+        },
+        "times": {
+          "before": 5.7,
+          "mid": 6.25,
+          "after": 6.8,
+          "hold": 8.05
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 3,
+        "kind": "local_action",
+        "intent": "On the blank page the courtier rises arms-up in place, showing off the rule.",
+        "before": "A blank parchment page.",
+        "after": "The courtier stands arms-up on the blank page.",
+        "layer_ids": [
+          "hero"
+        ],
+        "region": {
+          "x": 589,
+          "y": 190,
+          "w": 101,
+          "h": 284
+        },
+        "times": {
+          "before": 8.4,
+          "mid": 9.15,
+          "after": 9.95,
+          "hold": 10.77
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 4,
+        "kind": "local_action",
+        "intent": "The master appears seated on his throne in side view.",
+        "before": "An empty side view of the throne.",
+        "after": "The master sits on the throne.",
+        "layer_ids": [
+          "king"
+        ],
+        "region": {
+          "x": 845,
+          "y": 183,
+          "w": 109,
+          "h": 291
+        },
+        "times": {
+          "before": 11.1,
+          "mid": 11.62,
+          "after": 11.95,
+          "hold": 12.9
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 5,
+        "kind": "local_action",
+        "intent": "The courtier steps in and holds the document up to the master.",
+        "before": "The master alone on the throne.",
+        "after": "The courtier holds a document out to him.",
+        "layer_ids": [
+          "hero"
+        ],
+        "region": {
+          "x": 360,
+          "y": 208,
+          "w": 140,
+          "h": 266
+        },
+        "times": {
+          "before": 13.18,
+          "mid": 13.42,
+          "after": 13.66,
+          "hold": 13.93
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 6,
+        "kind": "local_action",
+        "intent": "Fouquet steps in front of his half-built château and throws both arms up to present it.",
+        "before": "The scaffolded château with nobody in front of it.",
+        "after": "Fouquet fills the lower frame, arms wide, presenting the rising château.",
+        "layer_ids": [
+          "hero"
+        ],
+        "region": {
+          "x": 494,
+          "y": 0,
+          "w": 152,
+          "h": 446
+        },
+        "times": {
+          "before": 14.31,
+          "mid": 15.01,
+          "after": 15.76,
+          "hold": 16.67
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 7,
+        "kind": "local_action",
+        "intent": "Fouquet sets a document on the table; a guest leans in to whisper.",
+        "before": "A lantern-lit salon with an empty table.",
+        "after": "Fouquet presents while a guest leans in whispering.",
+        "layer_ids": [
+          "hero",
+          "guest-a"
+        ],
+        "region": {
+          "x": 360,
+          "y": 208,
+          "w": 509,
+          "h": 266
+        },
+        "times": {
+          "before": 17.05,
+          "mid": 17.75,
+          "after": 18.4,
+          "hold": 19.25
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 8,
+        "kind": "local_action",
+        "intent": "Two guests turn to each other and lean in as the whisper spreads.",
+        "before": "One guest mid-whisper.",
+        "after": "A second guest has joined the whispered exchange.",
+        "layer_ids": [
+          "guest-a",
+          "guest-b"
+        ],
+        "region": {
+          "x": 491,
+          "y": 223,
+          "w": 438,
+          "h": 251
+        },
+        "times": {
+          "before": 19.6,
+          "mid": 20.15,
+          "after": 20.6,
+          "hold": 21.15
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 9,
+        "kind": "local_action",
+        "intent": "Fouquet presents the finished palace; guests gather in front of it.",
+        "before": "The completed palace across its gardens.",
+        "after": "Fouquet presents it with two guests gathered.",
+        "layer_ids": [
+          "hero",
+          "guest-a",
+          "guest-b"
+        ],
+        "region": {
+          "x": 411,
+          "y": 268,
+          "w": 523,
+          "h": 206
+        },
+        "times": {
+          "before": 21.59,
+          "mid": 22.29,
+          "after": 22.99,
+          "hold": 23.64
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 10,
+        "kind": "local_action",
+        "intent": "At the garden party the guests lean together, then a royal medallion is held up.",
+        "before": "A garden party with one whispering guest.",
+        "after": "Two guests with a gold medallion raised between them.",
+        "layer_ids": [
+          "guest-a",
+          "guest-b",
+          "prop-medal"
+        ],
+        "region": {
+          "x": 431,
+          "y": 191,
+          "w": 628,
+          "h": 283
+        },
+        "times": {
+          "before": 24.05,
+          "mid": 24.75,
+          "after": 25.3,
+          "hold": 26.1
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 11,
+        "kind": "local_action",
+        "intent": "The master puts on a wide praising smile.",
+        "before": "An empty side view of the throne.",
+        "after": "The master sits with a broad false smile.",
+        "layer_ids": [
+          "king"
+        ],
+        "region": {
+          "x": 799,
+          "y": 183,
+          "w": 161,
+          "h": 291
+        },
+        "times": {
+          "before": 26.55,
+          "mid": 27.2,
+          "after": 27.8,
+          "hold": 28.75
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 12,
+        "kind": "local_action",
+        "intent": "The king keeps smiling while he turns a royal medallion over in his hands.",
+        "before": "A gallery of silhouetted courtiers.",
+        "after": "The king smiles, holding the medallion.",
+        "layer_ids": [
+          "king",
+          "prop-medal"
+        ],
+        "region": {
+          "x": 556,
+          "y": 168,
+          "w": 430,
+          "h": 306
+        },
+        "times": {
+          "before": 29.15,
+          "mid": 29.75,
+          "after": 30.35,
+          "hold": 31.2
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 13,
+        "kind": "local_action",
+        "intent": "The smile drops; the king presses his hand down on the armrest.",
+        "before": "The throne, side view.",
+        "after": "The king presses down, jaw set.",
+        "layer_ids": [
+          "king"
+        ],
+        "region": {
+          "x": 797,
+          "y": 183,
+          "w": 165,
+          "h": 291
+        },
+        "times": {
+          "before": 31.48,
+          "mid": 31.6,
+          "after": 31.73,
+          "hold": 31.89
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 14,
+        "kind": "local_action",
+        "intent": "A guard with a halberd steps out of the dark corridor toward the courtier.",
+        "before": "An empty night corridor lit by one torch.",
+        "after": "The guard advances on the courtier.",
+        "layer_ids": [
+          "hero",
+          "guard"
+        ],
+        "region": {
+          "x": 418,
+          "y": 173,
+          "w": 647,
+          "h": 301
+        },
+        "times": {
+          "before": 32.27,
+          "mid": 32.97,
+          "after": 33.67,
+          "hold": 34.32
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 15,
+        "kind": "local_action",
+        "intent": "Fouquet sinks to his knees on the cell floor.",
+        "before": "An empty stone cell.",
+        "after": "Fouquet kneels on the floor.",
+        "layer_ids": [
+          "hero"
+        ],
+        "region": {
+          "x": 517,
+          "y": 233,
+          "w": 165,
+          "h": 241
+        },
+        "times": {
+          "before": 34.8,
+          "mid": 35.35,
+          "after": 35.85,
+          "hold": 36.45
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 16,
+        "kind": "local_action",
+        "intent": "Iron bars slide closed between the camera and the kneeling prisoner.",
+        "before": "Fouquet kneeling in the cell.",
+        "after": "The same cell, now seen through iron bars.",
+        "layer_ids": [
+          "prop-bars"
+        ],
+        "region": {
+          "x": 377,
+          "y": 119,
+          "w": 445,
+          "h": 456
+        },
+        "times": {
+          "before": 36.8,
+          "mid": 37.02,
+          "after": 37.28,
+          "hold": 37.55
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 17,
+        "kind": "local_action",
+        "intent": "The two figures stand either side of the chart that explains the rule.",
+        "before": "A blank parchment chart on the wall.",
+        "after": "Courtier left, master right, chart between them.",
+        "layer_ids": [
+          "hero",
+          "king"
+        ],
+        "region": {
+          "x": 380,
+          "y": 183,
+          "w": 603,
+          "h": 291
+        },
+        "times": {
+          "before": 37.93,
+          "mid": 38.63,
+          "after": 39.28,
+          "hold": 40.47
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 18,
+        "kind": "local_action",
+        "intent": "The courtier lifts both arms in credit; the master stands over the ledgers.",
+        "before": "The record gallery alone.",
+        "after": "Both figures claim the ledgers: master left, courtier right.",
+        "layer_ids": [
+          "hero",
+          "king"
+        ],
+        "region": {
+          "x": 386,
+          "y": 183,
+          "w": 461,
+          "h": 291
+        },
+        "times": {
+          "before": 40.8,
+          "mid": 41.4,
+          "after": 42,
+          "hold": 43.07
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 19,
+        "kind": "local_action",
+        "intent": "The master seats himself at the desk and picks up the great seal.",
+        "before": "A dim study with an open ledger.",
+        "after": "The master holds the seal over the desk.",
+        "layer_ids": [
+          "king",
+          "prop-seal"
+        ],
+        "region": {
+          "x": 645,
+          "y": 183,
+          "w": 390,
+          "h": 291
+        },
+        "times": {
+          "before": 43.4,
+          "mid": 44,
+          "after": 44.6,
+          "hold": 45.4
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 20,
+        "kind": "local_action",
+        "intent": "In the bright hall the courtier walks forward, then offers the document with both hands.",
+        "before": "An empty bright throne hall.",
+        "after": "The courtier offers the document in the morning light.",
+        "layer_ids": [
+          "hero"
+        ],
+        "region": {
+          "x": 490,
+          "y": 208,
+          "w": 140,
+          "h": 266
+        },
+        "times": {
+          "before": 45.78,
+          "mid": 46.43,
+          "after": 47.08,
+          "hold": 47.98
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 21,
+        "kind": "local_action",
+        "intent": "The courtier gives the credit away; a guest bows in receiving it.",
+        "before": "The salon with no one at the table.",
+        "after": "The courtier hands credit while a guest bows.",
+        "layer_ids": [
+          "hero",
+          "guest-a"
+        ],
+        "region": {
+          "x": 418,
+          "y": 208,
+          "w": 539,
+          "h": 266
+        },
+        "times": {
+          "before": 48.45,
+          "mid": 49.15,
+          "after": 49.75,
+          "hold": 50.4
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 22,
+        "kind": "local_action",
+        "intent": "The master sits back, satisfied; the throne holds the power.",
+        "before": "A side view of the throne.",
+        "after": "The master settled back into it.",
+        "layer_ids": [
+          "king"
+        ],
+        "region": {
+          "x": 825,
+          "y": 183,
+          "w": 109,
+          "h": 291
+        },
+        "times": {
+          "before": 50.68,
+          "mid": 51,
+          "after": 51.35,
+          "hold": 51.95
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 23,
+        "kind": "local_action",
+        "intent": "The party guests turn and whisper again, remembering.",
+        "before": "A garden party with one guest.",
+        "after": "Two guests lean together in a whisper.",
+        "layer_ids": [
+          "guest-a",
+          "guest-b"
+        ],
+        "region": {
+          "x": 551,
+          "y": 223,
+          "w": 398,
+          "h": 251
+        },
+        "times": {
+          "before": 52.3,
+          "mid": 52.85,
+          "after": 53.35,
+          "hold": 54.55
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 24,
+        "kind": "local_action",
+        "intent": "Fouquet kneels in the corner of the cell; the iron door fills the frame.",
+        "before": "The studded iron cell door alone.",
+        "after": "Fouquet kneels beside the closed door.",
+        "layer_ids": [
+          "hero"
+        ],
+        "region": {
+          "x": 707,
+          "y": 233,
+          "w": 165,
+          "h": 241
+        },
+        "times": {
+          "before": 55.05,
+          "mid": 55.7,
+          "after": 56.3,
+          "hold": 57.16
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 25,
+        "kind": "local_action",
+        "intent": "The courtier walks out of the hall; the flame of the law burns behind him.",
+        "before": "An empty bright hall.",
+        "after": "The courtier leaves with a flame burning in the frame.",
+        "layer_ids": [
+          "hero",
+          "prop-flame"
+        ],
+        "region": {
+          "x": 478,
+          "y": 208,
+          "w": 456,
+          "h": 266
+        },
+        "times": {
+          "before": 57.54,
+          "mid": 58.14,
+          "after": 58.69,
+          "hold": 59.27
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      },
+      {
+        "shot": 26,
+        "kind": "local_action",
+        "intent": "The corridor darkens; the courtier stands still and a lantern lifts into frame.",
+        "before": "One torch in a dark corridor.",
+        "after": "The courtier stands with a lantern raised.",
+        "layer_ids": [
+          "hero",
+          "prop-lantern"
+        ],
+        "region": {
+          "x": 589,
+          "y": 208,
+          "w": 436,
+          "h": 266
+        },
+        "times": {
+          "before": 59.58,
+          "mid": 60.1,
+          "after": 60.55,
+          "hold": 60.91
+        },
+        "reuse_reason": "The recurring cast and story props are the same authored B4 story assets (one hero, one master, one guard, one courtier, one heraldic prop set) re-staged in new poses on new plates; every shot supplies its own before/after state change."
+      }
+    ]
+  },
+  "opening": {
+    "version": 1,
+    "preset": "b4-hook-v1",
+    "shadow": "hook-shadow",
+    "setup": "hook-setup",
+    "payoff": "hook-payoff",
+    "picture": {
+      "before": "hook-before",
+      "after": "hook-after",
+      "meaning": "A crowned king's shadow rises across the throne-room wall behind the empty throne.",
+      "region": {
+        "x": 680,
+        "y": 57.6,
+        "w": 540,
+        "h": 503.99999999999994
+      }
+    }
+  }
+}

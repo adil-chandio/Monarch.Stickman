@@ -29,8 +29,9 @@ import {planCuts, cameraAt, PLATE_FOCUS} from './camera.mjs';
 import {makeKaraoke} from './karaoke-captions.mjs';
 import {buildSfx} from './sound-design.mjs';
 import {speechRegion} from './caption-timing.mjs';
-import {EXPRESSION_NAMES} from './expressions.mjs';
+import {EXPRESSION_NAMES, BOSS_EXPRESSION_NAMES, BOSS_BEAT_EXPRESSION} from './expressions.mjs';
 import {buildRig, auditCoverage} from './rigs.mjs';
+import {buildScenes} from './scenes.mjs';
 import {warp, poseAt} from './puppet.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -84,7 +85,7 @@ async function loadPlates() {
   const plates = {};
   for (const [key, file] of Object.entries({
     'p1-wide': 'p1-wide.png',
-    'p2-boss': 'p2-boss.png',
+    'p2-boss': existsSync(join(dir, 'p2-boss-body.png')) ? 'p2-boss-body.png' : 'p2-boss.png',
     'p3-kid': 'p3-kid.png',
   })) {
     plates[key] = await loadImage(join(dir, file));
@@ -92,14 +93,13 @@ async function loadPlates() {
   return plates;
 }
 
-async function loadFaces() {
-  const dir = join(ROOT, 'art/plates/v3/kid-faces');
+async function loadFaces(set, names) {
+  const dir = join(ROOT, 'art/plates/v3', set);
   const out = {};
-  for (const name of EXPRESSION_NAMES) {
+  for (const name of names) {
     const p = join(dir, `${name}.png`);
     if (existsSync(p)) out[name] = await loadImage(p);
   }
-  if (!Object.keys(out).length) throw new Error('no expression sprites — run extractExpressions first');
   return out;
 }
 
@@ -155,6 +155,13 @@ const HEAD_ANCHOR = {
   //   kid's head is 0.155 of the *frame* width, so head/plate is proportional
   // From the expression sprite (832x832): head spans y 0.10..0.83 and its neck
   // meets the collar at y 0.875.
+  'p2-boss': {
+    // measured off art/plates/v2/p2-boss-body.png (1536x2752): neck stub centre
+    // x 0.470, white shirt collar top y 0.545
+    x: 0.470, y: 0.548,
+    spriteH: 0.3000, spriteNeckY: 0.860,
+    rotate: 0.0,
+  },
   'p3-kid': {
     x: 0.523, y: 0.478,
     // The sprite is mostly air: head occupies y 0.10..0.83 (0.73 of its height)
@@ -285,12 +292,14 @@ function speedLines(ctx, t, intensity) {
  * Hook card. The premise has to be legible in the first 0.6 s to a muted
  * scroller, so it is a composed title, not a caption.
  */
-function drawHook(ctx, t, hook, {inDur = 0.42, hold = 1.05, outDur = 0.34} = {}) {
+function drawHook(ctx, t, hook, {inDur = 0.0, hold = 1.05, outDur = 0.34} = {}) {
+  // No entrance animation. The title is the anchor frame of the loop, so it is
+  // fully present at t = 0 rather than fading up over the first 0.42 s (which
+  // made frame 0 a blank room and broke the match with the closing frame).
   const total = inDur + hold + outDur;
   if (t > total) return;
   let a = 1, scale = 1;
-  if (t < inDur) { a = smooth(t / inDur); scale = 1 + 0.14 * (1 - smooth(t / inDur)); }
-  else if (t > inDur + hold) { const k = (t - inDur - hold) / outDur; a = 1 - smooth(k); scale = 1 + 0.04 * k; }
+  if (t > inDur + hold) { const k = (t - inDur - hold) / outDur; a = 1 - smooth(k); scale = 1 + 0.04 * k; }
 
   const cx = W / 2, cy = H * 0.335;
   ctx.save();
@@ -490,8 +499,8 @@ async function main() {
     if (line) { c.plate = line.plate; c.speaker = line.speaker; }
   }
   const speechEnd = cues.at(-1).end;
-  const TAIL = 1.15;
-  const duration = speechEnd + TAIL;
+  const TAIL = 2.6;                    // room for the bookend to breathe
+  let duration = speechEnd + TAIL;     // replaced by the scene plan below
 
   const beats = buildBeats(script, cues);
   const lint = lintBeats(beats, {totalDur: duration});
@@ -499,8 +508,15 @@ async function main() {
   if (!lint.ok) log('LINT PROBLEMS:', lint.problems);
   log('loop score', loopScore(beats).toFixed(2));
 
-  const shots = planCuts(cues, {tail: TAIL});
-  log('shots', shots.length, shots.map(s => `${s.move}@${s.start.toFixed(2)}`).join(' '));
+  // Scenes, not lines: wide to establish, close-ups where they are earned, a
+  // wide before the reversal, and a bookend that lands on the opening frame.
+  const scene = buildScenes(cues, script.lines, {tail: TAIL});
+  const shots = scene.shots;
+  duration = scene.total;
+  log('shots', shots.length, shots.map(s => `${s.plate}:${s.move}@${s.start.toFixed(2)}`).join(' '));
+  const platesUsed = new Set(shots.map(s => s.plate));
+  log('plates used', [...platesUsed].join(','),
+      '| unused', ['p1-wide', 'p2-boss', 'p3-kid'].filter(p => !platesUsed.has(p)).join(',') || 'none');
 
   const plates = await loadPlates();
 
@@ -525,11 +541,11 @@ async function main() {
   }
 
   /** Warp a plate to this frame's pose and return a drawable canvas. */
-  function posed(key, t, {speaker = 'idle', energy = 0, sinceOnset = 99} = {}) {
+  function posed(key, t, {speaker = 'idle', energy = 0, sinceOnset = 99, gesture = null} = {}) {
     const R = rigged[key];
     if (!R) return plates[key];
     R.out.fill(0);
-    const pose = poseAt(t, {speaker, energy, sinceOnset});
+    const pose = poseAt(t, {speaker, energy, sinceOnset, gesture});
     warp(R.buf.data, R.buf.w, R.buf.h, R.rig, pose, R.out);
     const g = R.warped.getContext('2d');
     // `ImageData` is not exposed by this canvas build; createImageData is.
@@ -538,17 +554,48 @@ async function main() {
     g.putImageData(id, 0, 0);
     return R.warped;
   }
-  const faces = await loadFaces();
+  const kidFaces = await loadFaces('kid-faces', EXPRESSION_NAMES);
+  const bossFaces = await loadFaces('boss-faces', BOSS_EXPRESSION_NAMES);
+  const faces = {'p3-kid': kidFaces, 'p2-boss': bossFaces};
+  log('faces', Object.keys(kidFaces).length, 'kid /', Object.keys(bossFaces).length, 'boss');
   const karaoke = makeKaraoke({width: W, height: H, font: 'Karaoke'});
 
   // cut times for the flash pass
   const cutTimes = shots.slice(1).map(s => s.start);
 
-  // expression keyed by time: the plate's expression changes on the beat
-  const exprAt = (t) => {
+  // Gesture schedule. Authored per shot so the arms do something on the beat:
+  // the kid throws his hands up on "Bilkul", the boss shrugs when he breaks.
+  const GESTURES = {
+    raiseOne: ['l2'],
+    raiseBoth: ['l4'],
+    shrug: ['l5'],
+    leanIn: ['l1', 'l3'],
+  };
+  const gestureFor = (shot, t) => {
+    const id = script.lines[shot.line]?.id;
+    for (const [kind, ids] of Object.entries(GESTURES)) {
+      if (ids.includes(id)) return {kind, since: t - shot.start - 0.18, dur: 1.10};
+    }
+    return null;
+  };
+
+  // Expression keyed by time. Each speaker has their own sheet, and each
+  // defaults to something that is not the neutral face, because a close-up of a
+  // character with no reaction is the thing that reads as a still image.
+  const exprAt = (t, plate) => {
+    if (plate === 'p2-boss') {
+      let e = BOSS_BEAT_EXPRESSION[script.lines[0]?.id] ?? 'flat';
+      for (const b of beats) {
+        if (t >= b.start - 0.05) {
+          const id = script.lines[b.line]?.id;
+          e = BOSS_BEAT_EXPRESSION[id] ?? e;
+        }
+      }
+      return bossFaces[e] ? e : 'flat';
+    }
     let e = 'neutral';
     for (const b of beats) {
-      if (t >= b.start - 0.04) {
+      if (t >= b.start - 0.05) {
         const beatLine = script.lines[b.line];
         if (beatLine?.expression) e = beatLine.expression;
       }
@@ -576,15 +623,17 @@ async function main() {
     // and a settle instead of looping
     const sinceOnset = Math.max(0, t - shot.start);
     const drawn = USE_RIG
-      ? posed(shot.plate, t, {speaker: shot.speaker, energy: 0, sinceOnset})
+      ? posed(shot.plate, t, {speaker: shot.speaker, energy: 0, sinceOnset, gesture: gestureFor(shot, t)})
       : plates[shot.plate];
     const geom = drawPlate(ctx, drawn, cam, cam.roll, cam.shakeX, cam.shakeY);
     geom.roll = cam.roll;
 
-    // expression swap on the kid plate
-    if (shot.plate === 'p3-kid' && process.env.FACE !== '0') {
-      const expr = exprAt(t);
-      drawFace(ctx, plates[shot.plate], faces, shot.plate, expr, geom, cam);
+    // expression swap: every close-up plate carries a head sprite now, so the
+    // listener reacts on their own close-up instead of holding one face for the
+    // whole film (the boss was static for 5.1 s of a 16 s cut).
+    if (process.env.FACE !== '0' && faces[shot.plate]) {
+      const expr = exprAt(t, shot.plate);
+      drawFace(ctx, plates[shot.plate], faces[shot.plate], shot.plate, expr, geom, cam);
     }
 
     // energy: how "hot" this moment is, drives grade + speed lines
@@ -601,7 +650,7 @@ async function main() {
     // captions: one group at a time, held for its full duration. The karaoke
     // builder draws a single cue; the *grouping* is what makes it read like the
     // reference instead of a word ticker.
-    const active = cues.find(c => t >= c.start && t < c.end);
+    const active = shot.bookend ? null : cues.find(c => t >= c.start && t < c.end);
     if (active) karaoke(ctx, active, t);
     else {
       // keep the last group on screen through its trailing gap so a line never
@@ -613,8 +662,20 @@ async function main() {
       }
     }
 
-    // hook card over the top of the first beat
+    // Hook card over the opening beat, and again over the bookend. The second
+    // showing is not decoration: the closing shot is framed identically to the
+    // opening one, so without the title the last frame differs from the first by
+    // the title itself and the loop reads as a jump.
     if (t < 3.4) drawHook(ctx, t, script.hook);
+    if (shot.bookend) {
+      // Draw the title again, frozen, so the final frame carries the same
+      // composition the first frame did. `drawHook` is time-driven, so it is
+      // called at a time inside its own hold window rather than at 0.
+      ctx.save();
+      ctx.globalAlpha = 1;
+      drawHook(ctx, 0.75, script.hook);
+      ctx.restore();
+    }
 
     // end button card
     const btn = beats.find(b => b.role === 'BUTTON');
@@ -624,7 +685,7 @@ async function main() {
       // bottom-only vignette: darkest at the very bottom of frame, gone by 0.62H
       const g = ctx.createLinearGradient(0, H * 0.62, 0, H);
       g.addColorStop(0, 'rgba(6,8,10,0)');
-      g.addColorStop(1, `rgba(6,8,10,${0.55 * k})`);
+      g.addColorStop(1, `rgba(6,8,10,${0.22 * k})`);
       ctx.fillStyle = g;
       ctx.fillRect(0, H * 0.62, W, H * 0.38);
       ctx.restore();

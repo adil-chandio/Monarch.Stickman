@@ -30,6 +30,8 @@
  * re-render matches.
  */
 
+const easeOutQuintLocal = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 5);
+
 // ---------------------------------------------------------------------------
 // Mesh authoring
 // ---------------------------------------------------------------------------
@@ -171,7 +173,35 @@ export function poseAt(t, ctl = {}) {
   const chestRot = speak * 0.028 * (speaker === 'boss' ? -1 : 1);
 
   // arms: the listener's arm lifts on a reaction, the speaker's stays planted
-  const armLift = speaker === 'idle' ? 0 : speak * 0.020;
+  // --- authored gestures ---------------------------------------------------
+  // The arms used to move only because the chest dragged them: passive, and it
+  // read that way. These are scheduled motions with an attack and a release, so
+  // the body *does* something on the beat instead of swaying with it.
+  //
+  // `gesture` is {kind, since, dur} and comes from the scene plan.
+  let armL = 0, armR = 0, foreL = 0, foreR = 0;
+  const g = ctl.gesture;
+  if (g && g.since >= 0 && g.since < g.dur) {
+    const u = g.since / g.dur;
+    // fast in, hold, fast out
+    const env = u < 0.18 ? easeOutQuintLocal(u / 0.18)
+      : u > 0.80 ? 1 - easeOutQuintLocal((u - 0.80) / 0.20)
+      : 1;
+    if (g.kind === 'raiseBoth') {
+      armL = 0.055 * env; armR = -0.055 * env;
+      foreL = -0.030 * env; foreR = 0.030 * env;
+    } else if (g.kind === 'raiseOne') {
+      armR = -0.070 * env;
+      foreR = 0.050 * env;
+    } else if (g.kind === 'leanIn') {
+      armL = 0.020 * env; armR = -0.020 * env;
+    } else if (g.kind === 'shrug') {
+      armL = 0.035 * env; armR = -0.035 * env;
+      foreL = -0.045 * env; foreR = 0.045 * env;
+    }
+  }
+
+  const armLift = (speaker === 'idle' ? 0 : speak * 0.020);
 
   return {
     root:     {dx: 0, dy: 0, rot: 0, sx: 1, sy: 1},
@@ -185,10 +215,10 @@ export function poseAt(t, ctl = {}) {
     // let `head` carry all of the neck's motion.
     neck:     {dx: 0, dy: chestLift, rot: chestRot, sx: 1, sy: chestScale},
     head:     {dx: headTilt * 0.06, dy: chestLift + headNod, rot: headTilt, sx: 1, sy: 1},
-    armL:     {dx: -armLift * 0.5, dy: armLift, rot: -armLift * 0.4, sx: 1, sy: 1},
-    foreArmL: {dx: -armLift * 0.8, dy: armLift * 1.3, rot: -armLift * 0.3, sx: 1, sy: 1},
-    armR:     {dx: armLift * 0.5, dy: armLift, rot: armLift * 0.4, sx: 1, sy: 1},
-    foreArmR: {dx: armLift * 0.8, dy: armLift * 1.3, rot: armLift * 0.3, sx: 1, sy: 1},
+    armL:     {dx: -armLift * 0.5, dy: armLift + armL, rot: -armLift * 0.4 - armL * 1.6, sx: 1, sy: 1},
+    foreArmL: {dx: -armLift * 0.8, dy: armLift * 1.3 + foreL, rot: -armLift * 0.3 - foreL * 1.2, sx: 1, sy: 1},
+    armR:     {dx: armLift * 0.5, dy: armLift + armR, rot: armLift * 0.4 + armR * 1.6, sx: 1, sy: 1},
+    foreArmR: {dx: armLift * 0.8, dy: armLift * 1.3 + foreR, rot: armLift * 0.3 + foreR * 1.2, sx: 1, sy: 1},
     energy,
   };
 }

@@ -88,22 +88,21 @@ function bossWeights(x, y, W, H) {
   return [['spine', 1]];
 }
 
-/** The wide plate holds both characters plus a desk: only the shallowest sway. */
+/**
+ * The wide plate holds two characters and a desk. It gets the shallowest rig in
+ * the project on purpose: at this scale a head bone with the kid close-up's
+ * pivots would bend the wrong character, so the whole room breathes through one
+ * `chest` pivot with the desk pinned. That reads as a held wide shot with life
+ * in it, which is all this shot needs.
+ */
 function wideWeights(x, y, W, H) {
-  const fx = x / W, fy = y / H;
-  if (fy > 0.86) return [['root', 1]];
-  // left half is the boss, right half is the kid
-  if (fx < 0.44) {
-    if (fy > 0.60) return [['chest', 0.6], ['spine', 0.4]];
-    if (fy > 0.47) return [['neck', 0.7], ['chest', 0.3]];
-    return [['head', 1]];
+  const fy = y / H;
+  if (fy > 0.82) return [['root', 1]];
+  if (fy > 0.62) {
+    const k = (fy - 0.62) / 0.20;
+    return [['chest', 1 - k], ['root', k]];
   }
-  if (fx > 0.50) {
-    if (fy > 0.62) return [['chest', 0.6], ['spine', 0.4]];
-    if (fy > 0.48) return [['neck', 0.7], ['chest', 0.3]];
-    return [['head', 1]];
-  }
-  return [['root', 1]];
+  return [['chest', 1]];
 }
 
 /**

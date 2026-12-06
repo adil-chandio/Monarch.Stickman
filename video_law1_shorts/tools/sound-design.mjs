@@ -128,6 +128,44 @@ function subHit(out, {dur = 0.9, amp = 0.85, f0 = 58, f1 = 34, sr = 48000}) {
   run(['mv', out + '.tmp.wav', out]);
 }
 
+/** A chair creak: narrow-band noise whose band centre slides down. */
+function creak(out, {dur = 0.42, amp = 0.16, sr = 48000} = {}) {
+  const steps = 8;
+  const parts = [];
+  const segs = [];
+  for (let i = 0; i < steps; i++) {
+    const f = 900 - i * 70;             // 900 Hz down to 410 Hz
+    segs.push(`aevalsrc='0':s=${sr}:d=0`);
+  }
+  // Build by concatenating short filtered noise slices; each slice has its own
+  // band centre, which produced a believable creak without a sample library.
+  const tmp = [];
+  for (let i = 0; i < steps; i++) {
+    const f = 900 - i * 70;
+    const p = out.replace(/\.wav$/, `-${i}.wav`);
+    run([FFMPEG, '-v', 'error', '-y',
+      '-f', 'lavfi', '-i', `anoisesrc=c=pink:r=${sr}:d=${(dur / steps).toFixed(4)}:a=0.8`,
+      '-af', `bandpass=f=${f}:width_type=h:w=180,volume=${(amp / steps * 1.6).toFixed(4)}`,
+      '-ac', '2', '-ar', String(sr), p]);
+    tmp.push(p);
+  }
+  const inputs = tmp.flatMap(p => ['-i', p]);
+  run([FFMPEG, '-v', 'error', '-y', ...inputs,
+    '-filter_complex', `${tmp.map((_, i) => `[${i}:a]`).join('')}concat=n=${tmp.length}:v=0:a=1[o]`,
+    '-map', '[o]', '-ac', '2', '-ar', String(sr), out]);
+  for (const p of tmp) { try { require('node:fs').unlinkSync(p); } catch {} }
+}
+
+/** One breath: a very short filtered noise swell, quiet enough to feel not hear. */
+function breath(out, {dur = 0.55, amp = 0.14, sr = 48000} = {}) {
+  run([FFMPEG, '-v', 'error', '-y',
+    '-f', 'lavfi', '-i', `anoisesrc=c=pink:r=${sr}:d=${dur}:a=0.9`,
+    '-af', `bandpass=f=620:width_type=h:w=700,volume=${amp},`
+      + `afade=t=in:st=0:d=${(dur * 0.45).toFixed(3)}:curve=exp,`
+      + `afade=t=out:st=${(dur * 0.45).toFixed(3)}:d=${(dur * 0.55).toFixed(3)}:curve=exp`,
+    '-ac', '2', '-ar', String(sr), out]);
+}
+
 /** Reverse cymbal: swell that stops dead on the cut. The oldest trick there is. */
 function reverseSwell(out, {dur = 0.85, amp = 0.30, sr = 48000}) {
   run([
@@ -230,6 +268,12 @@ export function buildSfx(outDir, {shots, cues, totalDur, beatHz = 96 / 60}) {
   if (!have('rise.wav')) reverseSwell(P('rise.wav'), {dur: 0.90, amp: 0.26});
   if (!have('button.wav')) blip(P('button.wav'), {freq: 1480, dur: 0.55, amp: 0.34, decay: 8.5, harmonics: [1, 2, 3]});
   if (!have('room.wav')) roomIR(P('room.wav'));
+  // Interaction sounds. These are what turn a clean mix into a space: the room
+  // already had a reverb, but nothing in it was ever touched.
+  if (!have('click.wav')) blip(P('click.wav'), {freq: 1450, dur: 0.030, amp: 0.22, decay: 140, harmonics: [1, 2.7]});
+  if (!have('paper.wav')) noiseSwell(P('paper.wav'), {dur: 0.34, amp: 0.20, hp: 2600, lp: 9500, curve: 'swell'});
+  if (!have('creak.wav')) creak(P('creak.wav'), {dur: 0.42, amp: 0.16});
+  if (!have('breath.wav')) breath(P('breath.wav'), {dur: 0.55, amp: 0.14});
   if (!have('bed.wav')) bed(P('bed.wav'), {dur: totalDur + 0.4, amp: 0.155});
 
   const stems = [];
@@ -255,6 +299,28 @@ export function buildSfx(outDir, {shots, cues, totalDur, beatHz = 96 / 60}) {
     const prev = shots[i - 1], cur = shots[i];
     if (prev.speaker !== cur.speaker) {
       add('rise.wav', Math.max(0, cur.start - 0.90), 0.18, 0);
+    }
+  }
+
+  // ---- interaction: the body meets the room -------------------------------
+  // A resume is being held up for most of the clip and it never rustles; a man
+  // is sitting in a chair that never creaks. Both are cheap and both are what
+  // the ear uses to decide a scene is real.
+  for (const s of shots) {
+    if (s.plate === 'p1-wide' && s.establish) {
+      add('paper.wav', s.start + 0.22, 0.16, -0.25);
+      add('click.wav', s.start + 0.55, 0.10, -0.35);
+    }
+  }
+  // chair creak when the kid leans (his shots only, once each)
+  shots.filter(s => s.plate === 'p3-kid').forEach((s, i) => {
+    add('creak.wav', s.start + 0.12, 0.11, 0.30);
+    if (i === 0) add('paper.wav', s.start + 0.40, 0.09, 0.2);
+  });
+  // a breath under each new speaker change, so the cut has an intake
+  for (let i = 1; i < shots.length; i++) {
+    if (shots[i].speaker !== shots[i - 1].speaker) {
+      add('breath.wav', Math.max(0, shots[i].start - 0.30), 0.10, 0);
     }
   }
 
@@ -288,4 +354,4 @@ export function buildSfx(outDir, {shots, cues, totalDur, beatHz = 96 / 60}) {
   return out;
 }
 
-export const _internals = {noiseSwell, blip, subHit, reverseSwell, bed, roomIR};
+export const _internals = {noiseSwell, blip, subHit, reverseSwell, bed, roomIR, creak, breath};

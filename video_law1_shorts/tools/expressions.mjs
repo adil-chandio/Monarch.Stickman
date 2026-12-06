@@ -138,10 +138,10 @@ function dropCollar(img, {chinFrac = 0.55, cutFrac = 0.80} = {}) {
   return img;
 }
 
-export async function extractExpressions(sheetPath, names, outDir) {
+export async function extractExpressions(sheetPath, names, outDir, opts = {}) {
   mkdirSync(outDir, {recursive: true});
   const img = await loadImage(sheetPath);
-  const cols = 3, rows = 2;
+  const cols = opts.cols ?? 3, rows = opts.rows ?? 2;
   const cw = Math.floor(img.width / cols);
   const ch = Math.floor(img.height / rows);
 
@@ -152,7 +152,9 @@ export async function extractExpressions(sheetPath, names, outDir) {
       const canvas = createCanvas(cw, ch);
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, c * cw, r * ch, cw, ch, 0, 0, cw, ch);
-      const keyed = dropCollar(keyBackground(ctx));
+      const keyed = opts.noCollar
+        ? keyBackground(ctx)
+        : dropCollar(keyBackground(ctx), {chinFrac: opts.chinFrac, cutFrac: opts.cutFrac});
       const box = autoCrop(keyed);
 
       const sprite = createCanvas(box.w, box.h);
@@ -171,6 +173,9 @@ export async function extractExpressions(sheetPath, names, outDir) {
 
 export const EXPRESSION_NAMES = ['neutral', 'proud', 'confident', 'surprised', 'skeptical', 'smug'];
 
+/** Boss sheet order: flat, skeptical, surprised, unimpressed, broken, resigned */
+export const BOSS_EXPRESSION_NAMES = ['flat', 'skeptical', 'surprised', 'unimpressed', 'broken', 'resigned'];
+
 /**
  * Which expression each story beat uses. Kept here next to the sprite
  * extraction so the two cannot drift apart.
@@ -183,4 +188,11 @@ export const BEAT_EXPRESSION = {
   l5: 'surprised',
   l6: 'smug',
   l7: 'smug',
+};
+
+/** Boss beats: he starts flat, doubts, breaks, and gives up. */
+export const BOSS_BEAT_EXPRESSION = {
+  l1: 'flat',
+  l3: 'skeptical',
+  l5: 'broken',
 };

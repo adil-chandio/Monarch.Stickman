@@ -56,12 +56,38 @@ const MOVES = {
   },
 
   /**
+   * Bookend push: in, then all the way back out so the shot ENDS at zoom 1.0
+   * with no pan. The first frame is then frame-identical to the last frame of
+   * the closing release shot, which is what makes the video loop.
+   */
+  bookendPush(rest, p) {
+    // The opening shot starts AT zoom 1.0 (so frame 0 is the bookend frame) and
+    // pushes in from there. It must not start mid-push, or the first frame is a
+    // different framing from the last.
+    if (p < 0.06) return {zoom: 1, panX: 0, panY: 0};
+    const k = p < 0.55 ? easeOutCubic((p - 0.06) / 0.49) : 1 - easeInOutSine((p - 0.55) / 0.45);
+    return {zoom: 1 + rest * k, panX: 0, panY: 0};
+  },
+
+  /**
    * Pull out. Starts tight (we cut in on the detail) and releases. Good for a
    * reaction: the world opens up after a line lands.
    */
   pull(rest, p) {
     const k = 1 - easeOutCubic(p);
     return {zoom: 1 + rest * (0.15 + 0.85 * k), panX: 0, panY: 0};
+  },
+
+  /**
+   * Release: start tight, end at exactly zoom 1.0 with no pan. This is the
+   * closing move, and the reason it exists is the loop — the frame it lands on
+   * has to be the frame the video opened on, or a replay reads as a jump cut.
+   */
+  release(rest, p) {
+    // snap the final 3 % to exactly 1.0 so the last decoded frame is the same
+    // framing as frame zero
+    const k = p > 0.97 ? 0 : 1 - easeOutCubic(p);
+    return {zoom: 1 + rest * k, panX: 0, panY: 0};
   },
 
   /** Lateral drag across the plate, with the push held constant. */
@@ -104,6 +130,7 @@ export function cameraAt(shot, t, {handheld = 1, fps = 60} = {}) {
   // sliding.
   const seed = shot.seed ?? 0;
   const hz = fps / 60;
+  const hh = handheld * (shot.handheld === false ? 0 : 1);
   const swayX = (fbm(t * 0.62 * hz + seed * 13.1) - 0.5) * 2;
   const swayY = (fbm(t * 0.48 * hz + seed * 7.7 + 50) - 0.5) * 2;
   const swayR = (fbm(t * 0.35 * hz + seed * 3.3 + 90) - 0.5) * 2;
@@ -115,10 +142,10 @@ export function cameraAt(shot, t, {handheld = 1, fps = 60} = {}) {
     // Expressed as a fraction of frame width/height, so it is resolution
     // independent. 0.0032 W at 720 is 2.3 px peak — visible as life, invisible
     // as movement.
-    shakeX: swayX * 0.0032 * handheld,
-    shakeY: swayY * 0.0030 * handheld,
+    shakeX: swayX * 0.0032 * hh,
+    shakeY: swayY * 0.0030 * hh,
     // Rotation is what sells "camera" over "cropper". 0.09 deg max.
-    roll: swayR * 0.0016 * handheld,
+    roll: swayR * 0.0016 * hh,
     focus: shot.focus ?? [0.5, 0.5],
   };
 }

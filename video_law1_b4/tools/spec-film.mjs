@@ -3,6 +3,7 @@
 // plate floor plus body height, in PLANE units (1280x720) — see ground.mjs.
 import fs from 'node:fs';
 import {scene, H, SCALE, scaleFor, seat, throne, table, ground} from './ground.mjs';
+import {cameraAt, paceCamera} from '/home/user/Monarch.Stickman/.agents/skills/directing-stickman-videos/scripts/b4-camera.mjs';
 
 const captions = JSON.parse(fs.readFileSync('/home/user/Monarch.Stickman/video_law1_b4/ledger/captions.json', 'utf8'))
   .map(({start, end, text}) => ({start, end, text}));
@@ -114,8 +115,8 @@ const add = o => S.push(o);
   plate = 'art/p-salon.png';
   add({start: 16.80, end: 19.40, plate,
     layers: [
-      fig(plate, 'hero', 'hero-offer', 300, H.heroMid, {dir: 'ground',
-        keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 1.9, alpha: 1, x: 315}]}),
+      fig(plate, 'hero', 'hero-offer', 420, H.heroMid, {dir: 'ground',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 1.9, alpha: 1, x: 436}]}),
       fig(plate, 'guest-a', 'courtier-whisper', 1145, H.courtier, {dir: 'ground',
         from: 0.75, keys: [{t: 0.75, alpha: 0}, {t: 1.45, alpha: 1}]}),
     ],
@@ -308,9 +309,9 @@ const add = o => S.push(o);
   plate = 'art/p-salon.png';
   add({start: 48.20, end: 50.60, plate,
     layers: [
-      fig(plate, 'hero', 'hero-step', 300, H.heroMid, {dir: 'ground',
-        keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 1.9, alpha: 1, x: 315}]}),
-      fig(plate, 'guest-a', 'courtier-bow', 1140, H.courtier, {dir: 'ground', from: 0.85,
+      fig(plate, 'hero', 'hero-step', 330, H.heroClose, {dir: 'ground',
+        keys: [{t: 0.10, alpha: 0}, {t: 0.80, alpha: 1}, {t: 1.9, alpha: 1, x: 345}]}),
+      fig(plate, 'guest-a', 'courtier-bow', 1010, H.courtier, {dir: 'ground', from: 0.85,
         keys: [{t: 0.85, alpha: 0}, {t: 1.50, alpha: 1}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero', 'guest-a'],
@@ -336,12 +337,20 @@ const add = o => S.push(o);
   let plate = 'art/p-garden-party.png';
   add({start: 52.10, end: 54.80, plate,
     layers: [
-      fig(plate, 'guest-a', 'courtier-whisper', 640, H.courtier, {dir: 'ground',
-        keys: [{t: 0.05, alpha: 1}, {t: 1.7, alpha: 1, x: 655}]}),
-      fig(plate, 'guest-b', 'courtier-clasp', 880, H.courtier, {dir: 'ground',
+      // A party reads as a party: a small crowd at mixed depths, with the two gossips
+      // the story actually follows standing closest and biggest.
+      fig(plate, 'guest-a', 'courtier-clasp', 1015, H.courtier * 0.82, {dir: 'ground',
+        keys: [{t: 0.05, alpha: 1}, {t: 2.0, alpha: 1, x: 1000}]}),
+      fig(plate, 'guest-c', 'courtier-clasp', 300, H.courtier * 0.86, {dir: 'ground',
+        keys: [{t: 0.05, alpha: 1}, {t: 2.0, alpha: 1, x: 312}]}),
+      fig(plate, 'guest-d', 'courtier-whisper', 500, H.courtier * 0.74, {dir: 'ground',
+        from: 0.12, keys: [{t: 0.12, alpha: 0.9}]}),
+      fig(plate, 'guest-b', 'courtier-whisper', 640, H.courtier * 1.16, {dir: 'ground',
         from: 0.40, keys: [{t: 0.40, alpha: 0}, {t: 1.05, alpha: 1}]}),
+      fig(plate, 'guest-e', 'courtier-clasp', 845, H.courtier * 0.9, {dir: 'ground',
+        from: 0.55, keys: [{t: 0.55, alpha: 0}, {t: 1.15, alpha: 1}]}),
     ],
-    motion: {kind: 'local_action', layer_ids: ['guest-a', 'guest-b'],
+    motion: {kind: 'local_action', layer_ids: ['guest-b', 'guest-e'],
       intent: 'The party guests turn and whisper again, remembering.',
       before: 'A garden party with one guest.',
       after: 'Two guests lean together in a whisper.',
@@ -379,8 +388,10 @@ const add = o => S.push(o);
     layers: [
       fig(plate, 'hero', 'hero-stand', 640, H.heroMid, {dir: 'ground',
         keys: [{t: 0.05, alpha: 1}, {t: 1.6, alpha: 1, y: 634}]}),
-      prop('prop-lantern', 'lantern', 990, 287, 100,
-        {from: 0.35, keys: [{t: 0.35, alpha: 0}, {t: 0.70, alpha: 0.55, y: 283}, {t: 1.05, alpha: 1, y: 277}]}),
+      // Enter with the line and be fully lit within half a second: the builder stretches
+      // authored keys across the whole shot, so a long fade here lands on the last frame.
+      prop('prop-lantern', 'lantern', 880, 300, 150,
+        {from: 0.02, keys: [{t: 0.02, alpha: 0}, {t: 0.10, alpha: 0.6, y: 293}, {t: 0.22, alpha: 1, y: 285}]}),
     ],
     motion: {kind: 'local_action', layer_ids: ['hero', 'prop-lantern'],
       intent: 'The corridor darkens; the courtier stands still and a lantern lifts into frame.',
@@ -393,3 +404,96 @@ export const shots = [
   {start: 0, end: 2.60, layers: []},        // opening hook (built by the helper)
   ...S,
 ];
+
+// ---------------------------------------------------------------- camera
+// One move per cut, chosen for what the shot is FOR. Rules, in order:
+//  • the opening hook is locked (the type must land on a still frame)
+//  • a reveal pulls back so the world grows
+//  • a dialogue/decision beat pushes in so the figure gains weight
+//  • a traversal drifts laterally and settles
+//  • no move repeats back-to-back, and a shot under 1.2 s gets the smallest amount,
+//    because there is no time to read a big move before the cut.
+// `focus` is where in the 1280x720 plane the push is anchored (normally the figure).
+const MOVE_BY_INTENT = [
+  [/outshine|outshin|shadow|crown|rises/i, 'push'],
+  [/reveal|discovers|shows|records|chart|ledger|page|book/i, 'push'],
+  [/falls|fall|collapse|banish|cell|prison/i, 'pull'],
+  [/arrives|walks|returns|leaves|cross|garden|corridor/i, 'driftR'],
+  [/whisper|courtier|king|decides|orders|beholds/i, 'push'],
+];
+const openPlate = new Set(['art/open-plate-a.png', 'art/open-plate-b.png']);
+for (const [i, s] of S.entries()) {
+  const len = s.end - s.start;
+  const plate = s.plate.replace(/^art\//, '');
+  const key = plate.replace(/\.png$/, '');
+  const intent = `${s.motion?.intent ?? ''} ${s.motion?.after ?? ''}`;
+  let move = 'push';
+  if (openPlate.has(s.plate)) move = 'none';
+  else {
+    const hit = MOVE_BY_INTENT.find(([re]) => re.test(intent));
+    if (hit) move = hit[1];
+    // break up runs: three pushes in a row reads like a zoom fetish
+    const prior = S[i - 1] && S[i - 1].camera?.move;
+    const prior2 = S[i - 2] && S[i - 2].camera?.move;
+    if (move === prior && prior === prior2) move = move === 'push' ? 'driftL' : 'push';
+    if (i % 7 === 3) move = 'settle';
+  }
+  // Aim at the centre of mass of the shot's image layers, so the push happens ON the
+  // subject. Falls back to the plate centre only if a shot has no placed figures.
+  // Spec layers carry placement, not built geometry: cx is the horizontal anchor and
+  // (feet ?? cy) the vertical one — exactly what fig()/prop() author.
+  const boxes = (s.layers ?? []).filter(l => l.cx !== undefined);
+  const focus = boxes.length
+    ? [Math.round(boxes.reduce((a, l) => a + l.cx, 0) / boxes.length),
+       Math.round(boxes.reduce((a, l) => a + ((l.feet ?? l.cy ?? 400) - (l.h ?? 240) / 2), 0) / boxes.length)]
+    : [640, 350];
+  // A camera move must also not be able to push a subject off frame: the tightest
+  // state has to keep every figure centre inside the visible window.
+  const amount = len < 1.2 ? 0.022 : len < 2.2 ? 0.034 : 0.046;
+  // Camera maths that keeps the cast on screen. The renderer scales ABOUT the focus
+  // and keeps the frame centred, so a figure near the plate edge drifts outward as the
+  // zoom rises. Cap the zoom by the nearest edge bound, then aim between the figures.
+  const SAFE = 46;                       // px of head-room kept at the frame edge
+  const boxes2 = boxes.map(l => {
+    const h = l.h ?? 240, half = (l.w ?? 100) / 2;
+    return {left: l.cx - half, right: l.cx + half, top: (l.feet ?? l.cy ?? 400) - h,
+      bottom: l.feet ?? l.cy ?? 400};
+  });
+  const aimX = boxes.length ? boxes.reduce((a, l) => a + l.cx, 0) / boxes.length : 640;
+  const aimY = boxes.length
+    ? boxes.reduce((a, l) => a + ((l.feet ?? l.cy ?? 400) - (l.h ?? 240) / 2), 0) / boxes.length : 350;
+  let zoomCap = 1.075 + amount;
+  for (const b of boxes2) {
+    // S = (P - f) * z + f must stay within [SAFE, 1280 - SAFE]
+    if (b.right > aimX) zoomCap = Math.min(zoomCap, (1280 - SAFE - aimX) / (b.right - aimX));
+    if (b.left < aimX) zoomCap = Math.min(zoomCap, (SAFE - aimX) / (b.left - aimX));
+    const cy = aimY;
+    if (b.bottom > cy) zoomCap = Math.min(zoomCap, (720 - SAFE - cy) / (b.bottom - cy));
+    if (b.top < cy) zoomCap = Math.min(zoomCap, (SAFE - cy) / (b.top - cy));
+  }
+  // Verify by simulation, not by algebra: sample the actual camera path the renderer
+  // will run and shrink the move until every figure stays inside the frame for the
+  // WHOLE shot. Pan and zoom interact, so solving them separately gets this wrong.
+  const fits = (amt) => {
+    const spec2 = {move, amount: amt, ease: len < 1.2 ? 'settle' : 'film', focus: [aimX, aimY]};
+    const paced = paceCamera(spec2, len);
+    for (let i = 0; i <= 8; i++) {
+      const c = cameraAt(paced, i / 8, 1280, 720);
+      if (!c) return false;
+      for (const b of boxes2) {
+        for (const [px, py] of [[b.left, b.top], [b.right, b.bottom]]) {
+          const sx = (px - c.fx) * c.zoom + c.fx + c.px;
+          const sy = (py - c.fy) * c.zoom + c.fy + c.py;
+          if (sx < SAFE - 6 || sx > 1280 - SAFE + 6 || sy < 4 || sy > 720 - 4) return false;
+        }
+      }
+    }
+    return true;
+  };
+  let finalAmount = Math.min(amount, Math.max(0, zoomCap - 1.075));
+  while (finalAmount > 0.006 && !fits(finalAmount)) finalAmount *= 0.6;
+  const spec = finalAmount < 0.006 ? null
+    : {move, amount: +finalAmount.toFixed(4), ease: len < 1.2 ? 'settle' : 'film',
+       focus: [Math.round(aimX), Math.round(aimY)]};
+  s.camera = (move === 'none' || !spec) ? {move: 'none'} : spec;
+}

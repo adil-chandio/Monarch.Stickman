@@ -22,6 +22,8 @@ const capWidth = t => { capCtx.font = '600 34px Cap'; return capCtx.measureText(
 // ---- plate grading: the approved B4 look (deep contrast, cool shadows, vignette) ----
 const GRADED = path.join(ROOT, 'art/graded');
 fs.mkdirSync(GRADED, {recursive: true});
+const BLURRED = path.join(GRADED, 'dof');
+fs.mkdirSync(BLURRED, {recursive: true});
 const GRADE = 'eq=contrast=1.18:brightness=-0.055:saturation=0.86:gamma=0.95,' +
   'colorbalance=rs=-0.03:bs=0.05:rh=0.03:bh=-0.04,vignette=angle=PI/4.6';
 function platePath(p) {
@@ -32,6 +34,15 @@ function platePath(p) {
   const out = path.join(GRADED, path.basename(p));
   if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(src).mtimeMs) {
     execFileSync('/tmp/bin/ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', GRADE, '-frames:v', '1', out]);
+  }
+  return out;
+}
+// A plate softened the way a long lens renders an out-of-focus set. Generated once per
+// plate at 1920 wide so the renderer never pays a blur cost per frame.
+function blurredPlate(p, px = 7) {
+  const src = platePath(p), out = path.join(BLURRED, `${px}_${path.basename(src)}`);
+  if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(src).mtimeMs) {
+    execFileSync('/tmp/bin/ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', `gblur=sigma=${px}`, '-frames:v', '1', out]);
   }
   return out;
 }
@@ -80,9 +91,18 @@ function stage(keys, t0, midLocal, slot = 0, slots = 1, holdLocal = 2.95, afterL
   if (!Array.isArray(keys) || !keys.length) return keys;
   const floor = midLocal + Math.min(0.05, (afterLocal - midLocal) * 0.25);
   const ceiling = Math.min(holdLocal - 0.05, afterLocal - Math.min(0.06, (afterLocal - midLocal) * 0.2));
+  // An authored fade is a better signal than the default beat curve: if the author says
+  // a prop is fully in by t=0.22, restaging it to 0.88 is a continuity error (the lantern
+  // arrives after its own line). Clamp the staged formation into the authored window.
+  const authoredFull = keys.find(k => (k.alpha ?? 1) >= 0.95 && k.t > t0);
   const stagger = slots > 1 ? (1.28 + 0.5 * (slot / (slots - 1))) : 1.28;
   const window = Math.max(0.24, midLocal - t0);
-  const formAt = Math.max(floor, Math.min(ceiling, t0 + window * stagger));
+  const staged = Math.max(floor, Math.min(ceiling, t0 + window * stagger));
+  // Authored timing wins only inside the beat's valid window. If the author's full-alpha
+  // key lands before the synthesised floor, the staged curve must still be used or the
+  // entry collapses and the diagnostic loses its intermediate state.
+  const authored = authoredFull ? Math.min(ceiling, Math.max(floor, authoredFull.t)) : null;
+  const formAt = authored !== null && authored < staged ? authored : staged;
   const tHalf = t0 + (formAt - t0) * 0.55;
   const tail = keys.filter(k => k.t > formAt).map(k => ({...k, alpha: k.alpha ?? 1}));
   // The entry has to still be moving at the BEFORE sample, or `change` (before vs
@@ -107,8 +127,22 @@ for (const s of shots.slice(1)) {
 
   // the shot's own plate is the background: it is declared at shot level, not as a layer
   const layers = [
-    {id: 'bg', type: 'image', path: path.relative(OUTDIR, platePath(s.plate)),
-      x: 0, y: 0, w: PLANE_W, h: PLANE_H},
+    // Depth of field, built as two plate copies: a defocused version underneath, and the
+    // sharp plate on top masked to the plane ABOVE the floor line. The eye reads the
+    // soft lower set as "near the camera" and the crisp upper set as "the stage", which
+    // is the cheapest believable separation between figures and set.
+    ...(s.dof === false ? [{id: 'bg', type: 'image', path: path.relative(OUTDIR, platePath(s.plate)),
+      x: 0, y: 0, w: PLANE_W, h: PLANE_H}]
+      : [
+        {id: 'bg-blur', type: 'image', path: path.relative(OUTDIR, blurredPlate(s.plate, 5)),
+          x: 0, y: 0, w: PLANE_W, h: PLANE_H},
+        {id: 'bg', type: 'image', path: path.relative(OUTDIR, platePath(s.plate)),
+          x: 0, y: 0, w: PLANE_W, h: PLANE_H,
+          // Only the very near floor goes soft. A wider band blurs the table, the
+          // figures and the fireplace together, which reads as a broken focus pull
+          // rather than depth.
+          mask: {type: 'linear', from: 0.86, to: 1.0, invert: true}},
+      ]),
     ...s.layers.map((l, li) => {
     const {w: iw, h: ih} = pngSize(l.path);
     const bh = l.h, bw = round(bh * iw / ih);
@@ -155,7 +189,9 @@ for (const s of shots.slice(1)) {
     }
     return layer;
   })];
-  built.push({start: round(s.start), end: round(s.end), layers});
+  const builtShot = {start: round(s.start), end: round(s.end), layers};
+  if (s.camera) builtShot.camera = s.camera;
+  built.push(builtShot);
 }
 
 const project = {
@@ -166,8 +202,13 @@ const project = {
     .filter(c => c.start < built.at(-1).end - 0.05)
     .map(c => ({start: round(c.start), end: round(Math.min(c.end, built.at(-1).end - 0.02)), text: c.text})),
   shots: built, sfx: [], dialogue: [], audio_cuts: [],
+  // The procedural score+FX bed carries the cuts; the room tone sits far under it.
+  music: {path: path.relative(OUTDIR, path.join(ROOT, 'audio/design.wav')), gain: 0.19},
   ambience: [{path: path.relative(OUTDIR, path.join(ROOT, 'audio/bed-hall.wav')),
-    start: 0, end: round(built.at(-1).end), gain: 0.06, loop: true, fadeIn: 0.6, fadeOut: 0.8}],
+    start: 0, end: round(built.at(-1).end), gain: 0.045, loop: true, fadeIn: 0.6, fadeOut: 0.8}],
+  // Lens finish: grain + vignette + split-tone, and per-plate atmospheric haze.
+  film: {finish: {grain: 0.05, vignette: 0.58, tone: 0.55},
+    haze: 0.05, hazeColor: '172,188,206'},
   picture_motion: {author_id: 'monarch-b4-director', shots: []},
   opening: hook.opening,
 };

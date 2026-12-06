@@ -306,13 +306,28 @@
       "end": 5.5,
       "layers": [
         {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-warning-wall.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "bg",
           "type": "image",
           "path": "../art/graded/p-warning-wall.png",
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -328,15 +343,15 @@
               "alpha": 0
             },
             {
-              "t": 0.443,
+              "t": 0.375,
               "alpha": 0.25
             },
             {
-              "t": 0.757,
+              "t": 0.632,
               "alpha": 0.4
             },
             {
-              "t": 1.327,
+              "t": 1.1,
               "alpha": 1
             }
           ]
@@ -373,12 +388,24 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "none"
+      }
     },
     {
       "start": 5.5,
       "end": 8.2,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-law-book.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -386,7 +413,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -402,15 +435,15 @@
               "alpha": 0
             },
             {
-              "t": 0.327,
+              "t": 0.284,
               "alpha": 0.25
             },
             {
-              "t": 0.546,
+              "t": 0.467,
               "alpha": 0.4
             },
             {
-              "t": 0.943,
+              "t": 0.8,
               "alpha": 1
             },
             {
@@ -420,12 +453,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          470,
+          261
+        ]
+      }
     },
     {
       "start": 8.2,
       "end": 10.9,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-law-page.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -433,7 +484,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -449,15 +506,15 @@
               "alpha": 0
             },
             {
-              "t": 0.405,
+              "t": 0.359,
               "alpha": 0.25
             },
             {
-              "t": 0.687,
+              "t": 0.605,
               "alpha": 0.4
             },
             {
-              "t": 1.199,
+              "t": 1.05,
               "alpha": 1
             },
             {
@@ -467,12 +524,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          640,
+          333
+        ]
+      }
     },
     {
       "start": 10.9,
       "end": 13.1,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -480,7 +555,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "king",
@@ -496,25 +577,43 @@
               "alpha": 0
             },
             {
-              "t": 0.316,
+              "t": 0.275,
               "alpha": 0.25
             },
             {
-              "t": 0.525,
+              "t": 0.45,
               "alpha": 0.4
             },
             {
-              "t": 0.905,
+              "t": 0.77,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "settle",
+        "amount": 0.034,
+        "ease": "film",
+        "focus": [
+          905,
+          258
+        ]
+      }
     },
     {
       "start": 13.1,
       "end": 14.06,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -522,7 +621,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "king",
@@ -577,12 +682,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.022,
+        "ease": "settle",
+        "focus": [
+          668,
+          342
+        ]
+      }
     },
     {
       "start": 14.06,
       "end": 16.8,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-palace-dusk.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -590,7 +713,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -606,15 +735,15 @@
               "alpha": 0
             },
             {
-              "t": 0.405,
+              "t": 0.359,
               "alpha": 0.25
             },
             {
-              "t": 0.687,
+              "t": 0.605,
               "alpha": 0.4
             },
             {
-              "t": 1.199,
+              "t": 1.05,
               "alpha": 1
             },
             {
@@ -624,12 +753,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          600,
+          449
+        ]
+      }
     },
     {
       "start": 16.8,
       "end": 19.4,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -637,13 +784,19 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-offer.png",
-          "x": 240.824,
+          "x": 360.824,
           "y": 317,
           "w": 118.353,
           "h": 250,
@@ -653,21 +806,21 @@
               "alpha": 0
             },
             {
-              "t": 0.405,
+              "t": 0.344,
               "alpha": 0.25
             },
             {
-              "t": 0.687,
+              "t": 0.577,
               "alpha": 0.4
             },
             {
-              "t": 1.199,
+              "t": 1,
               "alpha": 1
             },
             {
               "t": 1.9,
               "alpha": 1,
-              "x": 255.824
+              "x": 376.824
             }
           ]
         },
@@ -686,25 +839,37 @@
               "alpha": 0
             },
             {
-              "t": 0.508,
+              "t": 0.48,
               "alpha": 0.25
             },
             {
-              "t": 0.874,
+              "t": 0.825,
               "alpha": 0.4
             },
             {
-              "t": 1.54,
+              "t": 1.45,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "none"
+      }
     },
     {
       "start": 19.4,
       "end": 21.29,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -712,7 +877,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "guest-a",
@@ -767,12 +938,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.034,
+        "ease": "film",
+        "focus": [
+          720,
+          450
+        ]
+      }
     },
     {
       "start": 21.29,
       "end": 23.8,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-palace-dusk.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -780,7 +969,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -796,15 +991,15 @@
               "alpha": 0
             },
             {
-              "t": 0.424,
+              "t": 0.359,
               "alpha": 0.25
             },
             {
-              "t": 0.722,
+              "t": 0.605,
               "alpha": 0.4
             },
             {
-              "t": 1.263,
+              "t": 1.05,
               "alpha": 1
             },
             {
@@ -829,15 +1024,15 @@
               "alpha": 0
             },
             {
-              "t": 0.495,
+              "t": 0.465,
               "alpha": 0.25
             },
             {
-              "t": 0.851,
+              "t": 0.797,
               "alpha": 0.4
             },
             {
-              "t": 1.498,
+              "t": 1.4,
               "alpha": 1
             }
           ]
@@ -874,12 +1069,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          683,
+          531
+        ]
+      }
     },
     {
       "start": 23.8,
       "end": 26.35,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-garden-party.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -887,7 +1100,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "guest-a",
@@ -925,15 +1144,15 @@
               "alpha": 0
             },
             {
-              "t": 0.405,
+              "t": 0.39,
               "alpha": 0.25
             },
             {
-              "t": 0.687,
+              "t": 0.66,
               "alpha": 0.4
             },
             {
-              "t": 1.199,
+              "t": 1.15,
               "alpha": 1
             }
           ]
@@ -953,25 +1172,37 @@
               "alpha": 0
             },
             {
-              "t": 0.538,
+              "t": 0.375,
               "alpha": 0.25
             },
             {
-              "t": 0.929,
+              "t": 0.632,
               "alpha": 0.4
             },
             {
-              "t": 1.64,
+              "t": 1.1,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "none"
+      }
     },
     {
       "start": 26.35,
       "end": 28.95,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -979,7 +1210,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "king",
@@ -995,25 +1232,43 @@
               "alpha": 0
             },
             {
-              "t": 0.366,
+              "t": 0.314,
               "alpha": 0.25
             },
             {
-              "t": 0.616,
+              "t": 0.522,
               "alpha": 0.4
             },
             {
-              "t": 1.071,
+              "t": 0.9,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "settle",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          905,
+          449
+        ]
+      }
     },
     {
       "start": 28.95,
       "end": 31.4,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-court-medallion.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1021,7 +1276,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "king",
@@ -1080,12 +1341,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          756,
+          425
+        ]
+      }
     },
     {
       "start": 31.4,
       "end": 32.02,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-court-medallion.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1093,7 +1372,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "king",
@@ -1109,25 +1394,43 @@
               "alpha": 0
             },
             {
-              "t": 0.134,
+              "t": 0.121,
               "alpha": 0.25
             },
             {
-              "t": 0.194,
+              "t": 0.17,
               "alpha": 0.4
             },
             {
-              "t": 0.304,
+              "t": 0.26,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.022,
+        "ease": "settle",
+        "focus": [
+          905,
+          444
+        ]
+      }
     },
     {
       "start": 32.02,
       "end": 34.6,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-night-corridor.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1135,7 +1438,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -1151,15 +1460,15 @@
               "alpha": 0
             },
             {
-              "t": 0.405,
+              "t": 0.344,
               "alpha": 0.25
             },
             {
-              "t": 0.687,
+              "t": 0.577,
               "alpha": 0.4
             },
             {
-              "t": 1.199,
+              "t": 1,
               "alpha": 1
             },
             {
@@ -1184,25 +1493,43 @@
               "alpha": 0
             },
             {
-              "t": 0.523,
+              "t": 0.48,
               "alpha": 0.25
             },
             {
-              "t": 0.901,
+              "t": 0.825,
               "alpha": 0.4
             },
             {
-              "t": 1.59,
+              "t": 1.45,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "driftR",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          715,
+          500
+        ]
+      }
     },
     {
       "start": 34.6,
       "end": 36.7,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-cell.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1210,7 +1537,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -1226,25 +1559,43 @@
               "alpha": 0
             },
             {
-              "t": 0.327,
+              "t": 0.284,
               "alpha": 0.25
             },
             {
-              "t": 0.546,
+              "t": 0.467,
               "alpha": 0.4
             },
             {
-              "t": 0.943,
+              "t": 0.8,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "pull",
+        "amount": 0.034,
+        "ease": "film",
+        "focus": [
+          600,
+          448
+        ]
+      }
     },
     {
       "start": 36.7,
       "end": 37.68,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-cell.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1252,7 +1603,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -1309,12 +1666,24 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "none"
+      }
     },
     {
       "start": 37.68,
       "end": 40.6,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-business-chart.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1322,7 +1691,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -1338,15 +1713,15 @@
               "alpha": 0
             },
             {
-              "t": 0.405,
+              "t": 0.344,
               "alpha": 0.25
             },
             {
-              "t": 0.687,
+              "t": 0.577,
               "alpha": 0.4
             },
             {
-              "t": 1.199,
+              "t": 1,
               "alpha": 1
             }
           ]
@@ -1366,25 +1741,43 @@
               "alpha": 0
             },
             {
-              "t": 0.508,
+              "t": 0.45,
               "alpha": 0.25
             },
             {
-              "t": 0.874,
+              "t": 0.77,
               "alpha": 0.4
             },
             {
-              "t": 1.54,
+              "t": 1.35,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          660,
+          448
+        ]
+      }
     },
     {
       "start": 40.6,
       "end": 43.2,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-gallery-records.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1392,7 +1785,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -1430,25 +1829,43 @@
               "alpha": 0
             },
             {
-              "t": 0.347,
+              "t": 0.329,
               "alpha": 0.25
             },
             {
-              "t": 0.581,
+              "t": 0.55,
               "alpha": 0.4
             },
             {
-              "t": 1.007,
+              "t": 0.95,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "settle",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          635,
+          467
+        ]
+      }
     },
     {
       "start": 43.2,
       "end": 45.53,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1456,7 +1873,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "king",
@@ -1472,15 +1895,15 @@
               "alpha": 0
             },
             {
-              "t": 0.347,
+              "t": 0.299,
               "alpha": 0.25
             },
             {
-              "t": 0.581,
+              "t": 0.494,
               "alpha": 0.4
             },
             {
-              "t": 1.007,
+              "t": 0.85,
               "alpha": 1
             }
           ]
@@ -1519,12 +1942,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          973,
+          311
+        ]
+      }
     },
     {
       "start": 45.53,
       "end": 48.2,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1532,7 +1973,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -1548,15 +1995,15 @@
               "alpha": 0
             },
             {
-              "t": 0.385,
+              "t": 0.329,
               "alpha": 0.25
             },
             {
-              "t": 0.651,
+              "t": 0.549,
               "alpha": 0.4
             },
             {
-              "t": 1.135,
+              "t": 0.95,
               "alpha": 1
             },
             {
@@ -1566,12 +2013,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "driftR",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          300,
+          442
+        ]
+      }
     },
     {
       "start": 48.2,
       "end": 50.6,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1579,37 +2044,43 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-step.png",
-          "x": 240.026,
-          "y": 317,
-          "w": 119.949,
-          "h": 250,
+          "x": 265.707,
+          "y": 299,
+          "w": 128.586,
+          "h": 268,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
             },
             {
-              "t": 0.405,
+              "t": 0.344,
               "alpha": 0.25
             },
             {
-              "t": 0.687,
+              "t": 0.577,
               "alpha": 0.4
             },
             {
-              "t": 1.199,
+              "t": 1,
               "alpha": 1
             },
             {
               "t": 1.9,
               "alpha": 1,
-              "x": 255.026
+              "x": 280.707
             }
           ]
         },
@@ -1617,7 +2088,7 @@
           "id": "guest-a",
           "type": "image",
           "path": "../art/poses/courtier-bow.png",
-          "x": 1061.042,
+          "x": 931.042,
           "y": 332,
           "w": 157.917,
           "h": 235,
@@ -1645,12 +2116,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          670,
+          441
+        ]
+      }
     },
     {
       "start": 50.6,
       "end": 52.1,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1658,7 +2147,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "king",
@@ -1681,12 +2176,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "push",
+        "amount": 0.034,
+        "ease": "film",
+        "focus": [
+          905,
+          258
+        ]
+      }
     },
     {
       "start": 52.1,
       "end": 54.8,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-garden-party.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1694,37 +2207,80 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "guest-a",
           "type": "image",
-          "path": "../art/poses/courtier-whisper.png",
-          "x": 579.511,
-          "y": 449,
-          "w": 120.979,
-          "h": 235,
+          "path": "../art/poses/courtier-clasp.png",
+          "x": 981.364,
+          "y": 491.3,
+          "w": 67.272,
+          "h": 192.7,
           "keys": [
             {
               "t": 0.05,
               "alpha": 1,
-              "x": 579.511
+              "x": 981.364
             },
             {
-              "t": 1.7,
+              "t": 2,
               "alpha": 1,
-              "x": 594.511
+              "x": 966.364
+            }
+          ]
+        },
+        {
+          "id": "guest-c",
+          "type": "image",
+          "path": "../art/poses/courtier-clasp.png",
+          "x": 264.723,
+          "y": 481.9,
+          "w": 70.554,
+          "h": 202.1,
+          "keys": [
+            {
+              "t": 0.05,
+              "alpha": 1,
+              "x": 264.723
+            },
+            {
+              "t": 2,
+              "alpha": 1,
+              "x": 276.723
+            }
+          ]
+        },
+        {
+          "id": "guest-d",
+          "type": "image",
+          "path": "../art/poses/courtier-whisper.png",
+          "x": 455.238,
+          "y": 510.1,
+          "w": 89.524,
+          "h": 173.9,
+          "from": 0.12,
+          "keys": [
+            {
+              "t": 0.12,
+              "alpha": 0.9
             }
           ]
         },
         {
           "id": "guest-b",
           "type": "image",
-          "path": "../art/poses/courtier-clasp.png",
-          "x": 838.981,
-          "y": 449,
-          "w": 82.039,
-          "h": 235,
+          "path": "../art/poses/courtier-whisper.png",
+          "x": 569.833,
+          "y": 411.4,
+          "w": 140.335,
+          "h": 272.6,
           "from": 0.4,
           "keys": [
             {
@@ -1748,13 +2304,53 @@
               "alpha": 1
             }
           ]
+        },
+        {
+          "id": "guest-e",
+          "type": "image",
+          "path": "../art/poses/courtier-clasp.png",
+          "x": 808.083,
+          "y": 472.5,
+          "w": 73.835,
+          "h": 211.5,
+          "from": 0.55,
+          "keys": [
+            {
+              "t": 0.06,
+              "alpha": 0
+            },
+            {
+              "t": 0.39,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.66,
+              "alpha": 0.4
+            },
+            {
+              "t": 1.15,
+              "alpha": 1
+            }
+          ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "none"
+      }
     },
     {
       "start": 54.8,
       "end": 57.29,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-night-corridor.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1762,7 +2358,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -1778,25 +2380,43 @@
               "alpha": 0
             },
             {
-              "t": 0.385,
+              "t": 0.329,
               "alpha": 0.25
             },
             {
-              "t": 0.651,
+              "t": 0.55,
               "alpha": 0.4
             },
             {
-              "t": 1.135,
+              "t": 0.95,
               "alpha": 1
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "pull",
+        "amount": 0.046,
+        "ease": "film",
+        "focus": [
+          790,
+          522
+        ]
+      }
     },
     {
       "start": 57.29,
       "end": 59.4,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1804,7 +2424,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -1820,15 +2446,15 @@
               "alpha": 0
             },
             {
-              "t": 0.366,
+              "t": 0.314,
               "alpha": 0.25
             },
             {
-              "t": 0.616,
+              "t": 0.522,
               "alpha": 0.4
             },
             {
-              "t": 1.071,
+              "t": 0.9,
               "alpha": 1
             }
           ]
@@ -1866,12 +2492,30 @@
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "settle",
+        "amount": 0.034,
+        "ease": "film",
+        "focus": [
+          600,
+          343
+        ]
+      }
     },
     {
       "start": 59.4,
       "end": 61.04,
       "layers": [
+        {
+          "id": "bg-blur",
+          "type": "image",
+          "path": "../art/graded/dof/5_p-night-corridor.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "bg",
           "type": "image",
@@ -1879,7 +2523,13 @@
           "x": 0,
           "y": 0,
           "w": 1280,
-          "h": 720
+          "h": 720,
+          "mask": {
+            "type": "linear",
+            "from": 0.86,
+            "to": 1,
+            "invert": true
+          }
         },
         {
           "id": "hero",
@@ -1906,52 +2556,69 @@
           "id": "prop-lantern",
           "type": "image",
           "path": "../art/props/lantern.png",
-          "x": 963.127,
-          "y": 237,
-          "w": 53.746,
-          "h": 100,
-          "from": 0.35,
+          "x": 839.691,
+          "y": 225,
+          "w": 80.619,
+          "h": 150,
+          "from": 0.02,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
             },
             {
-              "t": 0.308,
+              "t": 0.269,
               "alpha": 0.25
             },
             {
-              "t": 0.511,
+              "t": 0.44,
               "alpha": 0.4
             },
             {
-              "t": 0.879,
+              "t": 0.75,
               "alpha": 1
-            },
-            {
-              "t": 1.05,
-              "alpha": 1,
-              "y": 227
             }
           ]
         }
-      ]
+      ],
+      "camera": {
+        "move": "driftR",
+        "amount": 0.034,
+        "ease": "film",
+        "focus": [
+          760,
+          367
+        ]
+      }
     }
   ],
   "sfx": [],
   "dialogue": [],
   "audio_cuts": [],
+  "music": {
+    "path": "../audio/design.wav",
+    "gain": 0.19
+  },
   "ambience": [
     {
       "path": "../audio/bed-hall.wav",
       "start": 0,
       "end": 61.04,
-      "gain": 0.06,
+      "gain": 0.045,
       "loop": true,
       "fadeIn": 0.6,
       "fadeOut": 0.8
     }
   ],
+  "film": {
+    "finish": {
+      "grain": 0.05,
+      "vignette": 0.58,
+      "tone": 0.55
+    },
+    "haze": 0.05,
+    "hazeColor": "172,188,206"
+  },
   "picture_motion": {
     "author_id": "monarch-b4-director",
     "shots": [
@@ -2129,9 +2796,9 @@
           "guest-a"
         ],
         "region": {
-          "x": 232,
+          "x": 352,
           "y": 309,
-          "w": 981,
+          "w": 861,
           "h": 266
         },
         "times": {
@@ -2462,10 +3129,10 @@
           "guest-a"
         ],
         "region": {
-          "x": 232,
-          "y": 309,
-          "w": 995,
-          "h": 266
+          "x": 257,
+          "y": 291,
+          "w": 840,
+          "h": 284
         },
         "times": {
           "before": 48.45,
@@ -2505,14 +3172,14 @@
         "before": "A garden party with one guest.",
         "after": "Two guests lean together in a whisper.",
         "layer_ids": [
-          "guest-a",
-          "guest-b"
+          "guest-b",
+          "guest-e"
         ],
         "region": {
-          "x": 571,
-          "y": 441,
-          "w": 358,
-          "h": 251
+          "x": 561,
+          "y": 403,
+          "w": 329,
+          "h": 289
         },
         "times": {
           "before": 52.3,
@@ -2581,9 +3248,9 @@
         ],
         "region": {
           "x": 581,
-          "y": 229,
-          "w": 444,
-          "h": 413
+          "y": 217,
+          "w": 347,
+          "h": 425
         },
         "times": {
           "before": 59.58,

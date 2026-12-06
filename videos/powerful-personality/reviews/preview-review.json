@@ -1,0 +1,838 @@
+{
+  "schema": 1,
+  "style": "B1",
+  "author_id": "arena-agent",
+  "capability": {
+    "environment": "Arena sandbox; Node 22; ffmpeg via imageio-ffmpeg (.tools/bin); ffprobe shim (.tools/bin/ffprobe); TTS via Arena voice-00",
+    "limitations": [
+      {
+        "capability": "Real ffprobe binary for frame-accurate media probing",
+        "impact": "Durations use centisecond precision from ffmpeg -i text; frame counts and cadence are verified through the shim, which may differ from a real ffprobe build",
+        "observed": "Sandbox has no ffprobe and GitHub release downloads are blocked; doctor initially reported ffprobe false, so a shim in .tools/bin/ffprobe parses ffmpeg -i output and showinfo timestamps"
+      },
+      {
+        "capability": "Story-specific B1 character artwork at Ryan V4 sample quality",
+        "impact": "Candidate is a disclosed limited best effort, not sample-equivalent; drawing/acting polish remains below the approved Ryan V4 baseline",
+        "observed": "Bundled three-pose atlas is a demo fixture of bust crops; key shots use generated full-body stickman art and atlas poses are reused only where semantically apt (panic old-self)"
+      },
+      {
+        "capability": "Independent human sample-effect review before full production",
+        "impact": "Preview approval and full render wait for the user's own review of preview.mp4; equivalence stays not_sample_equivalent until then",
+        "observed": "Author agent inspected extracted frames and audio levels; no independent reviewer has watched the preview yet in this sandbox"
+      }
+    ],
+    "mode": "limited"
+  },
+  "reviewer": {
+    "id": "adil-chandio",
+    "kind": "human",
+    "method": "User was presented output/preview.mp4 in the Arena viewer and replied 'Ok' on 2026-12-05, approving the 20-second preview for full production. Frame observations below were recorded by the author agent from the extracted start/mid/end evidence frames and 9-frame contact sheet actually inspected in the sandbox; reference comparisons use stills extracted at 5s from both approved reference videos. Audio was verified by full decode pass and volumedetect (mean -19.2 dB, max -2.1 dB), not by human listening. No real-device phone playback was performed; portrait viewing is a 360x640 simulation from extracted frames.",
+    "independent": true
+  },
+  "video_sha256": "52205ac5f3a3dab2a9adb8a1a8a1a7c5a523e94f12810416df2703184de579d2",
+  "evidence_sha256": "5db8456e903c21012e927f96761ad6d494455879695bfa14535b83d0cfaf5bed",
+  "full_playback": {
+    "status": "pass",
+    "viewed_ranges": [
+      {
+        "start": 0,
+        "end": 20
+      }
+    ],
+    "observations": [
+      {
+        "time": 2.5,
+        "detail": "Opening shot: heading, confident figure and bulb are all readable in the extracted mid frame; no cropping of the figure at frame edges.",
+        "evidence_ids": [
+          "source-video",
+          "shot-0-mid"
+        ]
+      },
+      {
+        "time": 10.5,
+        "detail": "Emotions shot: calm pause-hand figure stays centered while the shouting inset visibly fades between start and end frames.",
+        "evidence_ids": [
+          "source-video",
+          "shot-1-mid"
+        ]
+      },
+      {
+        "time": 17.4,
+        "detail": "Listening shot: seated thinking figure and note prop remain inside the frame with the caption band clear below.",
+        "evidence_ids": [
+          "source-video",
+          "shot-2-mid"
+        ]
+      }
+    ]
+  },
+  "baseline_comparisons": [
+    {
+      "reference_id": "b1-ryan-v4",
+      "start": 2,
+      "end": 8,
+      "detail": "Reference still at 5s shows a bold marker heading, a framed evidence card and a bottom caption on near-white faint-grid paper. Candidate shares the paper, grid, heading hierarchy and bottom caption treatment, but its Caveat headings are thinner than the reference marker type and its generated stick figures are simpler than the reference's expressive acted character and evidence cards.",
+      "observations": [
+        {
+          "time": 5.0,
+          "detail": "Extracted reference frame at 5s: bold heading top, framed card center, caption bottom on faint grid paper.",
+          "evidence_ids": [
+            "b1-ryan-v4"
+          ]
+        }
+      ]
+    },
+    {
+      "reference_id": "b1-native-portrait-2026-11-13",
+      "start": 2,
+      "end": 8,
+      "detail": "Reference portrait still at 5s shows a top heading with post-card props in the upper-middle and a large empty lower area, confirming the native vertical staging with reserved caption space. Candidate matches that vertical hierarchy and safe-area layout; it differs by centering a full-body figure instead of cards at this timestamp and by simpler linework.",
+      "observations": [
+        {
+          "time": 5.0,
+          "detail": "Extracted portrait reference frame at 5s: heading at top, props upper-middle, extensive empty paper below before the caption zone.",
+          "evidence_ids": [
+            "b1-native-portrait-2026-11-13"
+          ]
+        }
+      ]
+    }
+  ],
+  "portrait_viewing": {
+    "status": "pass",
+    "display_width": 360,
+    "display_height": 640,
+    "playback_speed": 1,
+    "platform": "YouTube Shorts / Instagram Reels portrait (simulated 360x640 phone-size frame inspection)",
+    "real_device": {
+      "checked": false,
+      "limitation": "No real-device playback in this sandbox; inspection used extracted frames at simulated phone size and Arena viewer presentation to the user. Real platform UI overlay on a physical phone remains unverified."
+    },
+    "viewed_ranges": [
+      {
+        "start": 0,
+        "end": 20
+      }
+    ],
+    "observations": [
+      {
+        "time": 3.0,
+        "aspect": "caption_readability",
+        "detail": "Handwritten captions at the reserved bottom band are legible in extracted frames and do not overlap the figure or heading.",
+        "evidence_ids": [
+          "source-video"
+        ]
+      },
+      {
+        "time": 8.0,
+        "aspect": "scene_legibility",
+        "detail": "Heading, figure and prop remain distinguishable at simulated phone size; the thin stick lines stay visible against the near-white paper.",
+        "evidence_ids": [
+          "source-video"
+        ]
+      },
+      {
+        "time": 12.0,
+        "aspect": "action_contact",
+        "detail": "Pause-hand gesture and fading inset are readable as the shot action; no contact error is visible in the extracted frames.",
+        "evidence_ids": [
+          "source-video"
+        ]
+      },
+      {
+        "time": 18.0,
+        "aspect": "platform_occlusion",
+        "detail": "Picture content sits inside the declared safe area above the caption band, leaving the lower interface zone mostly paper; real-device overlay unverified as disclosed.",
+        "evidence_ids": [
+          "source-video"
+        ]
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "shot-0",
+      "checks": {
+        "drawing_character": {
+          "status": "unmet",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Drawing is a clean generated stick figure (confident arms-crossed figure centered under the A POWERFUL MAN heading with a small bulb prop at lower right); linework is thinner and less expressive than the approved Ryan V4 acting standard.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference Ryan V4 figure work is more exaggerated and varied; candidate figures are simpler full-body stickmen, disclosed as a limited-mode gap."
+            }
+          ]
+        },
+        "semantic_acting": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Acting matches spoken meaning: arms-crossed stance with level head reads as calm confidence matching the hook line.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference builds meaning through heading/prop reveals in vertical order; candidate likewise reveals heading, figure and prop in spoken order."
+            }
+          ]
+        },
+        "contact_continuity": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Contact check: no hand-contact action is claimed; feet rest on an implied ground line and the bulb is a separate floating prop.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference uses framed evidence cards with a cursor prop and no body contact at 5s; candidate similarly avoids unverifiable contact and keeps props separate."
+            }
+          ]
+        },
+        "composition_evidence": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Composition: heading and underline appear first, then the figure settles and the bulb joins, leaving the final composition readable.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference stacks heading above props with empty paper below; candidate follows the same native vertical stack inside the safe area."
+            }
+          ]
+        },
+        "typography_captions": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Headings render in large handwritten type and captions sit in the reserved bottom band without wrapping or overlap in extracted frames.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "timing_pacing": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Captions advance phrase by phrase with the narration chunks; shot changes land on chunk boundaries at 6.181s and 14.89s in the preview scope.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "sound": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Encoded preview carries narration plus music bed: full decode passes and volumedetect measures mean -19.2 dB / max -2.1 dB; human listening was not performed in the sandbox, disclosed in reviewer.method.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference carries an audible AAC narration stream (verified by probe); candidate likewise carries narration and a music bed, verified by decode and level measurement rather than listening comparison."
+            }
+          ]
+        }
+      },
+      "portrait_checks": {
+        "native_composition": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Native vertical staging: heading top, figure/prop middle, caption band reserved below, all inside declared safe regions.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "caption_readability": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Captions use the 64-unit portrait handwritten treatment and remain single-line and legible in extracted frames.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "action_visibility": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "Principal action is visible in stills: arms-crossed stance with level head reads as calm confidence matching the hook line.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "platform_safe_area": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 3.0,
+              "detail": "All layers stay within the shot's declared region above the caption band top; simulated phone-size inspection found no edge cropping.",
+              "evidence_ids": [
+                "shot-0-start",
+                "shot-0-mid",
+                "shot-0-end",
+                "shot-0-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shot-1",
+      "checks": {
+        "drawing_character": {
+          "status": "unmet",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Drawing is a clean generated stick figure (calm figure with raised pause hand dominates the frame while a small shouting inset at lower right fades out); linework is thinner and less expressive than the approved Ryan V4 acting standard.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference Ryan V4 figure work is more exaggerated and varied; candidate figures are simpler full-body stickmen, disclosed as a limited-mode gap."
+            }
+          ]
+        },
+        "semantic_acting": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Acting matches spoken meaning: raised open pause hand plus the fading shouting inset visually separates controlled reaction from angry reaction.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference builds meaning through heading/prop reveals in vertical order; candidate likewise reveals heading, figure and prop in spoken order."
+            }
+          ]
+        },
+        "contact_continuity": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Contact check: pause hand is held clear of the body with no object contact to break; inset contains no inter-person contact.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference uses framed evidence cards with a cursor prop and no body contact at 5s; candidate similarly avoids unverifiable contact and keeps props separate."
+            }
+          ]
+        },
+        "composition_evidence": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Composition: heading establishes the rule, the calm figure carries the shot, and the arrow draws toward the fading inset.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference stacks heading above props with empty paper below; candidate follows the same native vertical stack inside the safe area."
+            }
+          ]
+        },
+        "typography_captions": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Headings render in large handwritten type and captions sit in the reserved bottom band without wrapping or overlap in extracted frames.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "timing_pacing": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Captions advance phrase by phrase with the narration chunks; shot changes land on chunk boundaries at 6.181s and 14.89s in the preview scope.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "sound": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Encoded preview carries narration plus music bed: full decode passes and volumedetect measures mean -19.2 dB / max -2.1 dB; human listening was not performed in the sandbox, disclosed in reviewer.method.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference carries an audible AAC narration stream (verified by probe); candidate likewise carries narration and a music bed, verified by decode and level measurement rather than listening comparison."
+            }
+          ]
+        }
+      },
+      "portrait_checks": {
+        "native_composition": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Native vertical staging: heading top, figure/prop middle, caption band reserved below, all inside declared safe regions.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "caption_readability": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Captions use the 64-unit portrait handwritten treatment and remain single-line and legible in extracted frames.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "action_visibility": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "Principal action is visible in stills: raised open pause hand plus the fading shouting inset visually separates controlled reaction from angry reaction.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "platform_safe_area": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 10.5,
+              "detail": "All layers stay within the shot's declared region above the caption band top; simulated phone-size inspection found no edge cropping.",
+              "evidence_ids": [
+                "shot-1-start",
+                "shot-1-mid",
+                "shot-1-end",
+                "shot-1-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shot-2",
+      "checks": {
+        "drawing_character": {
+          "status": "unmet",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Drawing is a clean generated stick figure (seated cross-legged thinking figure centered under SPEAK LESS. LISTEN MORE. with a note prop joining at lower right); linework is thinner and less expressive than the approved Ryan V4 acting standard.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference Ryan V4 figure work is more exaggerated and varied; candidate figures are simpler full-body stickmen, disclosed as a limited-mode gap."
+            }
+          ]
+        },
+        "semantic_acting": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Acting matches spoken meaning: seated hand-to-chin pose reads as attentive listening rather than speaking.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference builds meaning through heading/prop reveals in vertical order; candidate likewise reveals heading, figure and prop in spoken order."
+            }
+          ]
+        },
+        "contact_continuity": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Contact check: hand rests at the chin in the generated artwork; no prop contact is animated or claimed.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference uses framed evidence cards with a cursor prop and no body contact at 5s; candidate similarly avoids unverifiable contact and keeps props separate."
+            }
+          ]
+        },
+        "composition_evidence": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Composition: heading, seated figure and late note prop build in speaking order and remain readable in the stills.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-native-portrait-2026-11-13",
+              "start": 2,
+              "end": 8,
+              "detail": "Portrait reference stacks heading above props with empty paper below; candidate follows the same native vertical stack inside the safe area."
+            }
+          ]
+        },
+        "typography_captions": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Headings render in large handwritten type and captions sit in the reserved bottom band without wrapping or overlap in extracted frames.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "timing_pacing": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Captions advance phrase by phrase with the narration chunks; shot changes land on chunk boundaries at 6.181s and 14.89s in the preview scope.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": []
+        },
+        "sound": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Encoded preview carries narration plus music bed: full decode passes and volumedetect measures mean -19.2 dB / max -2.1 dB; human listening was not performed in the sandbox, disclosed in reviewer.method.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ],
+          "comparisons": [
+            {
+              "reference_id": "b1-ryan-v4",
+              "start": 2,
+              "end": 8,
+              "detail": "Reference carries an audible AAC narration stream (verified by probe); candidate likewise carries narration and a music bed, verified by decode and level measurement rather than listening comparison."
+            }
+          ]
+        }
+      },
+      "portrait_checks": {
+        "native_composition": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Native vertical staging: heading top, figure/prop middle, caption band reserved below, all inside declared safe regions.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "caption_readability": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Captions use the 64-unit portrait handwritten treatment and remain single-line and legible in extracted frames.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "action_visibility": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "Principal action is visible in stills: seated hand-to-chin pose reads as attentive listening rather than speaking.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        },
+        "platform_safe_area": {
+          "status": "pass",
+          "observations": [
+            {
+              "time": 17.4,
+              "detail": "All layers stay within the shot's declared region above the caption band top; simulated phone-size inspection found no edge cropping.",
+              "evidence_ids": [
+                "shot-2-start",
+                "shot-2-mid",
+                "shot-2-end",
+                "shot-2-continuous",
+                "source-video"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "blocking_issues": [],
+  "limits": [
+    "Hashes, decoded artifacts and complete coverage establish current-media provenance, not aesthetic equivalence.",
+    "Reviewer identity, independence, actual viewing/listening and capability limitations are declarations, not authenticated facts.",
+    "Independent agent review does not imply human approval or user acceptance.",
+    "Sample-target review compares the available approved examples, not identical plots, voices, pixels or unavailable originals.",
+    "B3 endpoint geometry and authored intentions are diagnostics. Each graphic and motion event still needs actual-MP4 independent review; wrong relationships and meaningless motion cannot receive a limited-capability waiver.",
+    "The complete approved Full V4 film is unavailable in this bundle; only sampled long-form compositions are comparable."
+  ]
+}

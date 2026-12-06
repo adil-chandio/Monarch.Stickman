@@ -1,0 +1,2453 @@
+{
+  "version": 1,
+  "style": "B1",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "font": "assets-custom/fonts/Nunito.ttf",
+  "captionFont": "assets-custom/fonts/NotoSans.ttf",
+  "caption_override": {
+    "reason": "Match the approved Ryan V4 reference treatment: quiet readable sans captions instead of thin Caveat script, which the user rejected as low quality in v1.",
+    "user_approval": "User on 2026-12-05: 'Yeh to bilkul hi low quality ha repo me skills Jo best videos bani hui ha unko Dekho na unka Kaam Dekho phr Aage brho tabHi next level lajke' \u2014 directed following the best approved reference videos in the skill repo for a next-level result."
+  },
+  "voice": {
+    "path": "narration.wav",
+    "lead": 0.2,
+    "tail": 0.6
+  },
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 2.561,
+      "text": "A powerful man is not loud. He"
+    },
+    {
+      "start": 2.591,
+      "end": 5.107,
+      "text": "is calm, focused, and impossible"
+    },
+    {
+      "start": 5.137,
+      "end": 5.801,
+      "text": "to shake."
+    },
+    {
+      "start": 6.181,
+      "end": 8.034,
+      "text": "Number one, control your"
+    },
+    {
+      "start": 8.064,
+      "end": 10.067,
+      "text": "emotions. Pause before you"
+    },
+    {
+      "start": 10.097,
+      "end": 12.477,
+      "text": "react, because anger makes weak"
+    },
+    {
+      "start": 12.507,
+      "end": 14.51,
+      "text": "men say things they regret."
+    },
+    {
+      "start": 14.89,
+      "end": 16.925,
+      "text": "Number two, speak less and"
+    },
+    {
+      "start": 16.955,
+      "end": 19.449,
+      "text": "listen more. A calm man who uses"
+    },
+    {
+      "start": 19.479,
+      "end": 21.974,
+      "text": "few words carries more weight in"
+    },
+    {
+      "start": 22.004,
+      "end": 22.662,
+      "text": "any room."
+    },
+    {
+      "start": 23.042,
+      "end": 25.131,
+      "text": "Number three, build discipline"
+    },
+    {
+      "start": 25.161,
+      "end": 27.386,
+      "text": "every day. Train your body, wake"
+    },
+    {
+      "start": 27.416,
+      "end": 29.436,
+      "text": "up early, and finish what you"
+    },
+    {
+      "start": 29.466,
+      "end": 31.486,
+      "text": "start, especially when you do"
+    },
+    {
+      "start": 31.516,
+      "end": 32.648,
+      "text": "not feel like it."
+    },
+    {
+      "start": 33.028,
+      "end": 35.138,
+      "text": "Number four, become competent."
+    },
+    {
+      "start": 35.168,
+      "end": 37.348,
+      "text": "Learn a valuable skill and earn"
+    },
+    {
+      "start": 37.378,
+      "end": 39.626,
+      "text": "your own money. Confidence built"
+    },
+    {
+      "start": 39.656,
+      "end": 41.628,
+      "text": "on real ability can never be"
+    },
+    {
+      "start": 41.658,
+      "end": 42.042,
+      "text": "faked."
+    },
+    {
+      "start": 42.422,
+      "end": 44.318,
+      "text": "Number five, set strong"
+    },
+    {
+      "start": 44.348,
+      "end": 46.966,
+      "text": "boundaries. Say no without fear,"
+    },
+    {
+      "start": 46.996,
+      "end": 49.533,
+      "text": "and never chase approval or beg"
+    },
+    {
+      "start": 49.563,
+      "end": 50.496,
+      "text": "for respect."
+    },
+    {
+      "start": 50.876,
+      "end": 53.226,
+      "text": "Number six, carry yourself like"
+    },
+    {
+      "start": 53.256,
+      "end": 55.68,
+      "text": "a king. Straight posture, steady"
+    },
+    {
+      "start": 55.71,
+      "end": 57.911,
+      "text": "eye contact, clean dress, and"
+    },
+    {
+      "start": 57.941,
+      "end": 59.844,
+      "text": "slow, confident movements."
+    },
+    {
+      "start": 60.224,
+      "end": 62.33,
+      "text": "Remember, power is not about"
+    },
+    {
+      "start": 62.36,
+      "end": 64.613,
+      "text": "dominating others. It is about"
+    },
+    {
+      "start": 64.643,
+      "end": 66.602,
+      "text": "mastering yourself. Master"
+    },
+    {
+      "start": 66.632,
+      "end": 68.737,
+      "text": "yourself, and the world will"
+    },
+    {
+      "start": 68.767,
+      "end": 69.621,
+      "text": "respect you."
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1-shot",
+      "start": 0.0,
+      "end": 6.181,
+      "portrait": {
+        "intent": "Hook: confident arms-crossed man in a detailed office scene under a bold heading, three trait words build below.",
+        "regions": [
+          {
+            "id": "s1-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s1-heading",
+              "s1-heading-line",
+              "s1-subline",
+              "s1-scene",
+              "s1-prop",
+              "s1-chip1",
+              "s1-chip2",
+              "s1-chip3"
+            ],
+            "region": {
+              "x": 77,
+              "y": 190,
+              "w": 1049,
+              "h": 1485
+            },
+            "intent": "Heading, detailed scene and payoff build stay stacked inside the phone-safe picture area above the caption band, with the complete scene visible at phone size."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s1-heading",
+          "type": "text",
+          "text": "A POWERFUL MAN",
+          "x": 90,
+          "y": 205,
+          "w": 1020,
+          "size": 88,
+          "bold": true,
+          "keys": [
+            {
+              "t": 0.0,
+              "y": 227
+            },
+            {
+              "t": 0.556,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "s1-heading-line",
+          "type": "underline",
+          "x": 94,
+          "y": 328,
+          "w": 856,
+          "color": "#E9A820",
+          "lineWidth": 8,
+          "keys": [
+            {
+              "t": 0.185,
+              "progress": 0
+            },
+            {
+              "t": 0.989,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s1-subline",
+          "type": "text",
+          "text": "NOT LOUD. NEVER DESPERATE.",
+          "x": 90,
+          "y": 368,
+          "w": 1030,
+          "size": 40,
+          "bold": true,
+          "color": "#767A74",
+          "from": 0.371,
+          "keys": [
+            {
+              "t": 0.371,
+              "y": 382
+            },
+            {
+              "t": 0.989,
+              "y": 368
+            }
+          ]
+        },
+        {
+          "id": "s1-scene",
+          "type": "image",
+          "path": "assets-v2/scene-hook-cut.png",
+          "x": 310,
+          "y": 454,
+          "w": 660,
+          "motion": {
+            "role": "actor",
+            "reason": "Confident figure settles into the office scene and holds steady with a subtle sway"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 310,
+              "y": 492,
+              "w": 660,
+              "alpha": 0,
+              "angle": 0.0
+            },
+            {
+              "t": 0.55,
+              "x": 310,
+              "y": 454,
+              "w": 660,
+              "alpha": 1,
+              "angle": 0.0
+            },
+            {
+              "t": 1.7,
+              "x": 320,
+              "y": 448,
+              "w": 660,
+              "angle": 0.012
+            },
+            {
+              "t": 2.85,
+              "x": 300,
+              "y": 460,
+              "w": 660,
+              "angle": -0.012
+            },
+            {
+              "t": 4.0,
+              "x": 320,
+              "y": 448,
+              "w": 660,
+              "angle": 0.012
+            },
+            {
+              "t": 5.15,
+              "x": 300,
+              "y": 460,
+              "w": 660,
+              "angle": -0.012
+            },
+            {
+              "t": 6.121,
+              "x": 310,
+              "y": 454,
+              "w": 660,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s1-prop",
+          "type": "image",
+          "path": "@b1/idea-bulb-crayon.png",
+          "x": 862,
+          "y": 1292,
+          "w": 215,
+          "motion": {
+            "role": "prop",
+            "reason": "Story prop slides in and settles beside the payoff text as its meaning arrives"
+          },
+          "keys": [
+            {
+              "t": 0.989,
+              "x": 898,
+              "y": 1338,
+              "w": 215,
+              "alpha": 0,
+              "angle": -0.14
+            },
+            {
+              "t": 1.854,
+              "x": 862,
+              "y": 1292,
+              "w": 215,
+              "alpha": 1,
+              "angle": 0.05
+            },
+            {
+              "t": 2.596,
+              "x": 856,
+              "y": 1286,
+              "w": 215,
+              "angle": -0.03
+            },
+            {
+              "t": 3.832,
+              "x": 867,
+              "y": 1296,
+              "w": 215,
+              "angle": 0.025
+            },
+            {
+              "t": 5.068,
+              "x": 862,
+              "y": 1292,
+              "w": 215,
+              "angle": 0.0
+            },
+            {
+              "t": 6.057,
+              "x": 862,
+              "y": 1292,
+              "w": 215,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s1-chip1",
+          "type": "text",
+          "text": "CALM.",
+          "x": 90,
+          "y": 1318,
+          "w": 720,
+          "size": 60,
+          "bold": true,
+          "color": "#191916",
+          "from": 2.349,
+          "keys": [
+            {
+              "t": 2.349,
+              "y": 1346
+            },
+            {
+              "t": 2.781,
+              "y": 1318
+            }
+          ]
+        },
+        {
+          "id": "s1-chip2",
+          "type": "text",
+          "text": "FOCUSED.",
+          "x": 90,
+          "y": 1423,
+          "w": 720,
+          "size": 60,
+          "bold": true,
+          "color": "#191916",
+          "from": 3.461,
+          "keys": [
+            {
+              "t": 3.461,
+              "y": 1451
+            },
+            {
+              "t": 3.894,
+              "y": 1423
+            }
+          ]
+        },
+        {
+          "id": "s1-chip3",
+          "type": "text",
+          "text": "UNSHAKABLE.",
+          "x": 90,
+          "y": 1528,
+          "w": 720,
+          "size": 60,
+          "bold": true,
+          "color": "#E2483A",
+          "from": 4.574,
+          "keys": [
+            {
+              "t": 4.574,
+              "y": 1556
+            },
+            {
+              "t": 5.007,
+              "y": 1528
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-shot",
+      "start": 6.181,
+      "end": 14.89,
+      "portrait": {
+        "intent": "Calm pause gesture at the desk is the focal action; the pause-first payoff builds below the scene.",
+        "regions": [
+          {
+            "id": "s2-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s2-heading",
+              "s2-heading-line",
+              "s2-subline",
+              "s2-scene",
+              "s2-chip1",
+              "s2-chip2"
+            ],
+            "region": {
+              "x": 77,
+              "y": 190,
+              "w": 1049,
+              "h": 1485
+            },
+            "intent": "Heading, detailed scene and payoff build stay stacked inside the phone-safe picture area above the caption band, with the complete scene visible at phone size."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s2-heading",
+          "type": "text",
+          "text": "CONTROL YOUR EMOTIONS",
+          "x": 90,
+          "y": 205,
+          "w": 920,
+          "size": 96,
+          "bold": true,
+          "keys": [
+            {
+              "t": 0.0,
+              "y": 227
+            },
+            {
+              "t": 0.784,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "s2-heading-line",
+          "type": "underline",
+          "x": 94,
+          "y": 455,
+          "w": 796,
+          "color": "#E2483A",
+          "lineWidth": 8,
+          "keys": [
+            {
+              "t": 0.261,
+              "progress": 0
+            },
+            {
+              "t": 1.393,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s2-subline",
+          "type": "text",
+          "text": "BEFORE YOU REACT",
+          "x": 90,
+          "y": 495,
+          "w": 1030,
+          "size": 40,
+          "bold": true,
+          "color": "#767A74",
+          "from": 0.523,
+          "keys": [
+            {
+              "t": 0.523,
+              "y": 509
+            },
+            {
+              "t": 1.393,
+              "y": 495
+            }
+          ]
+        },
+        {
+          "id": "s2-scene",
+          "type": "image",
+          "path": "assets-v2/scene-emotions-cut.png",
+          "x": 252,
+          "y": 581,
+          "w": 777,
+          "motion": {
+            "role": "actor",
+            "reason": "Seated figure raises the pause hand and the whole desk scene breathes with a gentle sway"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 252,
+              "y": 619,
+              "w": 777,
+              "alpha": 0,
+              "angle": 0.0
+            },
+            {
+              "t": 0.55,
+              "x": 252,
+              "y": 581,
+              "w": 777,
+              "alpha": 1,
+              "angle": 0.0
+            },
+            {
+              "t": 1.7,
+              "x": 262,
+              "y": 575,
+              "w": 777,
+              "angle": 0.012
+            },
+            {
+              "t": 2.85,
+              "x": 242,
+              "y": 587,
+              "w": 777,
+              "angle": -0.012
+            },
+            {
+              "t": 4.0,
+              "x": 262,
+              "y": 575,
+              "w": 777,
+              "angle": 0.012
+            },
+            {
+              "t": 5.15,
+              "x": 242,
+              "y": 587,
+              "w": 777,
+              "angle": -0.012
+            },
+            {
+              "t": 6.3,
+              "x": 262,
+              "y": 575,
+              "w": 777,
+              "angle": 0.012
+            },
+            {
+              "t": 7.45,
+              "x": 242,
+              "y": 587,
+              "w": 777,
+              "angle": -0.012
+            },
+            {
+              "t": 8.6,
+              "x": 262,
+              "y": 575,
+              "w": 777,
+              "angle": 0.012
+            },
+            {
+              "t": 8.649,
+              "x": 252,
+              "y": 581,
+              "w": 777,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s2-chip1",
+          "type": "text",
+          "text": "PAUSE FIRST.",
+          "x": 90,
+          "y": 1445,
+          "w": 1030,
+          "size": 66,
+          "bold": true,
+          "color": "#191916",
+          "from": 3.658,
+          "keys": [
+            {
+              "t": 3.658,
+              "y": 1473
+            },
+            {
+              "t": 4.267,
+              "y": 1445
+            }
+          ]
+        },
+        {
+          "id": "s2-chip2",
+          "type": "text",
+          "text": "REGRET LATER.",
+          "x": 90,
+          "y": 1559,
+          "w": 1030,
+          "size": 66,
+          "bold": true,
+          "color": "#E2483A",
+          "from": 5.922,
+          "keys": [
+            {
+              "t": 5.922,
+              "y": 1587
+            },
+            {
+              "t": 6.532,
+              "y": 1559
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3-shot",
+      "start": 14.89,
+      "end": 23.042,
+      "portrait": {
+        "intent": "Two-man table scene shows talking versus listening; the few-words payoff builds below.",
+        "regions": [
+          {
+            "id": "s3-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s3-heading",
+              "s3-heading-line",
+              "s3-subline",
+              "s3-scene",
+              "s3-prop",
+              "s3-chip1",
+              "s3-chip2",
+              "s3-info-line"
+            ],
+            "region": {
+              "x": 77,
+              "y": 190,
+              "w": 1049,
+              "h": 1485
+            },
+            "intent": "Heading, detailed scene and payoff build stay stacked inside the phone-safe picture area above the caption band, with the complete scene visible at phone size."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s3-heading",
+          "type": "text",
+          "text": "SPEAK LESS. LISTEN MORE.",
+          "x": 90,
+          "y": 205,
+          "w": 920,
+          "size": 96,
+          "bold": true,
+          "keys": [
+            {
+              "t": 0.0,
+              "y": 227
+            },
+            {
+              "t": 0.734,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "s3-heading-line",
+          "type": "underline",
+          "x": 94,
+          "y": 455,
+          "w": 695,
+          "color": "#E9A820",
+          "lineWidth": 8,
+          "keys": [
+            {
+              "t": 0.245,
+              "progress": 0
+            },
+            {
+              "t": 1.304,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s3-subline",
+          "type": "text",
+          "text": "IN EVERY ROOM",
+          "x": 90,
+          "y": 495,
+          "w": 1030,
+          "size": 40,
+          "bold": true,
+          "color": "#767A74",
+          "from": 0.489,
+          "keys": [
+            {
+              "t": 0.489,
+              "y": 509
+            },
+            {
+              "t": 1.304,
+              "y": 495
+            }
+          ]
+        },
+        {
+          "id": "s3-scene",
+          "type": "image",
+          "path": "assets-v2/scene-listen-cut.png",
+          "x": 224,
+          "y": 581,
+          "w": 833,
+          "motion": {
+            "role": "actor",
+            "reason": "Listening scene holds while the note prop slides in and settles beside the payoff text"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 224,
+              "y": 619,
+              "w": 833,
+              "alpha": 0,
+              "angle": 0.0
+            },
+            {
+              "t": 0.55,
+              "x": 224,
+              "y": 581,
+              "w": 833,
+              "alpha": 1,
+              "angle": 0.0
+            },
+            {
+              "t": 1.7,
+              "x": 234,
+              "y": 575,
+              "w": 833,
+              "angle": 0.012
+            },
+            {
+              "t": 2.85,
+              "x": 214,
+              "y": 587,
+              "w": 833,
+              "angle": -0.012
+            },
+            {
+              "t": 4.0,
+              "x": 234,
+              "y": 575,
+              "w": 833,
+              "angle": 0.012
+            },
+            {
+              "t": 5.15,
+              "x": 214,
+              "y": 587,
+              "w": 833,
+              "angle": -0.012
+            },
+            {
+              "t": 6.3,
+              "x": 234,
+              "y": 575,
+              "w": 833,
+              "angle": 0.012
+            },
+            {
+              "t": 7.45,
+              "x": 214,
+              "y": 587,
+              "w": 833,
+              "angle": -0.012
+            },
+            {
+              "t": 8.092,
+              "x": 224,
+              "y": 581,
+              "w": 833,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s3-prop",
+          "type": "image",
+          "path": "@b1/idea-note-crayon.png",
+          "x": 862,
+          "y": 1319,
+          "w": 200,
+          "motion": {
+            "role": "prop",
+            "reason": "Story prop slides in and settles beside the payoff text as its meaning arrives"
+          },
+          "keys": [
+            {
+              "t": 1.304,
+              "x": 898,
+              "y": 1365,
+              "w": 200,
+              "alpha": 0,
+              "angle": -0.14
+            },
+            {
+              "t": 2.446,
+              "x": 862,
+              "y": 1319,
+              "w": 200,
+              "alpha": 1,
+              "angle": 0.05
+            },
+            {
+              "t": 3.424,
+              "x": 856,
+              "y": 1313,
+              "w": 200,
+              "angle": -0.03
+            },
+            {
+              "t": 5.054,
+              "x": 867,
+              "y": 1323,
+              "w": 200,
+              "angle": 0.025
+            },
+            {
+              "t": 6.685,
+              "x": 862,
+              "y": 1319,
+              "w": 200,
+              "angle": 0.0
+            },
+            {
+              "t": 7.989,
+              "x": 862,
+              "y": 1319,
+              "w": 200,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s3-chip1",
+          "type": "text",
+          "text": "FEW WORDS.",
+          "x": 90,
+          "y": 1345,
+          "w": 720,
+          "size": 66,
+          "bold": true,
+          "color": "#191916",
+          "from": 3.424,
+          "keys": [
+            {
+              "t": 3.424,
+              "y": 1373
+            },
+            {
+              "t": 3.994,
+              "y": 1345
+            }
+          ]
+        },
+        {
+          "id": "s3-chip2",
+          "type": "text",
+          "text": "MORE WEIGHT.",
+          "x": 90,
+          "y": 1459,
+          "w": 720,
+          "size": 66,
+          "bold": true,
+          "color": "#191916",
+          "from": 5.543,
+          "keys": [
+            {
+              "t": 5.543,
+              "y": 1487
+            },
+            {
+              "t": 6.114,
+              "y": 1459
+            }
+          ]
+        },
+        {
+          "id": "s3-info-line",
+          "type": "underline",
+          "x": 94,
+          "y": 1550,
+          "w": 524,
+          "color": "#E9A820",
+          "lineWidth": 7,
+          "keys": [
+            {
+              "t": 6.114,
+              "progress": 0
+            },
+            {
+              "t": 7.337,
+              "progress": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-shot",
+      "start": 23.042,
+      "end": 33.028,
+      "portrait": {
+        "intent": "Sunrise push-up training scene with alarm, dumbbells and checked calendar; daily-action words build below.",
+        "regions": [
+          {
+            "id": "s4-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s4-heading",
+              "s4-heading-line",
+              "s4-subline",
+              "s4-scene",
+              "s4-prop",
+              "s4-chip1",
+              "s4-chip2",
+              "s4-chip3"
+            ],
+            "region": {
+              "x": 77,
+              "y": 190,
+              "w": 1049,
+              "h": 1485
+            },
+            "intent": "Heading, detailed scene and payoff build stay stacked inside the phone-safe picture area above the caption band, with the complete scene visible at phone size."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s4-heading",
+          "type": "text",
+          "text": "DISCIPLINE EVERY DAY",
+          "x": 90,
+          "y": 205,
+          "w": 780,
+          "size": 96,
+          "bold": true,
+          "keys": [
+            {
+              "t": 0.0,
+              "y": 227
+            },
+            {
+              "t": 0.899,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "s4-heading-line",
+          "type": "underline",
+          "x": 94,
+          "y": 455,
+          "w": 568,
+          "color": "#E2483A",
+          "lineWidth": 8,
+          "keys": [
+            {
+              "t": 0.3,
+              "progress": 0
+            },
+            {
+              "t": 1.598,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s4-subline",
+          "type": "text",
+          "text": "ESPECIALLY ON HARD DAYS",
+          "x": 90,
+          "y": 495,
+          "w": 1030,
+          "size": 40,
+          "bold": true,
+          "color": "#767A74",
+          "from": 0.599,
+          "keys": [
+            {
+              "t": 0.599,
+              "y": 509
+            },
+            {
+              "t": 1.598,
+              "y": 495
+            }
+          ]
+        },
+        {
+          "id": "s4-scene",
+          "type": "image",
+          "path": "assets-v2/scene-discipline-cut.png",
+          "x": 170,
+          "y": 581,
+          "w": 940,
+          "motion": {
+            "role": "actor",
+            "reason": "Training scene holds with sway while the calendar prop settles in beside the action words"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 170,
+              "y": 619,
+              "w": 940,
+              "alpha": 0,
+              "angle": 0.0
+            },
+            {
+              "t": 0.55,
+              "x": 170,
+              "y": 581,
+              "w": 940,
+              "alpha": 1,
+              "angle": 0.0
+            },
+            {
+              "t": 1.7,
+              "x": 180,
+              "y": 575,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 2.85,
+              "x": 160,
+              "y": 587,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 4.0,
+              "x": 180,
+              "y": 575,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 5.15,
+              "x": 160,
+              "y": 587,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 6.3,
+              "x": 180,
+              "y": 575,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 7.45,
+              "x": 160,
+              "y": 587,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 8.6,
+              "x": 180,
+              "y": 575,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 9.75,
+              "x": 160,
+              "y": 587,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 9.926,
+              "x": 170,
+              "y": 581,
+              "w": 940,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s4-prop",
+          "type": "image",
+          "path": "@b1/calendar-crayon.png",
+          "x": 862,
+          "y": 1183,
+          "w": 210,
+          "motion": {
+            "role": "prop",
+            "reason": "Story prop slides in and settles beside the payoff text as its meaning arrives"
+          },
+          "keys": [
+            {
+              "t": 1.598,
+              "x": 898,
+              "y": 1229,
+              "w": 210,
+              "alpha": 0,
+              "angle": -0.14
+            },
+            {
+              "t": 2.996,
+              "x": 862,
+              "y": 1183,
+              "w": 210,
+              "alpha": 1,
+              "angle": 0.05
+            },
+            {
+              "t": 4.194,
+              "x": 856,
+              "y": 1177,
+              "w": 210,
+              "angle": -0.03
+            },
+            {
+              "t": 6.191,
+              "x": 867,
+              "y": 1187,
+              "w": 210,
+              "angle": 0.025
+            },
+            {
+              "t": 8.189,
+              "x": 862,
+              "y": 1183,
+              "w": 210,
+              "angle": 0.0
+            },
+            {
+              "t": 9.786,
+              "x": 862,
+              "y": 1183,
+              "w": 210,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s4-chip1",
+          "type": "text",
+          "text": "WAKE UP.",
+          "x": 90,
+          "y": 1209,
+          "w": 720,
+          "size": 60,
+          "bold": true,
+          "color": "#191916",
+          "from": 3.595,
+          "keys": [
+            {
+              "t": 3.595,
+              "y": 1237
+            },
+            {
+              "t": 4.294,
+              "y": 1209
+            }
+          ]
+        },
+        {
+          "id": "s4-chip2",
+          "type": "text",
+          "text": "TRAIN HARD.",
+          "x": 90,
+          "y": 1314,
+          "w": 720,
+          "size": 60,
+          "bold": true,
+          "color": "#191916",
+          "from": 5.392,
+          "keys": [
+            {
+              "t": 5.392,
+              "y": 1342
+            },
+            {
+              "t": 6.091,
+              "y": 1314
+            }
+          ]
+        },
+        {
+          "id": "s4-chip3",
+          "type": "text",
+          "text": "FINISH.",
+          "x": 90,
+          "y": 1419,
+          "w": 720,
+          "size": 60,
+          "bold": true,
+          "color": "#E2483A",
+          "from": 7.19,
+          "keys": [
+            {
+              "t": 7.19,
+              "y": 1447
+            },
+            {
+              "t": 7.889,
+              "y": 1419
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-shot",
+      "start": 33.028,
+      "end": 42.422,
+      "portrait": {
+        "intent": "Man working at a laptop with books and coin jar gives a thumbs up; skill-to-confidence payoff builds below.",
+        "regions": [
+          {
+            "id": "s5-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s5-heading",
+              "s5-heading-line",
+              "s5-subline",
+              "s5-scene",
+              "s5-prop",
+              "s5-chip1",
+              "s5-chip2"
+            ],
+            "region": {
+              "x": 77,
+              "y": 190,
+              "w": 1049,
+              "h": 1485
+            },
+            "intent": "Heading, detailed scene and payoff build stay stacked inside the phone-safe picture area above the caption band, with the complete scene visible at phone size."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s5-heading",
+          "type": "text",
+          "text": "BECOME COMPETENT",
+          "x": 90,
+          "y": 205,
+          "w": 920,
+          "size": 96,
+          "bold": true,
+          "keys": [
+            {
+              "t": 0.0,
+              "y": 227
+            },
+            {
+              "t": 0.845,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "s5-heading-line",
+          "type": "underline",
+          "x": 94,
+          "y": 455,
+          "w": 618,
+          "color": "#E9A820",
+          "lineWidth": 8,
+          "keys": [
+            {
+              "t": 0.282,
+              "progress": 0
+            },
+            {
+              "t": 1.503,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s5-subline",
+          "type": "text",
+          "text": "EARNED, NEVER FAKED",
+          "x": 90,
+          "y": 495,
+          "w": 1030,
+          "size": 40,
+          "bold": true,
+          "color": "#767A74",
+          "from": 0.564,
+          "keys": [
+            {
+              "t": 0.564,
+              "y": 509
+            },
+            {
+              "t": 1.503,
+              "y": 495
+            }
+          ]
+        },
+        {
+          "id": "s5-scene",
+          "type": "image",
+          "path": "assets-v2/scene-competence-cut.png",
+          "x": 199,
+          "y": 581,
+          "w": 882,
+          "motion": {
+            "role": "actor",
+            "reason": "Competent worker scene sways gently while the bulb prop rises and settles beside the payoff"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 199,
+              "y": 619,
+              "w": 882,
+              "alpha": 0,
+              "angle": 0.0
+            },
+            {
+              "t": 0.55,
+              "x": 199,
+              "y": 581,
+              "w": 882,
+              "alpha": 1,
+              "angle": 0.0
+            },
+            {
+              "t": 1.7,
+              "x": 209,
+              "y": 575,
+              "w": 882,
+              "angle": 0.012
+            },
+            {
+              "t": 2.85,
+              "x": 189,
+              "y": 587,
+              "w": 882,
+              "angle": -0.012
+            },
+            {
+              "t": 4.0,
+              "x": 209,
+              "y": 575,
+              "w": 882,
+              "angle": 0.012
+            },
+            {
+              "t": 5.15,
+              "x": 189,
+              "y": 587,
+              "w": 882,
+              "angle": -0.012
+            },
+            {
+              "t": 6.3,
+              "x": 209,
+              "y": 575,
+              "w": 882,
+              "angle": 0.012
+            },
+            {
+              "t": 7.45,
+              "x": 189,
+              "y": 587,
+              "w": 882,
+              "angle": -0.012
+            },
+            {
+              "t": 8.6,
+              "x": 209,
+              "y": 575,
+              "w": 882,
+              "angle": 0.012
+            },
+            {
+              "t": 9.334,
+              "x": 199,
+              "y": 581,
+              "w": 882,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s5-prop",
+          "type": "image",
+          "path": "@b1/idea-bulb-crayon.png",
+          "x": 862,
+          "y": 1339,
+          "w": 205,
+          "motion": {
+            "role": "prop",
+            "reason": "Story prop slides in and settles beside the payoff text as its meaning arrives"
+          },
+          "keys": [
+            {
+              "t": 1.503,
+              "x": 898,
+              "y": 1385,
+              "w": 205,
+              "alpha": 0,
+              "angle": -0.14
+            },
+            {
+              "t": 2.818,
+              "x": 862,
+              "y": 1339,
+              "w": 205,
+              "alpha": 1,
+              "angle": 0.05
+            },
+            {
+              "t": 3.945,
+              "x": 856,
+              "y": 1333,
+              "w": 205,
+              "angle": -0.03
+            },
+            {
+              "t": 5.824,
+              "x": 867,
+              "y": 1343,
+              "w": 205,
+              "angle": 0.025
+            },
+            {
+              "t": 7.703,
+              "x": 862,
+              "y": 1339,
+              "w": 205,
+              "angle": 0.0
+            },
+            {
+              "t": 9.206,
+              "x": 862,
+              "y": 1339,
+              "w": 205,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s5-chip1",
+          "type": "text",
+          "text": "REAL SKILL.",
+          "x": 90,
+          "y": 1365,
+          "w": 720,
+          "size": 66,
+          "bold": true,
+          "color": "#191916",
+          "from": 3.945,
+          "keys": [
+            {
+              "t": 3.945,
+              "y": 1393
+            },
+            {
+              "t": 4.603,
+              "y": 1365
+            }
+          ]
+        },
+        {
+          "id": "s5-chip2",
+          "type": "text",
+          "text": "REAL CONFIDENCE.",
+          "x": 90,
+          "y": 1479,
+          "w": 720,
+          "size": 66,
+          "bold": true,
+          "color": "#E2483A",
+          "from": 6.388,
+          "keys": [
+            {
+              "t": 6.388,
+              "y": 1507
+            },
+            {
+              "t": 7.045,
+              "y": 1479
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6-shot",
+      "start": 42.422,
+      "end": 50.876,
+      "portrait": {
+        "intent": "Firm stop gesture in the doorway; the big NO payoff stamps in below the scene.",
+        "regions": [
+          {
+            "id": "s6-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s6-heading",
+              "s6-heading-line",
+              "s6-subline",
+              "s6-scene",
+              "s6-chip1",
+              "s6-chip2"
+            ],
+            "region": {
+              "x": 77,
+              "y": 190,
+              "w": 1049,
+              "h": 1485
+            },
+            "intent": "Heading, detailed scene and payoff build stay stacked inside the phone-safe picture area above the caption band, with the complete scene visible at phone size."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s6-heading",
+          "type": "text",
+          "text": "SET STRONG BOUNDARIES",
+          "x": 90,
+          "y": 205,
+          "w": 920,
+          "size": 96,
+          "bold": true,
+          "keys": [
+            {
+              "t": 0.0,
+              "y": 227
+            },
+            {
+              "t": 0.761,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "s6-heading-line",
+          "type": "underline",
+          "x": 94,
+          "y": 455,
+          "w": 667,
+          "color": "#E2483A",
+          "lineWidth": 8,
+          "keys": [
+            {
+              "t": 0.254,
+              "progress": 0
+            },
+            {
+              "t": 1.353,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s6-subline",
+          "type": "text",
+          "text": "NO APOLOGY. NO EXPLANATION.",
+          "x": 90,
+          "y": 495,
+          "w": 1030,
+          "size": 40,
+          "bold": true,
+          "color": "#767A74",
+          "from": 0.507,
+          "keys": [
+            {
+              "t": 0.507,
+              "y": 509
+            },
+            {
+              "t": 1.353,
+              "y": 495
+            }
+          ]
+        },
+        {
+          "id": "s6-scene",
+          "type": "image",
+          "path": "assets-v2/scene-boundaries-cut.png",
+          "x": 170,
+          "y": 581,
+          "w": 940,
+          "motion": {
+            "role": "actor",
+            "reason": "Doorway scene holds firm with a subtle sway as the boundary message lands"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 170,
+              "y": 619,
+              "w": 940,
+              "alpha": 0,
+              "angle": 0.0
+            },
+            {
+              "t": 0.55,
+              "x": 170,
+              "y": 581,
+              "w": 940,
+              "alpha": 1,
+              "angle": 0.0
+            },
+            {
+              "t": 1.7,
+              "x": 180,
+              "y": 575,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 2.85,
+              "x": 160,
+              "y": 587,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 4.0,
+              "x": 180,
+              "y": 575,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 5.15,
+              "x": 160,
+              "y": 587,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 6.3,
+              "x": 180,
+              "y": 575,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 7.45,
+              "x": 160,
+              "y": 587,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 8.394,
+              "x": 170,
+              "y": 581,
+              "w": 940,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s6-chip1",
+          "type": "text",
+          "text": "SAY NO.",
+          "x": 90,
+          "y": 1364,
+          "w": 1030,
+          "size": 118,
+          "bold": true,
+          "color": "#E2483A",
+          "from": 3.804,
+          "keys": [
+            {
+              "t": 3.804,
+              "y": 1392
+            },
+            {
+              "t": 4.396,
+              "y": 1364
+            }
+          ]
+        },
+        {
+          "id": "s6-chip2",
+          "type": "text",
+          "text": "WITHOUT FEAR.",
+          "x": 90,
+          "y": 1553,
+          "w": 1030,
+          "size": 54,
+          "bold": true,
+          "color": "#191916",
+          "from": 6.087,
+          "keys": [
+            {
+              "t": 6.087,
+              "y": 1581
+            },
+            {
+              "t": 6.679,
+              "y": 1553
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7-shot",
+      "start": 50.876,
+      "end": 60.224,
+      "portrait": {
+        "intent": "Confident hallway walk past onlookers; posture, eyes and presence words build below.",
+        "regions": [
+          {
+            "id": "s7-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s7-heading",
+              "s7-heading-line",
+              "s7-subline",
+              "s7-scene",
+              "s7-chip1",
+              "s7-chip2",
+              "s7-chip3"
+            ],
+            "region": {
+              "x": 77,
+              "y": 190,
+              "w": 1049,
+              "h": 1485
+            },
+            "intent": "Heading, detailed scene and payoff build stay stacked inside the phone-safe picture area above the caption band, with the complete scene visible at phone size."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s7-heading",
+          "type": "text",
+          "text": "CARRY YOURSELF LIKE A KING",
+          "x": 90,
+          "y": 205,
+          "w": 980,
+          "size": 88,
+          "bold": true,
+          "keys": [
+            {
+              "t": 0.0,
+              "y": 227
+            },
+            {
+              "t": 0.841,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "s7-heading-line",
+          "type": "underline",
+          "x": 94,
+          "y": 436,
+          "w": 815,
+          "color": "#E9A820",
+          "lineWidth": 8,
+          "keys": [
+            {
+              "t": 0.28,
+              "progress": 0
+            },
+            {
+              "t": 1.496,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s7-subline",
+          "type": "text",
+          "text": "HOW HE CARRIES HIMSELF",
+          "x": 90,
+          "y": 476,
+          "w": 1030,
+          "size": 40,
+          "bold": true,
+          "color": "#767A74",
+          "from": 0.561,
+          "keys": [
+            {
+              "t": 0.561,
+              "y": 490
+            },
+            {
+              "t": 1.496,
+              "y": 476
+            }
+          ]
+        },
+        {
+          "id": "s7-scene",
+          "type": "image",
+          "path": "assets-v2/scene-presence-cut.png",
+          "x": 170,
+          "y": 562,
+          "w": 940,
+          "motion": {
+            "role": "actor",
+            "reason": "Walking figure scene drifts gently with sway under the presence payoff words"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 170,
+              "y": 600,
+              "w": 940,
+              "alpha": 0,
+              "angle": 0.0
+            },
+            {
+              "t": 0.55,
+              "x": 170,
+              "y": 562,
+              "w": 940,
+              "alpha": 1,
+              "angle": 0.0
+            },
+            {
+              "t": 1.7,
+              "x": 180,
+              "y": 556,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 2.85,
+              "x": 160,
+              "y": 568,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 4.0,
+              "x": 180,
+              "y": 556,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 5.15,
+              "x": 160,
+              "y": 568,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 6.3,
+              "x": 180,
+              "y": 556,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 7.45,
+              "x": 160,
+              "y": 568,
+              "w": 940,
+              "angle": -0.012
+            },
+            {
+              "t": 8.6,
+              "x": 180,
+              "y": 556,
+              "w": 940,
+              "angle": 0.012
+            },
+            {
+              "t": 9.288,
+              "x": 170,
+              "y": 562,
+              "w": 940,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s7-chip1",
+          "type": "text",
+          "text": "POSTURE.",
+          "x": 90,
+          "y": 1141,
+          "w": 1030,
+          "size": 60,
+          "bold": true,
+          "color": "#191916",
+          "from": 3.365,
+          "keys": [
+            {
+              "t": 3.365,
+              "y": 1169
+            },
+            {
+              "t": 4.02,
+              "y": 1141
+            }
+          ]
+        },
+        {
+          "id": "s7-chip2",
+          "type": "text",
+          "text": "EYES.",
+          "x": 90,
+          "y": 1246,
+          "w": 1030,
+          "size": 60,
+          "bold": true,
+          "color": "#191916",
+          "from": 5.048,
+          "keys": [
+            {
+              "t": 5.048,
+              "y": 1274
+            },
+            {
+              "t": 5.702,
+              "y": 1246
+            }
+          ]
+        },
+        {
+          "id": "s7-chip3",
+          "type": "text",
+          "text": "PRESENCE.",
+          "x": 90,
+          "y": 1351,
+          "w": 1030,
+          "size": 60,
+          "bold": true,
+          "color": "#E2483A",
+          "from": 6.731,
+          "keys": [
+            {
+              "t": 6.731,
+              "y": 1379
+            },
+            {
+              "t": 7.385,
+              "y": 1351
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8-shot",
+      "start": 60.224,
+      "end": 70.251,
+      "portrait": {
+        "intent": "Closing podium sunrise scene; START TODAY payoff lands with a red underline below.",
+        "regions": [
+          {
+            "id": "s8-main-region",
+            "role": "actor",
+            "layer_ids": [
+              "s8-heading",
+              "s8-heading-line",
+              "s8-subline",
+              "s8-scene",
+              "s8-chip1",
+              "s8-info-line"
+            ],
+            "region": {
+              "x": 77,
+              "y": 190,
+              "w": 1049,
+              "h": 1485
+            },
+            "intent": "Heading, detailed scene and payoff build stay stacked inside the phone-safe picture area above the caption band, with the complete scene visible at phone size."
+          }
+        ]
+      },
+      "layers": [
+        {
+          "id": "s8-heading",
+          "type": "text",
+          "text": "MASTER YOURSELF",
+          "x": 90,
+          "y": 205,
+          "w": 900,
+          "size": 104,
+          "bold": true,
+          "keys": [
+            {
+              "t": 0.0,
+              "y": 227
+            },
+            {
+              "t": 0.902,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "s8-heading-line",
+          "type": "underline",
+          "x": 94,
+          "y": 475,
+          "w": 569,
+          "color": "#E2483A",
+          "lineWidth": 8,
+          "keys": [
+            {
+              "t": 0.301,
+              "progress": 0
+            },
+            {
+              "t": 1.604,
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "id": "s8-subline",
+          "type": "text",
+          "text": "EARN RESPECT. EVERY DAY.",
+          "x": 90,
+          "y": 515,
+          "w": 1030,
+          "size": 40,
+          "bold": true,
+          "color": "#767A74",
+          "from": 0.602,
+          "keys": [
+            {
+              "t": 0.602,
+              "y": 529
+            },
+            {
+              "t": 1.604,
+              "y": 515
+            }
+          ]
+        },
+        {
+          "id": "s8-scene",
+          "type": "image",
+          "path": "assets-v2/scene-closing-cut.png",
+          "x": 221,
+          "y": 601,
+          "w": 838,
+          "motion": {
+            "role": "actor",
+            "reason": "Podium figure holds powerful and still with a slow gentle sway for the closing"
+          },
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 221,
+              "y": 639,
+              "w": 838,
+              "alpha": 0,
+              "angle": 0.0
+            },
+            {
+              "t": 0.55,
+              "x": 221,
+              "y": 601,
+              "w": 838,
+              "alpha": 1,
+              "angle": 0.0
+            },
+            {
+              "t": 1.7,
+              "x": 231,
+              "y": 595,
+              "w": 838,
+              "angle": 0.012
+            },
+            {
+              "t": 2.85,
+              "x": 211,
+              "y": 607,
+              "w": 838,
+              "angle": -0.012
+            },
+            {
+              "t": 4.0,
+              "x": 231,
+              "y": 595,
+              "w": 838,
+              "angle": 0.012
+            },
+            {
+              "t": 5.15,
+              "x": 211,
+              "y": 607,
+              "w": 838,
+              "angle": -0.012
+            },
+            {
+              "t": 6.3,
+              "x": 231,
+              "y": 595,
+              "w": 838,
+              "angle": 0.012
+            },
+            {
+              "t": 7.45,
+              "x": 211,
+              "y": 607,
+              "w": 838,
+              "angle": -0.012
+            },
+            {
+              "t": 8.6,
+              "x": 231,
+              "y": 595,
+              "w": 838,
+              "angle": 0.012
+            },
+            {
+              "t": 9.75,
+              "x": 211,
+              "y": 607,
+              "w": 838,
+              "angle": -0.012
+            },
+            {
+              "t": 9.967,
+              "x": 221,
+              "y": 601,
+              "w": 838,
+              "angle": 0.0
+            }
+          ]
+        },
+        {
+          "id": "s8-chip1",
+          "type": "text",
+          "text": "START TODAY.",
+          "x": 90,
+          "y": 1385,
+          "w": 1030,
+          "size": 92,
+          "bold": true,
+          "color": "#191916",
+          "from": 5.515,
+          "keys": [
+            {
+              "t": 5.515,
+              "y": 1413
+            },
+            {
+              "t": 6.217,
+              "y": 1385
+            }
+          ]
+        },
+        {
+          "id": "s8-info-line",
+          "type": "underline",
+          "x": 94,
+          "y": 1507,
+          "w": 713,
+          "color": "#E2483A",
+          "lineWidth": 7,
+          "keys": [
+            {
+              "t": 6.217,
+              "progress": 0
+            },
+            {
+              "t": 7.721,
+              "progress": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "time": 0.35,
+      "kind": "pop",
+      "gain": 0.025
+    },
+    {
+      "time": 1.854,
+      "kind": "paper",
+      "gain": 0.02
+    },
+    {
+      "time": 2.409,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 3.521,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 4.634,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 6.531,
+      "kind": "pop",
+      "gain": 0.025
+    },
+    {
+      "time": 9.899,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 12.163,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 15.24,
+      "kind": "pop",
+      "gain": 0.025
+    },
+    {
+      "time": 17.336,
+      "kind": "paper",
+      "gain": 0.02
+    },
+    {
+      "time": 18.374,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 20.493,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 23.392,
+      "kind": "pop",
+      "gain": 0.025
+    },
+    {
+      "time": 26.038,
+      "kind": "paper",
+      "gain": 0.02
+    },
+    {
+      "time": 26.697,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 28.494,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 30.292,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 33.378,
+      "kind": "pop",
+      "gain": 0.025
+    },
+    {
+      "time": 35.846,
+      "kind": "paper",
+      "gain": 0.02
+    },
+    {
+      "time": 37.033,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 39.476,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 42.772,
+      "kind": "pop",
+      "gain": 0.025
+    },
+    {
+      "time": 46.286,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 48.569,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 51.226,
+      "kind": "pop",
+      "gain": 0.025
+    },
+    {
+      "time": 54.301,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 55.984,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 57.667,
+      "kind": "tap",
+      "gain": 0.022
+    },
+    {
+      "time": 60.574,
+      "kind": "pop",
+      "gain": 0.025
+    },
+    {
+      "time": 65.799,
+      "kind": "chime",
+      "gain": 0.022
+    }
+  ],
+  "ambience": [
+    {
+      "path": "../../.agents/skills/directing-stickman-videos/assets/b-audio-library/audio/music/bgm-decisions.mp3",
+      "start": 0,
+      "end": 70.251,
+      "gain": 0.06
+    }
+  ],
+  "reference_review": {
+    "author_id": "arena-agent",
+    "capability": {
+      "mode": "limited",
+      "environment": "Arena sandbox; Node 22; ffmpeg via imageio-ffmpeg (.tools/bin); ffprobe shim (.tools/bin/ffprobe); TTS via Arena voice-00",
+      "limitations": [
+        {
+          "capability": "Real ffprobe binary for frame-accurate media probing",
+          "observed": "Sandbox has no ffprobe and GitHub release downloads are blocked; a shim in .tools/bin/ffprobe parses ffmpeg -i output, exact WAV frame counts and decoded video frame counts",
+          "impact": "Durations and frame counts are verified through the shim, which may differ in edge cases from a real ffprobe build"
+        },
+        {
+          "capability": "Hand-authored Ryan V4 layered artwork at sample quality",
+          "observed": "v2 scenes are AI-generated detailed stickman scene illustrations in the Ryan style (office/desk/doorway/hallway environments with props and exaggerated expressions), cut out by connected-background removal; they are not the original artist's layered artwork",
+          "impact": "Candidate is a disclosed limited best effort targeting the Ryan V4 effect through story-specific scenes, bold reference typography and sequential builds; it is not sample-equivalent until independent review says so"
+        },
+        {
+          "capability": "Independent human sample-effect review before full production",
+          "observed": "Author agent inspected extracted frames and audio levels; no independent reviewer has watched the v2 preview yet in this sandbox",
+          "impact": "Preview approval and full render wait for the user's own review of the v2 preview.mp4; equivalence stays not_sample_equivalent until then"
+        }
+      ]
+    }
+  }
+}

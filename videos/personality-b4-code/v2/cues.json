@@ -1,0 +1,5 @@
+[
+  {"time":0,"file":"rain.ogg","reason":"quiet rain in visible window; ambience, not a foreground event","gain":0.09},
+  {"time":0.90,"file":"soft-impact.ogg","reason":"subjective pressure accent as the angry figure leans in","gain":0.12},
+  {"time":8.92,"file":"swift.wav","reason":"raised hand moves into frame","gain":0.13}
+]

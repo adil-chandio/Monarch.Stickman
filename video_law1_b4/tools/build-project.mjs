@@ -70,15 +70,28 @@ for (const l of hook.shot.layers) if (l.type === 'image') l.path = path.relative
 // from BOTH ends. A plain 0->1 fade leaves MID fully resolved, so every entering layer is
 // re-keyed to 0 -> 0.4 at 60% of the entry window -> 1 just after the mid sample. Several
 // entering layers are staggered so the mid frame is genuinely half-formed.
-function stage(keys, t0, midLocal, slot = 0, slots = 1, holdLocal = 2.95) {
+// A layer that is still an empty patch at the AFTER sample leaves the composition
+// unchanged between MID and AFTER, so the gate reads a hard switch instead of an
+// animation; a layer fully formed BEFORE the mid sample reads the same way in
+// reverse. Formation must therefore land strictly between MID and AFTER. The
+// authored stagger only sets where inside that window the layer settles, so short
+// shots (where the phases are ~0.1 s apart) still animate instead of popping.
+function stage(keys, t0, midLocal, slot = 0, slots = 1, holdLocal = 2.95, afterLocal = Infinity, beforeLocal = 0) {
   if (!Array.isArray(keys) || !keys.length) return keys;
-  const window = Math.max(0.5, midLocal - t0);
+  const floor = midLocal + Math.min(0.05, (afterLocal - midLocal) * 0.25);
+  const ceiling = Math.min(holdLocal - 0.05, afterLocal - Math.min(0.06, (afterLocal - midLocal) * 0.2));
   const stagger = slots > 1 ? (1.28 + 0.5 * (slot / (slots - 1))) : 1.28;
-  const formAt = Math.min(holdLocal - 0.2, t0 + window * stagger);
+  const window = Math.max(0.24, midLocal - t0);
+  const formAt = Math.max(floor, Math.min(ceiling, t0 + window * stagger));
   const tHalf = t0 + (formAt - t0) * 0.55;
   const tail = keys.filter(k => k.t > formAt).map(k => ({...k, alpha: k.alpha ?? 1}));
-  const base = {...(keys.find(k => k.t === t0) || {}), t: t0, alpha: 0};
-  return [base, {t: round(tHalf), alpha: 0.4}, {t: round(formAt), alpha: 1}, ...tail];
+  // The entry has to still be moving at the BEFORE sample, or `change` (before vs
+  // after) sees only the post-entry tail. Start from the shot head so the fade
+  // spans before -> mid.
+  const startAt = Math.min(t0, beforeLocal);
+  const base = {...(keys.find(k => k.t === t0) || {}), t: startAt, alpha: 0};
+  return [base, {t: round(startAt + (tHalf - startAt) * 0.55), alpha: 0.25},
+    {t: round(tHalf), alpha: 0.4}, {t: round(formAt), alpha: 1}, ...tail];
 }
 
 // ---------- body shots ----------
@@ -87,18 +100,21 @@ for (const s of shots.slice(1)) {
   const entersAlpha = l => Array.isArray(l.keys) && l.keys.length > 1 &&
     (l.keys[0].alpha ?? 1) < 0.5 && (l.keys.at(-1).alpha ?? 1) > 0.9;
   const entering = s.layers.map((l, i) => (entersAlpha(l) ? i : -1)).filter(i => i >= 0);
+  const beforeLocal = s.motion?.times?.before ?? s.start;
   const midLocal = s.motion?.times?.mid ?? s.end;
+  const afterLocal = s.motion?.times?.after ?? s.end;
   const holdLocal = s.motion?.times?.hold ?? s.end;
 
-  const layers = s.layers.map((l, li) => {
-    if (l.plate) {
-      return {id: l.id, type: 'image', path: path.relative(OUTDIR, platePath(l.plate)),
-        x: 0, y: 0, w: PLANE_W, h: PLANE_H};
-    }
+  // the shot's own plate is the background: it is declared at shot level, not as a layer
+  const layers = [
+    {id: 'bg', type: 'image', path: path.relative(OUTDIR, platePath(s.plate)),
+      x: 0, y: 0, w: PLANE_W, h: PLANE_H},
+    ...s.layers.map((l, li) => {
     const {w: iw, h: ih} = pngSize(l.path);
     const bh = l.h, bw = round(bh * iw / ih);
     const cx = l.cx ?? PLANE_W / 2;
-    const cy = l.feet !== undefined ? (l.feet - bh / 2) : l.cy;
+    const byFeet = l.feet !== undefined;
+    const cy = byFeet ? (l.feet - bh / 2) : l.cy;
     const layer = {id: l.id, type: 'image', path: path.relative(OUTDIR, abs(l.path)),
       x: round(cx - bw / 2), y: round(cy - bh / 2), w: bw, h: round(bh)};
     if (l.from) layer.from = round(l.from);
@@ -108,14 +124,34 @@ for (const s of shots.slice(1)) {
       // spec times are shot-relative (like project key times); clamp into [0, span]
       const span = s.end - s.start;
       const clamp = t => round(Math.min(span - 0.02, Math.max(0, t)));
-      const local = l.keys.map(k => ({...k, t: clamp(k.t)}));
+      // Authored key positions are ANCHORS, same vocabulary as the layer itself:
+      // x = horizontal centre, y = feet line. The renderer moves a layer to the
+      // top-left origin, so convert here or keyframe drift throws figures off-frame.
+      const local = l.keys.map(k => {
+        const o = {...k, t: clamp(k.t)};
+        if (o.x !== undefined) o.x = round(o.x - bw / 2);
+        // A keyed y uses the same anchor as the layer: a feet-staged figure keys
+        // its feet line, a cy-staged one keys its centre.
+        if (o.y !== undefined) o.y = round(byFeet ? o.y - bh : o.y - bh / 2);
+        return o;
+      });
+      // keyState only interpolates a property that the FIRST key also carries;
+      // a property present solely on later keys freezes at its last value, so the
+      // whole action is invisible. Seed every animated property on the base key.
+      const baseKey = local[0];
+      for (const k of local.slice(1)) for (const prop of Object.keys(k)) {
+        if (prop === 't' || prop in baseKey) continue;
+        baseKey[prop] = layer[prop] ?? (prop === 'alpha' ? 1 : prop === 'angle' ? 0
+          : prop === 'scaleX' || prop === 'scaleY' ? 1 : undefined);
+        if (baseKey[prop] === undefined) delete baseKey[prop];
+      }
       const staged = entersAlpha(l)
-        ? stage(local, 0.06, midLocal - s.start, slot, entering.length, holdLocal - s.start)
+        ? stage(local, 0.06, midLocal - s.start, slot, entering.length, holdLocal - s.start, afterLocal - s.start, beforeLocal - s.start)
         : local;
       layer.keys = staged.map(k => ({...k, t: clamp(k.t)}));
     }
     return layer;
-  });
+  })];
   built.push({start: round(s.start), end: round(s.end), layers});
 }
 
@@ -150,6 +186,7 @@ built.forEach((s, i) => {
   // Hand-authored regions kept drifting out of sync with the real layer geometry.
   let region;
   if (i === 0) region = {...mm.region};
+  else if (mm.region) region = {...mm.region};   // authored region wins when supplied
   else {
     const ls = built[i].layers.filter(l => mm.layer_ids.includes(l.id));
     if (!ls.length) region = {x: 0, y: 0, w: PLANE_W, h: PLANE_H};
@@ -160,9 +197,10 @@ built.forEach((s, i) => {
       const y1 = Math.max(...ls.map(l => l.y + l.h));
       const pad = 8;
       const x = Math.max(0, Math.floor(x0 - pad)), y = Math.max(0, Math.floor(y0 - pad));
+      // clamp the far edge to the plane WITHOUT shrinking away from the subject
       region = {x, y,
-        w: Math.min(PLANE_W - x, Math.ceil(x1 - x0 + pad * 2)),
-        h: Math.min(PLANE_H - y, Math.ceil(y1 - y0 + pad * 2))};
+        w: Math.max(24, Math.min(PLANE_W - x, Math.ceil(x1 - x0 + pad * 2))),
+        h: Math.max(24, Math.min(PLANE_H - y, Math.ceil(y1 - y0 + pad * 2)))};
     }
   }
 

@@ -26,11 +26,15 @@ const isBgAt = (x, y) => {
 const inkCol = new Int32Array(W);
 for (let x = 0; x < W; x++) for (let y = 0; y < H; y += 2) if (!isBgAt(x, y)) inkCol[x]++;
 
+// Cut at the NOMINAL cell lines, optionally nudged a little toward the emptiest column.
+// Searching far from nominal is wrong: it walks the seam into a neighbouring pose's raised
+// arm and silently amputates it (that is how hero-present lost both hands).
 const bounds = [0];
+const search = Math.min(18, Math.round(W / cols * 0.06));
 for (let c = 1; c < cols; c++) {
   const nominal = Math.round(W * c / cols);
-  let bestX = nominal, bestInk = Infinity;
-  for (let dx = -Math.round(W / cols * 0.22); dx <= Math.round(W / cols * 0.22); dx++) {
+  let bestX = nominal, bestInk = inkCol[nominal] ?? Infinity;
+  for (let dx = -search; dx <= search; dx++) {
     const x = nominal + dx;
     if (x <= 4 || x >= W - 4) continue;
     if (inkCol[x] < bestInk) { bestInk = inkCol[x]; bestX = x; }
@@ -64,6 +68,38 @@ for (let r = 0; r < rows; r++) {
     if (w < 8 || h < 8) continue;
     const cell = createCanvas(w, h);
     cell.getContext('2d').drawImage(keyed, x0, y0, w, h, 0, 0, w, h);
+    // drop neighbour fragments that spilled over the cell line: keep only the largest
+    // connected ink cluster, which is always the pose itself
+    {
+      const cd0 = cell.getContext('2d').getImageData(0, 0, w, h).data;
+      const seenC = new Uint8Array(w * h), comps = [];
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const p0 = y * w + x;
+        if (seenC[p0] || cd0[p0 * 4 + 3] <= 40) continue;
+        const st = [p0]; seenC[p0] = 1; const px = [];
+        while (st.length) {
+          const c0 = st.pop(); px.push(c0);
+          const cx0 = c0 % w, cy0 = (c0 - cx0) / w;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nx = cx0 + dx, ny = cy0 + dy;
+            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+            const nk = ny * w + nx;
+            if (!seenC[nk] && cd0[nk * 4 + 3] > 40) { seenC[nk] = 1; st.push(nk); }
+          }
+        }
+        comps.push(px);
+      }
+      // props are multi-stroke by nature (a firework is dozens of separate sparks), so only
+      // characters get the largest-cluster cleanup; for props keep every fragment
+      if (comps.length > 1 && !process.env.KEEP_ALL) {
+        comps.sort((a, b) => b.length - a.length);
+        const keep = new Set(comps[0]);
+        for (let p0 = 0; p0 < w * h; p0++) if (!keep.has(p0)) cd0[p0 * 4 + 3] = 0;
+        const fixed = cell.getContext('2d').createImageData(w, h);
+        fixed.data.set(cd0);
+        cell.getContext('2d').putImageData(fixed, 0, 0);
+      }
+    }
     const cd = cell.getContext('2d').getImageData(0, 0, w, h).data;
     let tx0 = w, ty0 = h, tx1 = -1, ty1 = -1;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)

@@ -306,17 +306,30 @@
       "end": 5.5,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-warning-wall.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-stand.png",
-          "x": 427.773,
+          "x": 419.58,
           "y": 216,
-          "w": 84.454,
+          "w": 100.84,
           "h": 250,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.443,
+              "alpha": 0.25
             },
             {
               "t": 0.757,
@@ -343,6 +356,10 @@
               "alpha": 0
             },
             {
+              "t": 0.593,
+              "alpha": 0.25
+            },
+            {
               "t": 1.029,
               "alpha": 0.4
             },
@@ -363,17 +380,30 @@
       "end": 8.2,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-law-book.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-step.png",
-          "x": 396.347,
+          "x": 410.026,
           "y": 216,
-          "w": 147.306,
+          "w": 119.949,
           "h": 250,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.327,
+              "alpha": 0.25
             },
             {
               "t": 0.546,
@@ -386,7 +416,7 @@
             {
               "t": 1.9,
               "alpha": 1,
-              "x": 486
+              "x": 426.026
             }
           ]
         }
@@ -397,17 +427,30 @@
       "end": 10.9,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-law-page.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-present.png",
-          "x": 597.638,
-          "y": 198,
-          "w": 84.725,
+          "x": 576.902,
+          "y": 166,
+          "w": 126.196,
           "h": 268,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.405,
+              "alpha": 0.25
             },
             {
               "t": 0.687,
@@ -420,7 +463,7 @@
             {
               "t": 2.2,
               "alpha": 1,
-              "y": 292
+              "y": 158
             }
           ]
         }
@@ -431,17 +474,30 @@
       "end": 13.1,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "king",
           "type": "image",
           "path": "../art/poses/king-seated.png",
-          "x": 853.62,
+          "x": 842.743,
           "y": 191,
-          "w": 92.761,
+          "w": 114.515,
           "h": 275,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.316,
+              "alpha": 0.25
             },
             {
               "t": 0.525,
@@ -460,22 +516,32 @@
       "end": 14.06,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "king",
           "type": "image",
           "path": "../art/poses/king-seated.png",
-          "x": 853.62,
+          "x": 842.743,
           "y": 191,
-          "w": 92.761,
+          "w": 114.515,
           "h": 275,
           "keys": [
             {
               "t": 0.02,
-              "alpha": 1
+              "alpha": 1,
+              "y": 191
             },
             {
               "t": 0.9,
               "alpha": 1,
-              "y": 457
+              "y": 182
             }
           ]
         },
@@ -483,9 +549,9 @@
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-offer.png",
-          "x": 368.251,
+          "x": 370.824,
           "y": 216,
-          "w": 123.499,
+          "w": 118.353,
           "h": 250,
           "from": 0.05,
           "keys": [
@@ -494,11 +560,19 @@
               "alpha": 0
             },
             {
-              "t": 0.412,
+              "t": 0.161,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.243,
               "alpha": 0.4
             },
             {
-              "t": 0.7,
+              "t": 0.393,
+              "alpha": 1
+            },
+            {
+              "t": 0.46,
               "alpha": 1
             }
           ]
@@ -510,17 +584,30 @@
       "end": 16.8,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-palace-dusk.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-present.png",
-          "x": 502.03,
-          "y": 0,
-          "w": 135.94,
-          "h": 430,
+          "x": 522.304,
+          "y": 140,
+          "w": 155.391,
+          "h": 330,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.405,
+              "alpha": 0.25
             },
             {
               "t": 0.687,
@@ -533,7 +620,7 @@
             {
               "t": 2.3,
               "alpha": 1,
-              "y": 424
+              "y": 132
             }
           ]
         }
@@ -544,17 +631,30 @@
       "end": 19.4,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-offer.png",
-          "x": 368.251,
+          "x": 370.824,
           "y": 216,
-          "w": 123.499,
+          "w": 118.353,
           "h": 250,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.405,
+              "alpha": 0.25
             },
             {
               "t": 0.687,
@@ -567,7 +667,7 @@
             {
               "t": 1.9,
               "alpha": 1,
-              "x": 445
+              "x": 385.824
             }
           ]
         },
@@ -586,11 +686,15 @@
               "alpha": 0
             },
             {
-              "t": 0.931,
+              "t": 0.508,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.874,
               "alpha": 0.4
             },
             {
-              "t": 1.644,
+              "t": 1.54,
               "alpha": 1
             }
           ]
@@ -602,6 +706,15 @@
       "end": 21.29,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "guest-a",
           "type": "image",
           "path": "../art/poses/courtier-whisper.png",
@@ -612,12 +725,13 @@
           "keys": [
             {
               "t": 0.05,
-              "alpha": 1
+              "alpha": 1,
+              "x": 499.511
             },
             {
               "t": 1.4,
               "alpha": 1,
-              "x": 575
+              "x": 514.511
             }
           ]
         },
@@ -634,6 +748,10 @@
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.327,
+              "alpha": 0.25
             },
             {
               "t": 0.546,
@@ -656,17 +774,30 @@
       "end": 23.8,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-palace-dusk.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-present.png",
-          "x": 419.967,
+          "x": 405.266,
           "y": 276,
-          "w": 60.067,
+          "w": 89.468,
           "h": 190,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.424,
+              "alpha": 0.25
             },
             {
               "t": 0.722,
@@ -679,7 +810,7 @@
             {
               "t": 2.2,
               "alpha": 1,
-              "y": 424
+              "y": 234
             }
           ]
         },
@@ -696,6 +827,10 @@
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.495,
+              "alpha": 0.25
             },
             {
               "t": 0.851,
@@ -722,11 +857,15 @@
               "alpha": 0
             },
             {
-              "t": 0.98,
+              "t": 0.538,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.929,
               "alpha": 0.4
             },
             {
-              "t": 1.733,
+              "t": 1.64,
               "alpha": 1
             },
             {
@@ -742,6 +881,15 @@
       "end": 26.35,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-garden-party.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "guest-a",
           "type": "image",
           "path": "../art/poses/courtier-whisper.png",
@@ -752,12 +900,13 @@
           "keys": [
             {
               "t": 0.05,
-              "alpha": 1
+              "alpha": 1,
+              "x": 439.511
             },
             {
               "t": 1.5,
               "alpha": 1,
-              "x": 515
+              "x": 454.511
             }
           ]
         },
@@ -774,6 +923,10 @@
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.405,
+              "alpha": 0.25
             },
             {
               "t": 0.687,
@@ -800,12 +953,20 @@
               "alpha": 0
             },
             {
-              "t": 0.931,
+              "t": 0.477,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.819,
               "alpha": 0.4
             },
             {
-              "t": 1.644,
+              "t": 1.44,
               "alpha": 1
+            },
+            {
+              "t": 1.45,
+              "alpha": 0
             },
             {
               "t": 2.05,
@@ -820,17 +981,30 @@
       "end": 28.95,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "king",
           "type": "image",
           "path": "../art/poses/king-smile.png",
-          "x": 807.966,
+          "x": 809.238,
           "y": 191,
-          "w": 144.068,
+          "w": 141.525,
           "h": 275,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.366,
+              "alpha": 0.25
             },
             {
               "t": 0.616,
@@ -849,22 +1023,34 @@
       "end": 31.4,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-court-medallion.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "king",
           "type": "image",
           "path": "../art/poses/king-smile.png",
-          "x": 564.037,
+          "x": 565.378,
           "y": 176,
-          "w": 151.926,
+          "w": 149.245,
           "h": 290,
           "keys": [
             {
               "t": 0.05,
-              "alpha": 1
+              "alpha": 1,
+              "y": 176,
+              "angle": 0
             },
             {
               "t": 1.6,
               "alpha": 1,
-              "y": 452
+              "y": 162,
+              "angle": -0.085
             }
           ]
         },
@@ -872,15 +1058,19 @@
           "id": "prop-medal",
           "type": "image",
           "path": "../art/props/medal.png",
-          "x": 922.278,
-          "y": 243.5,
-          "w": 55.444,
-          "h": 87,
+          "x": 912.4,
+          "y": 228,
+          "w": 75.2,
+          "h": 118,
           "from": 0.6,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.347,
+              "alpha": 0.25
             },
             {
               "t": 0.581,
@@ -892,7 +1082,10 @@
             },
             {
               "t": 1.3,
-              "alpha": 1
+              "alpha": 1,
+              "x": 864.4,
+              "y": 209,
+              "angle": -0.66
             }
           ]
         }
@@ -903,12 +1096,21 @@
       "end": 32.02,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-court-medallion.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "king",
           "type": "image",
           "path": "../art/poses/king-press.png",
-          "x": 805.817,
+          "x": 813.757,
           "y": 191,
-          "w": 148.366,
+          "w": 132.485,
           "h": 275,
           "keys": [
             {
@@ -916,11 +1118,15 @@
               "alpha": 0
             },
             {
-              "t": 0.203,
+              "t": 0.134,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.194,
               "alpha": 0.4
             },
             {
-              "t": 0.32,
+              "t": 0.304,
               "alpha": 1
             }
           ]
@@ -932,17 +1138,30 @@
       "end": 34.6,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-night-corridor.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-step.png",
-          "x": 426.347,
+          "x": 440.026,
           "y": 216,
-          "w": 147.306,
+          "w": 119.949,
           "h": 250,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.405,
+              "alpha": 0.25
             },
             {
               "t": 0.687,
@@ -955,7 +1174,7 @@
             {
               "t": 2,
               "alpha": 1,
-              "x": 516
+              "x": 456.026
             }
           ]
         },
@@ -974,11 +1193,15 @@
               "alpha": 0
             },
             {
-              "t": 0.931,
+              "t": 0.523,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.901,
               "alpha": 0.4
             },
             {
-              "t": 1.644,
+              "t": 1.59,
               "alpha": 1
             }
           ]
@@ -990,17 +1213,30 @@
       "end": 36.7,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-cell.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/prisoner-kneel.png",
-          "x": 525.885,
+          "x": 519.46,
           "y": 241,
-          "w": 148.23,
+          "w": 161.08,
           "h": 225,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.327,
+              "alpha": 0.25
             },
             {
               "t": 0.546,
@@ -1019,12 +1255,21 @@
       "end": 37.68,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-cell.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/prisoner-kneel.png",
-          "x": 525.885,
+          "x": 519.46,
           "y": 241,
-          "w": 148.23,
+          "w": 161.08,
           "h": 225,
           "keys": [
             {
@@ -1052,11 +1297,19 @@
               "alpha": 0
             },
             {
-              "t": 0.401,
+              "t": 0.161,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.243,
               "alpha": 0.4
             },
             {
-              "t": 0.68,
+              "t": 0.393,
+              "alpha": 1
+            },
+            {
+              "t": 0.6,
               "alpha": 1
             },
             {
@@ -1072,17 +1325,30 @@
       "end": 40.6,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-business-chart.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-offer.png",
-          "x": 388.251,
+          "x": 390.824,
           "y": 216,
-          "w": 123.499,
+          "w": 118.353,
           "h": 250,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.405,
+              "alpha": 0.25
             },
             {
               "t": 0.687,
@@ -1098,9 +1364,9 @@
           "id": "king",
           "type": "image",
           "path": "../art/poses/king-stand.png",
-          "x": 824.906,
+          "x": 826.778,
           "y": 191,
-          "w": 150.189,
+          "w": 146.445,
           "h": 275,
           "from": 0.65,
           "keys": [
@@ -1109,11 +1375,15 @@
               "alpha": 0
             },
             {
-              "t": 0.931,
+              "t": 0.508,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.874,
               "alpha": 0.4
             },
             {
-              "t": 1.644,
+              "t": 1.54,
               "alpha": 1
             }
           ]
@@ -1125,22 +1395,32 @@
       "end": 43.2,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-gallery-records.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-present.png",
-          "x": 760.483,
+          "x": 741.14,
           "y": 216,
-          "w": 79.035,
+          "w": 117.72,
           "h": 250,
           "keys": [
             {
               "t": 0.05,
-              "alpha": 1
+              "alpha": 1,
+              "y": 216
             },
             {
               "t": 1.9,
               "alpha": 1,
-              "y": 464
+              "y": 214
             }
           ]
         },
@@ -1148,15 +1428,19 @@
           "id": "king",
           "type": "image",
           "path": "../art/poses/king-stand.png",
-          "x": 394.906,
+          "x": 396.778,
           "y": 191,
-          "w": 150.189,
+          "w": 146.445,
           "h": 275,
           "from": 0.2,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.347,
+              "alpha": 0.25
             },
             {
               "t": 0.581,
@@ -1175,17 +1459,30 @@
       "end": 45.53,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "king",
           "type": "image",
           "path": "../art/poses/king-seated.png",
-          "x": 653.62,
+          "x": 642.743,
           "y": 191,
-          "w": 92.761,
+          "w": 114.515,
           "h": 275,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.347,
+              "alpha": 0.25
             },
             {
               "t": 0.581,
@@ -1212,11 +1509,15 @@
               "alpha": 0
             },
             {
-              "t": 0.784,
+              "t": 0.447,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.764,
               "alpha": 0.4
             },
             {
-              "t": 1.377,
+              "t": 1.34,
               "alpha": 1
             },
             {
@@ -1232,17 +1533,30 @@
       "end": 48.2,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-offer.png",
-          "x": 498.251,
+          "x": 500.824,
           "y": 216,
-          "w": 123.499,
+          "w": 118.353,
           "h": 250,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.385,
+              "alpha": 0.25
             },
             {
               "t": 0.651,
@@ -1255,7 +1569,7 @@
             {
               "t": 2,
               "alpha": 1,
-              "x": 575
+              "x": 515.823
             }
           ]
         }
@@ -1266,17 +1580,30 @@
       "end": 50.6,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-step.png",
-          "x": 426.347,
+          "x": 440.026,
           "y": 216,
-          "w": 147.306,
+          "w": 119.949,
           "h": 250,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.405,
+              "alpha": 0.25
             },
             {
               "t": 0.687,
@@ -1289,7 +1616,7 @@
             {
               "t": 1.9,
               "alpha": 1,
-              "x": 515
+              "x": 455.026
             }
           ]
         },
@@ -1308,11 +1635,19 @@
               "alpha": 0
             },
             {
-              "t": 0.931,
+              "t": 0.493,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.846,
               "alpha": 0.4
             },
             {
-              "t": 1.644,
+              "t": 1.49,
+              "alpha": 1
+            },
+            {
+              "t": 1.5,
               "alpha": 1
             }
           ]
@@ -1324,22 +1659,34 @@
       "end": 52.1,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-throne-side.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "king",
           "type": "image",
           "path": "../art/poses/king-seated.png",
-          "x": 833.62,
+          "x": 822.743,
           "y": 191,
-          "w": 92.761,
+          "w": 114.515,
           "h": 275,
           "keys": [
             {
               "t": 0.05,
-              "alpha": 1
+              "alpha": 1,
+              "y": 191,
+              "angle": 0
             },
             {
               "t": 1.2,
               "alpha": 1,
-              "y": 456
+              "y": 181,
+              "angle": -0.1
             }
           ]
         }
@@ -1349,6 +1696,15 @@
       "start": 52.1,
       "end": 54.8,
       "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-garden-party.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
         {
           "id": "guest-a",
           "type": "image",
@@ -1360,12 +1716,13 @@
           "keys": [
             {
               "t": 0.05,
-              "alpha": 1
+              "alpha": 1,
+              "x": 559.511
             },
             {
               "t": 1.7,
               "alpha": 1,
-              "x": 635
+              "x": 574.511
             }
           ]
         },
@@ -1382,6 +1739,10 @@
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.327,
+              "alpha": 0.25
             },
             {
               "t": 0.546,
@@ -1404,17 +1765,30 @@
       "end": 57.29,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-night-corridor.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/prisoner-kneel.png",
-          "x": 715.885,
+          "x": 709.46,
           "y": 241,
-          "w": 148.23,
+          "w": 161.08,
           "h": 225,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.385,
+              "alpha": 0.25
             },
             {
               "t": 0.651,
@@ -1433,17 +1807,30 @@
       "end": 59.4,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-salon.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-step.png",
-          "x": 486.347,
+          "x": 500.026,
           "y": 216,
-          "w": 147.306,
+          "w": 119.949,
           "h": 250,
           "keys": [
             {
               "t": 0.06,
               "alpha": 0
+            },
+            {
+              "t": 0.366,
+              "alpha": 0.25
             },
             {
               "t": 0.616,
@@ -1470,17 +1857,21 @@
               "alpha": 0
             },
             {
-              "t": 0.833,
+              "t": 0.447,
+              "alpha": 0.25
+            },
+            {
+              "t": 0.764,
               "alpha": 0.4
             },
             {
-              "t": 1.466,
+              "t": 1.34,
               "alpha": 1
             },
             {
               "t": 1.58,
               "alpha": 1,
-              "y": 287
+              "y": 243.5
             }
           ]
         }
@@ -1491,22 +1882,32 @@
       "end": 61.04,
       "layers": [
         {
+          "id": "bg",
+          "type": "image",
+          "path": "../art/graded/p-night-corridor.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
           "id": "hero",
           "type": "image",
           "path": "../art/poses/hero-stand.png",
-          "x": 597.773,
+          "x": 589.58,
           "y": 216,
-          "w": 84.454,
+          "w": 100.84,
           "h": 250,
           "keys": [
             {
               "t": 0.05,
-              "alpha": 1
+              "alpha": 1,
+              "y": 216
             },
             {
               "t": 1.6,
               "alpha": 1,
-              "y": 464
+              "y": 214
             }
           ]
         },
@@ -1525,6 +1926,10 @@
               "alpha": 0
             },
             {
+              "t": 0.308,
+              "alpha": 0.25
+            },
+            {
               "t": 0.511,
               "alpha": 0.4
             },
@@ -1535,7 +1940,7 @@
             {
               "t": 1.05,
               "alpha": 1,
-              "y": 277
+              "y": 227
             }
           ]
         }
@@ -1594,9 +1999,9 @@
           "prop-warn"
         ],
         "region": {
-          "x": 419,
+          "x": 411,
           "y": 147,
-          "w": 322,
+          "w": 330,
           "h": 327
         },
         "times": {
@@ -1617,9 +2022,9 @@
           "hero"
         ],
         "region": {
-          "x": 388,
+          "x": 402,
           "y": 208,
-          "w": 164,
+          "w": 136,
           "h": 266
         },
         "times": {
@@ -1640,9 +2045,9 @@
           "hero"
         ],
         "region": {
-          "x": 589,
-          "y": 190,
-          "w": 101,
+          "x": 568,
+          "y": 158,
+          "w": 143,
           "h": 284
         },
         "times": {
@@ -1663,9 +2068,9 @@
           "king"
         ],
         "region": {
-          "x": 845,
+          "x": 834,
           "y": 183,
-          "w": 109,
+          "w": 131,
           "h": 291
         },
         "times": {
@@ -1686,9 +2091,9 @@
           "hero"
         ],
         "region": {
-          "x": 360,
+          "x": 362,
           "y": 208,
-          "w": 140,
+          "w": 135,
           "h": 266
         },
         "times": {
@@ -1702,17 +2107,17 @@
       {
         "shot": 6,
         "kind": "local_action",
-        "intent": "Fouquet steps in front of his half-built château and throws both arms up to present it.",
-        "before": "The scaffolded château with nobody in front of it.",
-        "after": "Fouquet fills the lower frame, arms wide, presenting the rising château.",
+        "intent": "Fouquet stands before his palace and throws both arms up to present it to the world.",
+        "before": "The palace across its gardens with nobody in front of it.",
+        "after": "Fouquet fills the frame, arms wide, presenting the finished palace.",
         "layer_ids": [
           "hero"
         ],
         "region": {
-          "x": 494,
-          "y": 0,
-          "w": 152,
-          "h": 446
+          "x": 470,
+          "y": 120,
+          "w": 300,
+          "h": 360
         },
         "times": {
           "before": 14.31,
@@ -1733,9 +2138,9 @@
           "guest-a"
         ],
         "region": {
-          "x": 360,
+          "x": 362,
           "y": 208,
-          "w": 509,
+          "w": 506,
           "h": 266
         },
         "times": {
@@ -1782,9 +2187,9 @@
           "guest-b"
         ],
         "region": {
-          "x": 411,
+          "x": 397,
           "y": 268,
-          "w": 523,
+          "w": 537,
           "h": 206
         },
         "times": {
@@ -1830,9 +2235,9 @@
           "king"
         ],
         "region": {
-          "x": 799,
+          "x": 801,
           "y": 183,
-          "w": 161,
+          "w": 158,
           "h": 291
         },
         "times": {
@@ -1854,9 +2259,9 @@
           "prop-medal"
         ],
         "region": {
-          "x": 556,
+          "x": 557,
           "y": 168,
-          "w": 430,
+          "w": 439,
           "h": 306
         },
         "times": {
@@ -1877,9 +2282,9 @@
           "king"
         ],
         "region": {
-          "x": 797,
+          "x": 805,
           "y": 183,
-          "w": 165,
+          "w": 149,
           "h": 291
         },
         "times": {
@@ -1901,9 +2306,9 @@
           "guard"
         ],
         "region": {
-          "x": 418,
+          "x": 432,
           "y": 173,
-          "w": 647,
+          "w": 633,
           "h": 301
         },
         "times": {
@@ -1924,9 +2329,9 @@
           "hero"
         ],
         "region": {
-          "x": 517,
+          "x": 511,
           "y": 233,
-          "w": 165,
+          "w": 178,
           "h": 241
         },
         "times": {
@@ -1971,9 +2376,9 @@
           "king"
         ],
         "region": {
-          "x": 380,
+          "x": 382,
           "y": 183,
-          "w": 603,
+          "w": 599,
           "h": 291
         },
         "times": {
@@ -1995,9 +2400,9 @@
           "king"
         ],
         "region": {
-          "x": 386,
+          "x": 388,
           "y": 183,
-          "w": 461,
+          "w": 479,
           "h": 291
         },
         "times": {
@@ -2019,9 +2424,9 @@
           "prop-seal"
         ],
         "region": {
-          "x": 645,
+          "x": 634,
           "y": 183,
-          "w": 390,
+          "w": 401,
           "h": 291
         },
         "times": {
@@ -2042,9 +2447,9 @@
           "hero"
         ],
         "region": {
-          "x": 490,
+          "x": 492,
           "y": 208,
-          "w": 140,
+          "w": 135,
           "h": 266
         },
         "times": {
@@ -2066,9 +2471,9 @@
           "guest-a"
         ],
         "region": {
-          "x": 418,
+          "x": 432,
           "y": 208,
-          "w": 539,
+          "w": 525,
           "h": 266
         },
         "times": {
@@ -2089,9 +2494,9 @@
           "king"
         ],
         "region": {
-          "x": 825,
+          "x": 814,
           "y": 183,
-          "w": 109,
+          "w": 131,
           "h": 291
         },
         "times": {
@@ -2136,9 +2541,9 @@
           "hero"
         ],
         "region": {
-          "x": 707,
+          "x": 701,
           "y": 233,
-          "w": 165,
+          "w": 178,
           "h": 241
         },
         "times": {
@@ -2160,9 +2565,9 @@
           "prop-flame"
         ],
         "region": {
-          "x": 478,
+          "x": 492,
           "y": 208,
-          "w": 456,
+          "w": 442,
           "h": 266
         },
         "times": {
@@ -2184,9 +2589,9 @@
           "prop-lantern"
         ],
         "region": {
-          "x": 589,
+          "x": 581,
           "y": 208,
-          "w": 436,
+          "w": 444,
           "h": 266
         },
         "times": {

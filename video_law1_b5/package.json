@@ -1,0 +1,7 @@
+{
+  "name": "law1-b5-portrait",
+  "private": true,
+  "version": "1.0.0",
+  "description": "B5 portrait renderer for Law 1 (Never Outshine the Master)",
+  "dependencies": { "sharp": "0.34.4" }
+}

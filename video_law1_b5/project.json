@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "style": "B5",
+  "renderer": "character-explainer-code-v1",
+  "stage": "neutral new-story stage; author current script from the Mei scene plan",
+  "scaffold_type": "neutral_new_story",
+  "reference": "approved-reference.mp4",
+  "entry": "scene/renderer.cjs",
+  "art_kit": "scene/runtime/b5-art-kit.cjs"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "style": "B5",
+  "status": "pending_visual_review",
+  "visual_acceptance": "not_reviewed",
+  "review_mode": "standard_preview",
+  "preview_eligibility": "actual_candidate_review_required",
+  "plan_checkpoint": null,
+  "png_review": null,
+  "output": "/tmp/law1_deliver/video.mp4",
+  "output_sha256": "46a7fc8c3ee3d18091d1b96c8f4eb7821a29cf7ffb1b87c5c01d4e666d5c8f8c",
+  "audio_input_sha256": "84553f9e993de474a3dffbc0106698baba1ee82d03cfe1930a328e44a5b36bf1",
+  "project_fingerprint": "f78b4fa5a6a7e2204e56d0bac94b2d3bdc235f854ebce8332d5736a69e34b253",
+  "frame_ledger_path": "/tmp/frames_law1/frames.json",
+  "frame_ledger_sha256": "56634fe87d8335b8d0e164c6078e6c8103df43f8e8ccf95f30202473deb36a73",
+  "approval_context": null,
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "30/1",
+        "nb_frames": "1831"
+      },
+      {
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "nb_frames": "2863"
+      }
+    ],
+    "format": {
+      "duration": "61.040000"
+    }
+  },
+  "full_decode": "pass",
+  "creative_review": "required; encoding is not creative acceptance or preview readiness"
+}

@@ -26,3 +26,13 @@ video_law1/audio_v3/sfx_raw/
 video_law1/v3out/video_v4_silent.mp4
 video_law1/audio_v4/
 video_law1/audio_v4/sfx_gh/
+
+# ---- B4 film project: generated art IS the deliverable and must survive sandbox resets.
+# Only the node_modules symlink and the graded cache stay out (both are rebuilt in seconds).
+video_law1_b4/node_modules
+video_law1_b4/art/graded/
+video_law1_b4/art/s_*/
+video_law1_b4/art/k_*/
+video_law1_b4/ledger/output/
+video_law1_b4/ledger/*.wav
+video_law1_b4/prompts/

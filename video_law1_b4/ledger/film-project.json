@@ -391,7 +391,8 @@
       ],
       "camera": {
         "move": "none"
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 5.5,
@@ -456,13 +457,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           470,
           261
         ]
-      }
+      },
+      "look": "neutral"
     },
     {
       "start": 8.2,
@@ -527,13 +529,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           640,
           333
         ]
-      }
+      },
+      "look": "neutral"
     },
     {
       "start": 10.9,
@@ -593,13 +596,14 @@
       ],
       "camera": {
         "move": "settle",
-        "amount": 0.034,
+        "amount": 0.046,
         "ease": "film",
         "focus": [
           905,
           258
         ]
-      }
+      },
+      "look": "neutral"
     },
     {
       "start": 13.1,
@@ -685,13 +689,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.022,
+        "amount": 0.028,
         "ease": "settle",
         "focus": [
           668,
           342
         ]
-      }
+      },
+      "look": "neutral"
     },
     {
       "start": 14.06,
@@ -756,13 +761,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           600,
           449
         ]
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 16.8,
@@ -855,7 +861,8 @@
       ],
       "camera": {
         "move": "none"
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 19.4,
@@ -941,13 +948,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.034,
+        "amount": 0.046,
         "ease": "film",
         "focus": [
           720,
           450
         ]
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 21.29,
@@ -1072,13 +1080,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           683,
           531
         ]
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 23.8,
@@ -1188,7 +1197,8 @@
       ],
       "camera": {
         "move": "none"
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 26.35,
@@ -1248,13 +1258,14 @@
       ],
       "camera": {
         "move": "settle",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           905,
           449
         ]
-      }
+      },
+      "look": "sour"
     },
     {
       "start": 28.95,
@@ -1344,13 +1355,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           756,
           425
         ]
-      }
+      },
+      "look": "sour"
     },
     {
       "start": 31.4,
@@ -1410,13 +1422,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.022,
+        "amount": 0.028,
         "ease": "settle",
         "focus": [
           905,
           444
         ]
-      }
+      },
+      "look": "sour"
     },
     {
       "start": 32.02,
@@ -1509,13 +1522,14 @@
       ],
       "camera": {
         "move": "driftR",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
-          715,
+          565,
           500
         ]
-      }
+      },
+      "look": "cold"
     },
     {
       "start": 34.6,
@@ -1575,13 +1589,14 @@
       ],
       "camera": {
         "move": "pull",
-        "amount": 0.034,
+        "amount": 0.046,
         "ease": "film",
         "focus": [
           600,
           448
         ]
-      }
+      },
+      "look": "cold"
     },
     {
       "start": 36.7,
@@ -1669,7 +1684,8 @@
       ],
       "camera": {
         "move": "none"
-      }
+      },
+      "look": "cold"
     },
     {
       "start": 37.68,
@@ -1757,13 +1773,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           660,
           448
         ]
-      }
+      },
+      "look": "neutral"
     },
     {
       "start": 40.6,
@@ -1845,13 +1862,14 @@
       ],
       "camera": {
         "move": "settle",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           635,
           467
         ]
-      }
+      },
+      "look": "neutral"
     },
     {
       "start": 43.2,
@@ -1945,13 +1963,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           973,
           311
         ]
-      }
+      },
+      "look": "neutral"
     },
     {
       "start": 45.53,
@@ -2016,13 +2035,14 @@
       ],
       "camera": {
         "move": "driftR",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
-          300,
+          150,
           442
         ]
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 48.2,
@@ -2119,13 +2139,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           670,
           441
         ]
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 50.6,
@@ -2179,13 +2200,14 @@
       ],
       "camera": {
         "move": "push",
-        "amount": 0.034,
+        "amount": 0.046,
         "ease": "film",
         "focus": [
           905,
           258
         ]
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 52.1,
@@ -2336,7 +2358,8 @@
       ],
       "camera": {
         "move": "none"
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 54.8,
@@ -2396,13 +2419,14 @@
       ],
       "camera": {
         "move": "pull",
-        "amount": 0.046,
+        "amount": 0.062,
         "ease": "film",
         "focus": [
           790,
           522
         ]
-      }
+      },
+      "look": "warm"
     },
     {
       "start": 57.29,
@@ -2495,13 +2519,14 @@
       ],
       "camera": {
         "move": "settle",
-        "amount": 0.034,
+        "amount": 0.046,
         "ease": "film",
         "focus": [
           600,
           343
         ]
-      }
+      },
+      "look": "cold"
     },
     {
       "start": 59.4,
@@ -2583,13 +2608,14 @@
       ],
       "camera": {
         "move": "driftR",
-        "amount": 0.034,
+        "amount": 0.046,
         "ease": "film",
         "focus": [
-          760,
+          610,
           367
         ]
-      }
+      },
+      "look": "neutral"
     }
   ],
   "sfx": [],

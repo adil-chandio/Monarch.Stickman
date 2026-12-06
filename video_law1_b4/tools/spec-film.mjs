@@ -449,17 +449,23 @@ for (const [i, s] of S.entries()) {
     : [640, 350];
   // A camera move must also not be able to push a subject off frame: the tightest
   // state has to keep every figure centre inside the visible window.
-  const amount = len < 1.2 ? 0.022 : len < 2.2 ? 0.034 : 0.046;
+  // Push size is a composition choice, not a constant: an establishing set takes a
+  // bigger dolly than a tight two-shot, and a one-second cut takes the least.
+  const amount = len < 1.2 ? 0.028 : len < 2.2 ? 0.046 : 0.062;
   // Camera maths that keeps the cast on screen. The renderer scales ABOUT the focus
   // and keeps the frame centred, so a figure near the plate edge drifts outward as the
   // zoom rises. Cap the zoom by the nearest edge bound, then aim between the figures.
   const SAFE = 46;                       // px of head-room kept at the frame edge
+  // A drift is a lateral move, so the aim point must sit to one side of the cast;
+  // otherwise the pan has no margin to travel through and collapses to zero.
+  const driftShift = (move === 'driftL' || move === 'driftR') ? 150 : 0;
   const boxes2 = boxes.map(l => {
     const h = l.h ?? 240, half = (l.w ?? 100) / 2;
     return {left: l.cx - half, right: l.cx + half, top: (l.feet ?? l.cy ?? 400) - h,
       bottom: l.feet ?? l.cy ?? 400};
   });
-  const aimX = boxes.length ? boxes.reduce((a, l) => a + l.cx, 0) / boxes.length : 640;
+  const aimX = (boxes.length ? boxes.reduce((a, l) => a + l.cx, 0) / boxes.length : 640)
+    + (move === 'driftL' ? driftShift : move === 'driftR' ? -driftShift : 0);
   const aimY = boxes.length
     ? boxes.reduce((a, l) => a + ((l.feet ?? l.cy ?? 400) - (l.h ?? 240) / 2), 0) / boxes.length : 350;
   let zoomCap = 1.075 + amount;
@@ -492,8 +498,45 @@ for (const [i, s] of S.entries()) {
   };
   let finalAmount = Math.min(amount, Math.max(0, zoomCap - 1.075));
   while (finalAmount > 0.006 && !fits(finalAmount)) finalAmount *= 0.6;
+  // A wide establishing set can carry a bigger push than a tight two-shot, and a
+  // short cut needs less. Escalate from a smaller base until the frame is full, so
+  // consecutive pushes do not all land on the same 4.6% and read as one zoom.
+  if (move === 'push' || move === 'pull' || move === 'settle') {
+    const want = (len < 1.2 ? 0.030 : len < 2.2 ? 0.044 : 0.056) * (boxes2.length <= 1 ? 1.12 : 1.0);
+    let trial = finalAmount;
+    while (trial < want - 1e-4) {
+      const next = Math.min(want, trial * 1.18);
+      if (!fits(next)) break;
+      trial = next;
+    }
+    finalAmount = Math.min(trial, zoomCap - 1.075);
+  }
   const spec = finalAmount < 0.006 ? null
     : {move, amount: +finalAmount.toFixed(4), ease: len < 1.2 ? 'settle' : 'film',
        focus: [Math.round(aimX), Math.round(aimY)]};
   s.camera = (move === 'none' || !spec) ? {move: 'none'} : spec;
 }
+
+// ---------------------------------------------------------------- colour script
+// Each act gets a look, and the look follows the story rather than the plate:
+// the gift and the praise are golden, the suspicion sours, the fall goes steel, and
+// the closing counsel returns to neutral so the lesson reads clear-eyed.
+const LOOK_BY_WINDOW = [
+  [0, 5.5, 'warm'],        // hook and the warning wall
+  [5.5, 14.06, 'neutral'], // the law itself
+  [14.06, 21.29, 'warm'],  // the château, the salon, the guests
+  [21.29, 26.35, 'warm'],  // the party and the verdict
+  [26.35, 32.02, 'sour'],  // the king smiles, the envy is born
+  [32.02, 37.68, 'cold'],  // arrest and cell
+  [37.68, 45.53, 'neutral'],// the counsel
+  [45.53, 52.10, 'warm'],  // the salon again, credit given
+  [52.10, 57.29, 'warm'],  // memory: the party, then the cell
+  [57.29, 61.04, 'neutral'],// close
+];
+for (const s of S) {
+  const hit = LOOK_BY_WINDOW.find(([a, b]) => s.start >= a - 1e-6 && s.start < b);
+  s.look = hit ? hit[2] : 'neutral';
+}
+// The last memory shot is the cell, not the party: keep the fall cold even though it
+// sits inside the warm memory block.
+if (S[24]) S[24].look = 'cold';

@@ -191,6 +191,7 @@ for (const s of shots.slice(1)) {
   })];
   const builtShot = {start: round(s.start), end: round(s.end), layers};
   if (s.camera) builtShot.camera = s.camera;
+  if (s.look) builtShot.look = s.look;
   built.push(builtShot);
 }
 

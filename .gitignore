@@ -53,3 +53,17 @@ video_law1_shorts/__pycache__/
 
 # Local tooling for this sandbox (ffmpeg via a PyPI venv + an ffprobe shim).
 .tools/
+
+# video_anim: the renderer is code; the mp4 and the iteration stills are build output
+video_anim/out/*.png
+video_anim/out/*.log
+_audit/door_sheet*.jpg
+_audit/door_check*.jpg
+_audit/door_final_sheet*.jpg
+_audit/pair*.jpg
+_audit/inkin.jpg
+_audit/turn_check.jpg
+_audit/walk_check.jpg
+_audit/zoom_walk.jpg
+_audit/qa/
+video_anim/node_modules

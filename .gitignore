@@ -26,3 +26,44 @@ video_law1/audio_v3/sfx_raw/
 video_law1/v3out/video_v4_silent.mp4
 video_law1/audio_v4/
 video_law1/audio_v4/sfx_gh/
+video_law1_v6_silent.mp4
+video_law1/v3out/video_v6_silent.mp4
+video_law1/v3out/render_v6.log
+video_law1/v3out/Law1_v6_CINEMATIC_9x16.mp4
+
+# v14 build artifacts (the final MP4 is versioned; intermediates are not)
+video_law1/v14out/video_v14_silent.mp4
+video_law1/v14out/mix_v14.wav
+video_law1/v14out/stem_*.wav
+video_law1/v14out/still_*.png
+# shorts (video_law1_shorts) build artifacts — the finished cut is versioned
+video_law1_shorts/node_modules/
+video_law1_shorts/ledger/output/silent-g3.mp4
+video_law1_shorts/ledger/output/playback-src.m4a
+video_law1_shorts/ledger/output/stills/
+video_law1_shorts/ledger/output/voice-g3.wav
+video_law1_shorts/ledger/output/master-g3*.wav
+video_law1_shorts/__pycache__/
+
+# Stickman Video Director skill (kaomei/stickman-video-director), installed via
+# `npx skills add`. The ~564 MB copy is regenerable from skills-lock.json at the
+# pinned commit (c39778a) — see STICKMAN_SKILL.md. Do not commit the copy.
+.agents/skills/directing-stickman-videos/
+.claude/skills/directing-stickman-videos
+
+# Local tooling for this sandbox (ffmpeg via a PyPI venv + an ffprobe shim).
+.tools/
+
+# video_anim: the renderer is code; the mp4 and the iteration stills are build output
+video_anim/out/*.png
+video_anim/out/*.log
+_audit/door_sheet*.jpg
+_audit/door_check*.jpg
+_audit/door_final_sheet*.jpg
+_audit/pair*.jpg
+_audit/inkin.jpg
+_audit/turn_check.jpg
+_audit/walk_check.jpg
+_audit/zoom_walk.jpg
+_audit/qa/
+video_anim/node_modules

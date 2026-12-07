@@ -1,0 +1,49 @@
+{
+ "canvas": [
+  343,
+  288
+ ],
+ "cells": {
+  "flat": {
+   "chinY": 0.9965,
+   "headW": 259,
+   "w": 343,
+   "h": 288
+  },
+  "skeptical": {
+   "chinY": 0.9931,
+   "headW": 248,
+   "w": 343,
+   "h": 288
+  },
+  "surprised": {
+   "chinY": 1.0,
+   "headW": 260,
+   "w": 343,
+   "h": 288
+  },
+  "unimpressed": {
+   "chinY": 0.9722,
+   "headW": 261,
+   "w": 343,
+   "h": 288
+  },
+  "broken": {
+   "chinY": 0.9757,
+   "headW": 254,
+   "w": 343,
+   "h": 288
+  },
+  "resigned": {
+   "chinY": 0.9514,
+   "headW": 262,
+   "w": 343,
+   "h": 288
+  }
+ },
+ "tone": [
+  215,
+  171,
+  147
+ ]
+}

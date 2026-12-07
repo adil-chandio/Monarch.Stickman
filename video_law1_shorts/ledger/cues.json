@@ -1,0 +1,294 @@
+{
+ "duration": 17.64,
+ "source": "energy-aligned from short-g3.mp4",
+ "regions": [
+  [
+   0.38,
+   2.64
+  ],
+  [
+   3.18,
+   3.48
+  ],
+  [
+   3.86,
+   4.16
+  ],
+  [
+   4.48,
+   6.2
+  ],
+  [
+   6.64,
+   7.24
+  ],
+  [
+   7.72,
+   9.04
+  ],
+  [
+   9.48,
+   10.26
+  ],
+  [
+   10.76,
+   12.08
+  ],
+  [
+   12.62,
+   13.22
+  ],
+  [
+   13.74,
+   14.44
+  ],
+  [
+   14.96,
+   15.32
+  ]
+ ],
+ "cues": [
+  {
+   "start": 0.38,
+   "end": 1.636,
+   "text": "Tumari age",
+   "speaker": "boss",
+   "plate": "p2-boss",
+   "line": 0,
+   "stress": [
+    "age"
+   ],
+   "words": [
+    {
+     "text": "Tumari",
+     "start": 0.38,
+     "end": 1.133
+    },
+    {
+     "text": "age",
+     "start": 1.133,
+     "end": 1.636
+    }
+   ]
+  },
+  {
+   "start": 1.636,
+   "end": 2.158,
+   "text": "tees hai",
+   "speaker": "boss",
+   "plate": "p2-boss",
+   "line": 0,
+   "stress": [
+    "tees"
+   ],
+   "words": [
+    {
+     "text": "tees",
+     "start": 1.636,
+     "end": 1.887
+    },
+    {
+     "text": "hai.",
+     "start": 1.887,
+     "end": 2.138
+    }
+   ]
+  },
+  {
+   "start": 2.138,
+   "end": 2.66,
+   "text": "Bilkul.",
+   "speaker": "kid",
+   "plate": "p3-kid",
+   "line": 1,
+   "stress": [
+    "Bilkul"
+   ],
+   "words": [
+    {
+     "text": "Bilkul.",
+     "start": 2.138,
+     "end": 2.64
+    }
+   ]
+  },
+  {
+   "start": 3.18,
+   "end": 4.767,
+   "text": "Aur chalees saal",
+   "speaker": "boss",
+   "plate": "p2-boss",
+   "line": 2,
+   "stress": [
+    "chalees"
+   ],
+   "words": [
+    {
+     "text": "Aur",
+     "start": 3.18,
+     "end": 3.48
+    },
+    {
+     "text": "chalees",
+     "start": 3.86,
+     "end": 4.16
+    },
+    {
+     "text": "saal",
+     "start": 4.48,
+     "end": 4.767
+    }
+   ]
+  },
+  {
+   "start": 4.767,
+   "end": 6.22,
+   "text": "ka experience?",
+   "speaker": "boss",
+   "plate": "p2-boss",
+   "line": 2,
+   "stress": [],
+   "words": [
+    {
+     "text": "ka",
+     "start": 4.767,
+     "end": 5.053
+    },
+    {
+     "text": "experience?",
+     "start": 5.053,
+     "end": 6.2
+    }
+   ]
+  },
+  {
+   "start": 6.64,
+   "end": 8.16,
+   "text": "Chalees saal.",
+   "speaker": "kid",
+   "plate": "p3-kid",
+   "line": 3,
+   "stress": [
+    "Chalees"
+   ],
+   "words": [
+    {
+     "text": "Chalees",
+     "start": 6.64,
+     "end": 7.24
+    },
+    {
+     "text": "saal.",
+     "start": 7.72,
+     "end": 8.16
+    }
+   ]
+  },
+  {
+   "start": 8.16,
+   "end": 10.28,
+   "text": "Tees ki umar.",
+   "speaker": "kid",
+   "plate": "p3-kid",
+   "line": 3,
+   "stress": [
+    "Tees"
+   ],
+   "words": [
+    {
+     "text": "Tees",
+     "start": 8.16,
+     "end": 8.6
+    },
+    {
+     "text": "ki",
+     "start": 8.6,
+     "end": 9.04
+    },
+    {
+     "text": "umar.",
+     "start": 9.48,
+     "end": 10.26
+    }
+   ]
+  },
+  {
+   "start": 10.76,
+   "end": 11.552,
+   "text": "Yeh kaise",
+   "speaker": "boss",
+   "plate": "p2-boss",
+   "line": 4,
+   "stress": [],
+   "words": [
+    {
+     "text": "Yeh",
+     "start": 10.76,
+     "end": 11.024
+    },
+    {
+     "text": "kaise",
+     "start": 11.024,
+     "end": 11.552
+    }
+   ]
+  },
+  {
+   "start": 11.552,
+   "end": 13.24,
+   "text": "mumkin hai?",
+   "speaker": "boss",
+   "plate": "p2-boss",
+   "line": 4,
+   "stress": [
+    "mumkin"
+   ],
+   "words": [
+    {
+     "text": "mumkin",
+     "start": 11.552,
+     "end": 12.08
+    },
+    {
+     "text": "hai?",
+     "start": 12.62,
+     "end": 13.22
+    }
+   ]
+  },
+  {
+   "start": 13.74,
+   "end": 14.46,
+   "text": "OVERTIME.",
+   "speaker": "kid",
+   "plate": "p3-kid",
+   "line": 5,
+   "stress": [
+    "OVERTIME"
+   ],
+   "words": [
+    {
+     "text": "Overtime.",
+     "start": 13.74,
+     "end": 14.44
+    }
+   ]
+  },
+  {
+   "start": 14.96,
+   "end": 15.94,
+   "text": "Overtime.",
+   "speaker": "kid",
+   "plate": "p3-kid",
+   "line": 6,
+   "stress": [],
+   "words": [
+    {
+     "text": "Overtime.",
+     "start": 14.96,
+     "end": 15.32
+    }
+   ]
+  }
+ ]
+}

@@ -15,9 +15,9 @@ import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 import {
-  clamp01, lerp, paperTexture, vignette, flicker,
+  clamp01, lerp, paperTexture, vignette, flicker, setInkJitter,
 } from './lib/draw.mjs';
-import {drawHuman, pose, EXPR, blendE} from './lib/body.mjs';
+import {drawHuman, pose, EXPR, blendE, skeleton, P as BODY_P} from './lib/body.mjs';
 import {
   paintRoomBack, paintTableBack, paintTableFront, paintTeaCup, paintPhoto, paintSteam,
 } from './lib/room.mjs';
@@ -25,7 +25,7 @@ import {
 const HERE = dirname(fileURLToPath(import.meta.url));
 const W = Number(process.env.W ?? 1080);
 const H = Number(process.env.H ?? 1920);
-const FPS = Number(process.env.FPS ?? 30);
+const FPS = Number(process.env.FPS ?? 24);   // v4: locked 24 fps, on-twos cadence
 const DUR = 30;
 const OUT = join(HERE, 'out');
 mkdirSync(OUT, {recursive: true});
@@ -79,9 +79,10 @@ function camera(t) {
     }
   }
   if (t > keys[keys.length - 1][0]) { zoom = keys[keys.length - 1][1]; cx = keys[keys.length - 1][2]; cy = keys[keys.length - 1][3]; }
-  // handheld breath: never a ruler-straight move
-  cx += Math.sin(t * 0.55) * 2.3 + Math.sin(t * 1.31 + 1.7) * 1.0;
-  cy += Math.cos(t * 0.47 + 0.6) * 2.1 + Math.cos(t * 1.13 + 0.3) * 0.9;
+  // handheld breath, tuned down 30%; gate weave ±1.5px @ 0.8 Hz on top
+  cx += Math.sin(t * Math.PI * 2 * 0.8) * 1.5;
+  cx += Math.sin(t * 0.55) * 1.6 + Math.sin(t * 1.31 + 1.7) * 0.7;
+  cy += Math.cos(t * 0.47 + 0.6) * 1.5 + Math.cos(t * 1.13 + 0.3) * 0.6;
   zoom *= 1 + 0.0035 * Math.sin(t * 1.35 + 0.4);
   return {zoom, cx, cy};
 }
@@ -92,7 +93,7 @@ function grade(ctx, W, H, t) {
   // warm key from the upper left
   ctx.globalCompositeOperation = 'soft-light';
   const warm = ctx.createLinearGradient(0, 0, W * 0.72, H * 0.78);
-  warm.addColorStop(0, 'rgba(255,196,120,0.55)');
+  warm.addColorStop(0, 'rgba(255,196,120,0.45)');
   warm.addColorStop(0.45, 'rgba(220,190,160,0.18)');
   warm.addColorStop(1, 'rgba(90,110,135,0.35)');
   ctx.fillStyle = warm;
@@ -204,6 +205,8 @@ function charState(t) {
 /* ------------------------------------------------------------------ render */
 
 export function drawFrame(ctx, t) {
+  const fIdx = Math.round(t * FPS);
+  setInkJitter(fIdx % 2 === 0 ? 0.35 : 0, fIdx);
   ctx.clearRect(0, 0, W, H);
   const cam = camera(t);
   ctx.save();
@@ -219,14 +222,29 @@ export function drawFrame(ctx, t) {
   const st = charState(t);
   const pelvisY = BASE_Y + st.bob * -1;
   const expr = {...st.expr, gaze: st.gaze, gazeY: st.gazeY};
+  // solve the actual rig for prop anchoring — the cup and the photograph
+  // ride the palm, never a blended guess (v4 §1.4)
+  const sk = skeleton([st.x, pelvisY], st.pose, S, flip);
+  const faDx = sk.handR[0] - sk.elbowR[0], faDy = sk.handR[1] - sk.elbowR[1];
+  const faLen = Math.hypot(faDx, faDy) || 1;
+  const faNx = faDx / faLen, faNy = faDy / faLen;
+  const palm = [sk.handR[0] + faNx * BODY_P.hand * 0.62 * S,
+                sk.handR[1] + faNy * BODY_P.hand * 0.62 * S];
+  st.cupPos = mix2(CUP_TABLE, palm, st.raise);
+  st.cupTilt = st.raise > 0.02 ? Math.atan2(faNy, faNx) * 0.35 : 0;
+  st.palm = palm;
   drawHuman(ctx, {
     base: [st.x, pelvisY], scale: S, p: st.pose, expr, facing: flip,
+    curlNear: 0.3 + 0.25 * st.raise, gripNear: st.raise, curlFar: 0.22,
   });
 
   // the photograph: on the table, or held up in both hands at an angle
   const held = sstep(12.8, 13.9, t) * (1 - sstep(19.9, 21.0, t));
   if (held > 0.02) {
-    const pos = mix2(PHOTO_TABLE, st.photoHold, held);
+    const tr = held * held;   // tremble lives only in the held state
+    const pos = mix2(PHOTO_TABLE, [st.palm[0], st.palm[1] - 12], held);
+    pos[0] += Math.sin(t * Math.PI * 2 * 4.5) * 0.6 * tr;
+    pos[1] += Math.cos(t * Math.PI * 2 * 3.9) * 0.45 * tr;
     paintPhoto(ctx, pos[0], pos[1], 88, 60, {tilt: lerp(-0.05, flip * 0.52, held), lift: held});
   } else {
     // lying flat on the table, foreshortened into the surface
@@ -238,14 +256,24 @@ export function drawFrame(ctx, t) {
   }
 
   // the cup, on the table or at his lips
-  const cupTilt = st.raise > 0.5 ? -0.5 * st.raise : 0;
-  paintTeaCup(ctx, st.cupPos[0], st.cupPos[1], 1.45, cupTilt);
-  paintSteam(ctx, st.cupPos[0], st.cupPos[1] - 16, t, {height: 62, n: 3, sway: 8});
+  paintTeaCup(ctx, st.cupPos[0], st.cupPos[1], 1.15, st.cupTilt);
+  // steam rides his exhale in the 21.3–24.3 s window
+  const exhale = Math.exp(-(((t - 22.3) ** 2) / 1.4));
+  paintSteam(ctx, st.cupPos[0], st.cupPos[1] - 16, t, {height: 62 * (1 + 0.5 * exhale), n: 3, sway: 8 + 3 * exhale});
 
   ctx.restore();
 
   grade(ctx, W, H, t);
-  vignette(ctx, W, H, {strength: 0.26 + 0.02 * Math.sin(t * 0.6)});
+  // rack focus on the push toward the eyes: cross-dissolved periphery haze,
+  // peaking inside the CU — never per-frame convolution
+  const rf = tri(t, 13.9, 15.6, 17.6, 20.6);
+  if (rf > 0.02) {
+    const rfg = ctx.createRadialGradient(540, 1050, 280, 540, 1050, 1150);
+    rfg.addColorStop(0, 'rgba(196,206,222,0)');
+    rfg.addColorStop(1, `rgba(196,206,222,${0.5 * rf})`);
+    ctx.save(); ctx.fillStyle = rfg; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  vignette(ctx, W, H, {strength: 0.22 + 0.02 * Math.sin(t * 0.6)});
   // film grain: a scatter of warm and cold flecks, seeded per frame
   const seed = Math.floor(t * FPS);
   for (let i = 0; i < 300; i++) {
@@ -287,7 +315,7 @@ if (stills) {
     console.log('still', p);
   }
 } else {
-  const out = join(OUT, 'The_Photograph_1080x1920_silent.mp4');
+  const out = join(OUT, 'The_Photograph_1080x1920_v4_silent.mp4');
   const total = Math.round(DUR * FPS);
   const enc = spawn(FFMPEG, [
     '-v', 'error', '-y',

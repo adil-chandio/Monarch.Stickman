@@ -59,11 +59,16 @@ export function contour(elements, {cell = 3, pad = 3} = {}) {
   const bb = bbox(elements, pad);
   const nx = Math.ceil((bb.x1 - bb.x0) / cell) + 1;
   const ny = Math.ceil((bb.y1 - bb.y0) / cell) + 1;
+  // precompute grid lines once — shared edges between cells must produce
+  // bitwise-identical crossing points or the rings can never stitch
+  const xs = new Float64Array(nx), ys = new Float64Array(ny);
+  for (let i = 0; i < nx; i++) xs[i] = bb.x0 + i * cell;
+  for (let j = 0; j < ny; j++) ys[j] = bb.y0 + j * cell;
   const vals = new Float32Array(nx * ny);
   for (let j = 0; j < ny; j++) {
-    const y = bb.y0 + j * cell;
+    const y = ys[j];
     for (let i = 0; i < nx; i++) {
-      vals[j * nx + i] = fieldAt(elements, bb.x0 + i * cell, y);
+      vals[j * nx + i] = fieldAt(elements, xs[i], y);
     }
   }
   const at = (i, j) => vals[j * nx + i];
@@ -78,8 +83,7 @@ export function contour(elements, {cell = 3, pad = 3} = {}) {
       if (v2 < 0) k |= 4;
       if (v3 < 0) k |= 8;
       if (k === 0 || k === 15) continue;
-      const x0 = bb.x0 + i * cell, y0 = bb.y0 + j * cell;
-      const x1 = x0 + cell, y1 = y0 + cell;
+      const x0 = xs[i], y0 = ys[j], x1 = xs[i + 1], y1 = ys[j + 1];
       // interpolate a crossing on each edge
       const ip = (va, vb, pa, pb) => {
         const u = va / (va - vb || EPS);
@@ -90,6 +94,19 @@ export function contour(elements, {cell = 3, pad = 3} = {}) {
       const B = () => ip(v3, v2, [x0, y1], [x1, y1]);
       const L = () => ip(v0, v3, [x0, y0], [x0, y1]);
       const push = (a, b) => segs.push([a, b]);
+      // asymptotic decider: resolve ambiguous saddles (cases 5 and 10) by the
+      // cell-center value so diagonally adjacent cells always agree — this is
+      // what prevents spurious disconnected loops in the level set
+      if (k === 5 || k === 10) {
+        const cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2;
+        const center = fieldAt(elements, cxm, cym);
+        if (k === 5) {
+          if (center < 0) { push(L(), T()); push(R(), B()); } else { push(T(), R()); push(B(), L()); }
+        } else {
+          if (center < 0) { push(T(), R()); push(B(), L()); } else { push(L(), T()); push(R(), B()); }
+        }
+        continue;
+      }
       switch (k) {
         case 1: case 14: push(L(), T()); break;
         case 2: case 13: push(T(), R()); break;
@@ -97,8 +114,6 @@ export function contour(elements, {cell = 3, pad = 3} = {}) {
         case 4: case 11: push(R(), B()); break;
         case 6: case 9: push(T(), B()); break;
         case 7: case 8: push(L(), B()); break;
-        case 5: push(L(), T()); push(R(), B()); break;
-        case 10: push(T(), R()); push(B(), L()); break;
       }
     }
   }
@@ -107,12 +122,17 @@ export function contour(elements, {cell = 3, pad = 3} = {}) {
 
 /** join independent segments into rings by matching endpoints */
 function stitch(segs, tol) {
-  const key = (p) => `${Math.round(p[0] / tol)},${Math.round(p[1] / tol)}`;
-  const map = new Map();
+  const ekey = (p) => `${p[0]},${p[1]}`;   // exact: adjacent marching-squares cells
+                                           // compute bitwise-identical crossings
+  const nkey = (p) => `${Math.round(p[0] / 0.9)},${Math.round(p[1] / 0.9)}`;
+  const exact = new Map(), near = new Map();
   for (let i = 0; i < segs.length; i++) {
-    for (const k of [key(segs[i][0]), key(segs[i][1])]) {
-      if (!map.has(k)) map.set(k, []);
-      map.get(k).push(i);
+    for (const p of [segs[i][0], segs[i][1]]) {
+      const ek = ekey(p), nk = nkey(p);
+      if (!exact.has(ek)) exact.set(ek, []);
+      exact.get(ek).push(i);
+      if (!near.has(nk)) near.set(nk, []);
+      near.get(nk).push(i);
     }
   }
   const used = new Uint8Array(segs.length);
@@ -124,19 +144,22 @@ function stitch(segs, tol) {
     let guard = 0;
     while (guard++ < 100000) {
       const tail = ring[ring.length - 1];
-      const cands = map.get(key(tail)) || [];
+      let cands = exact.get(ekey(tail));
+      let tol2 = 0;
+      if (!cands || !cands.some(c => !used[c])) { cands = near.get(nkey(tail)) || []; tol2 = 0.9; }
+      if (!cands) break;
       let next = -1;
       for (const c of cands) {
         if (used[c]) continue;
         const [p, q] = segs[c];
-        if (Math.hypot(p[0] - tail[0], p[1] - tail[1]) < tol * 0.1) next = c;
-        else if (Math.hypot(q[0] - tail[0], q[1] - tail[1]) < tol * 0.1) next = c;
+        if (Math.hypot(p[0] - tail[0], p[1] - tail[1]) <= tol2 + 1e-9) next = c;
+        else if (Math.hypot(q[0] - tail[0], q[1] - tail[1]) <= tol2 + 1e-9) next = c;
         if (next >= 0) break;
       }
       if (next < 0) break;
       used[next] = 1;
       const [p, q] = segs[next];
-      ring.push(Math.hypot(p[0] - tail[0], p[1] - tail[1]) < tol * 0.1 ? q : p);
+      ring.push(Math.hypot(p[0] - tail[0], p[1] - tail[1]) <= tol2 + 1e-9 ? q : p);
     }
     if (ring.length > 6) rings.push(ring);
   }
@@ -176,8 +199,11 @@ export function ringArea(ring) {
 export function ringPath(ctx, rings, smooth = true) {
   ctx.beginPath();
   for (const raw of rings) {
-    const r = smooth ? smoothRing(raw, 1) : raw;
+    let r = smooth ? smoothRing(raw, 1) : raw;
     if (r.length < 3) continue;
+    // union fill, not holes: marching squares emits rings in arbitrary winding;
+    // mixed windings cancel under nonzero clip and print wall through the body
+    if (ringArea(r) < 0) r = [...r].reverse();
     ctx.moveTo(r[0][0], r[0][1]);
     for (let i = 1; i < r.length; i++) ctx.lineTo(r[i][0], r[i][1]);
     ctx.closePath();

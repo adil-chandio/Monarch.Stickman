@@ -25,6 +25,17 @@ const TAU = Math.PI * 2;
 
 export const clamp01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
 export const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ------------------------------------------------------------ ink jitter
+ * v4 / on-twos: every second frame re-seeds the ink wobble by up to
+ * ±0.35 px, which is what makes a hand-inked film read as ink and not as a
+ * filter. Set per frame by the film; 0 on odd frames (the "held" drawings).
+ */
+let inkJitter = 0;
+let inkFrame = 0;
+export function setInkJitter(v, f = 0) { inkJitter = v; inkFrame = f; }
+export function getInkJitter() { return inkJitter; }
+export function getInkFrame() { return inkFrame; }
 export const smooth = x => x * x * (3 - 2 * x);
 export const easeOut = x => 1 - (1 - x) ** 3;
 export const easeIn = x => x ** 3;

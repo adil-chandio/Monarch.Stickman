@@ -20,7 +20,7 @@
  */
 
 import {
-  PALETTE, clamp01, lerp, solveLimb, noise1, hash,
+  PALETTE, clamp01, lerp, solveLimb, noise1, hash, getInkJitter, getInkFrame,
 } from './draw.mjs';
 import {contour, ringPath, smoothRing} from './sdf.mjs';
 
@@ -208,14 +208,15 @@ export function skeleton(base, p, S = 1, flip = 1) {
     return solveLimb(root, end, L(l1), L(l2), bendSign);
   };
 
-  // the arm root is outboard of the yoke by half a deltoid: without that the arm
-  // solves inside the ribcage and the figure looks like it is holding its ribs
-  const armRootR = add(shoulderR, mul(rot([1, 0], lean + R(p.shoulderTilt ?? 0)), L(14) * flip));
-  const armRootL = sub(shoulderL, mul(rot([1, 0], lean + R(p.shoulderTilt ?? 0)), L(14) * flip));
+  // the arm root sits just outboard of the yoke: enough to clear the ribcage,
+  // close enough that the deltoid reads as a cap ON the yoke (was 14 — the
+  // arm read as a pasted-on cylinder)
+  const armRootR = add(shoulderR, mul(rot([1, 0], lean + R(p.shoulderTilt ?? 0)), L(7) * flip));
+  const armRootL = sub(shoulderL, mul(rot([1, 0], lean + R(p.shoulderTilt ?? 0)), L(7) * flip));
   const armRBend = p.armRBend ?? 1;
   const armLBend = p.armLBend ?? -1;
-  const armR = solve(armRootR, p.handR, P.upperArm, P.foreArm, armRBend, p.armR ?? 80, P.upperArm + P.foreArm * 0.92, p.handR !== undefined);
-  const armL = solve(armRootL, p.handL, P.upperArm, P.foreArm, armLBend, p.armL ?? 100, P.upperArm + P.foreArm * 0.92, p.handL !== undefined);
+  const armR = solve(armRootR, p.handR, P.upperArm, P.foreArm, armRBend, p.armR ?? 86, P.upperArm + P.foreArm * 0.92, p.handR !== undefined);
+  const armL = solve(armRootL, p.handL, P.upperArm, P.foreArm, armLBend, p.armL ?? 94, P.upperArm + P.foreArm * 0.92, p.handL !== undefined);
   const legR = solve(hipR, p.footR, P.thigh, P.shin, 1, p.legR ?? 84, P.thigh + P.shin * 0.99, p.footR !== undefined);
   const legL = solve(hipL, p.footL, P.thigh, P.shin, -1, p.legL ?? 96, P.thigh + P.shin * 0.99, p.footL !== undefined);
 
@@ -262,7 +263,7 @@ const V = {
  */
 export function flesh(sk) {
   const L = sk.L;
-  const G = {shirt: [], sleeveR: [], sleeveL: [], trouser: [], skinR: [], skinL: [], skin: [], bootR: [], bootL: []};
+  const G = {shirt: [], sleeveR: [], sleeveL: [], sleeveRootR: [], sleeveRootL: [], trouser: [], skinR: [], skinL: [], skin: [], bootR: [], bootL: []};
   const seg = (group, a, b, ra, rb) => G[group].push({a, b, ra: L(ra), rb: L(rb)});
 
   const {pelvisC, waist, chest, neck, shoulderC, shoulderR, shoulderL, hipR, hipL} = sk;
@@ -271,39 +272,51 @@ export function flesh(sk) {
   const beltR = V.add(hipR, [0, L(-26)]);
   const beltL = V.add(hipL, [0, L(-26)]);
   seg('trouser', beltL, beltR, 23, 23);
-  seg('trouser', hipL, hipR, 26, 26);
+  // hip saddle bar, r = 30: the crotch closes here, not on a hanging column
+  seg('trouser', V.add(hipL, [0, L(2)]), V.add(hipR, [0, L(2)]), 30, 30);
   seg('trouser', beltL, waist, 22, 21);
   seg('trouser', beltR, waist, 22, 21);
-  // the crotch point: one column down the centre — closes the slot between the thighs
-  seg('trouser', [waist[0], waist[1] + L(6)], [sk.pelvisC[0], sk.pelvisC[1] + L(14)], 26, 30);
+  // thigh-root capsules entered from each hip: they union into a natural
+  // crotch saddle — the old convex "crotch column" is gone
+  const d1R0 = V.norm(V.sub(sk.kneeR, hipR));
+  const d1L0 = V.norm(V.sub(sk.kneeL, hipL));
+  seg('trouser', V.mix(hipR, pelvisC, 0.42), V.add(hipR, V.mul(d1R0, L(54))), 26, 24);
+  seg('trouser', V.mix(hipL, pelvisC, 0.42), V.add(hipL, V.mul(d1L0, L(54))), 26, 24);
+  // center gusset: waist -> hip bar, wide and tall — overlaps BOTH diagonal belt
+  // capsules generously so no near-tangent triple point can pinch the field
+  seg('trouser', [waist[0], waist[1] - L(4)], [pelvisC[0], pelvisC[1] + L(2)], 33, 33);
 
   /* ---- neck + head-bone column (skin) */
   const neckTop = V.add(sk.headC, V.mul(V.norm(V.sub(sk.neck, sk.headC)), L(26)));
   seg('skin', sk.neck, neckTop, 17, 15);
 
-  /* ---- arms: sleeve (shirt) then skin; the cut is 52% down the upper arm */
+  /* ---- arms: sleeve (shirt) then skin; the cut sits 50% down the upper arm,
+   * sleeve/skin overlap >= 8 units so nothing can shear into a sliver ---- */
   for (const side of ['R', 'L']) {
     const sh = side === 'R' ? sk.armRootR : sk.armRootL;
     const elb = side === 'R' ? sk.elbowR : sk.elbowL;
     const ha = side === 'R' ? sk.handR : sk.handL;
     const d1 = V.norm(V.sub(elb, sh));
     const d2 = V.norm(V.sub(ha, elb));
-    const bicep = V.add(sh, V.mul(d1, L(P.upperArm) * 0.42));
-    const cut = V.add(sh, V.mul(d1, L(P.upperArm) * 0.55));
+    const bicep = V.add(sh, V.mul(d1, L(P.upperArm) * 0.40));
+    const cut = V.add(sh, V.mul(d1, L(P.upperArm) * 0.50));
     const fore = V.add(elb, V.mul(d2, L(P.foreArm) * 0.36));
     const sleeve = side === 'R' ? 'sleeveR' : 'sleeveL';
+    const root = side === 'R' ? 'sleeveRootR' : 'sleeveRootL';
     const skinG = side === 'R' ? 'skinR' : 'skinL';
-    // deltoid + sleeve: slightly wider than the arm, because cloth is not skin
-    seg(sleeve, sh, V.add(sh, V.mul(d1, L(P.upperArm) * 0.18)), 22, 21);
-    seg(sleeve, V.add(sh, V.mul(d1, L(P.upperArm) * 0.18)), cut, 21, 17);
+    // sleeve root: extends ~26 units into the chest so the union never opens
+    // an armpit void — drawn under the shirt field, ink 0 (see drawHuman)
+    const chestDir = V.norm(V.sub(sk.chest, sh));
+    seg(root, V.add(sh, V.mul(chestDir, L(26))), sh, 15.5, 22.5);
+    // deltoid cap + sleeve: slightly wider than the arm, because cloth is not skin
+    seg(sleeve, sh, V.add(sh, V.mul(d1, L(P.upperArm) * 0.18)), 23.5, 22);
+    seg(sleeve, V.add(sh, V.mul(d1, L(P.upperArm) * 0.18)), cut, 20, 15.5);
     // the arm under the sleeve
     seg(skinG, cut, bicep, 15, 16);
     seg(skinG, bicep, elb, 16, 12);
     seg(skinG, elb, fore, 12, 13);
     seg(skinG, fore, ha, 13, 8.5);
-    seg(skinG, ha, V.add(ha, V.mul(d2, L(P.hand) * 0.60)), 9.5, 7.5);
-    const n = V.perp(d2);
-    seg(skinG, V.add(ha, V.mul(n, -5)), V.add(V.add(ha, V.mul(d2, L(P.hand) * 0.28)), V.mul(n, -15)), 5, 4);
+    seg(skinG, ha, V.add(ha, V.mul(d2, L(16))), 9, 7.5);   // wrist stub — palm overlaps it
   }
 
   /* ---- legs: trousers, then boots */
@@ -400,7 +413,7 @@ function inkRings(ctx, rings, {color, width = 2.4, alpha = 1, light = [-1, -0.75
       const facing = -((nx / nl) * lx + (ny / nl) * ly);
       const lit = clamp01(0.5 + facing * 0.5);
       const w = width * (0.5 + 0.7 * lit) * (0.85 + 0.3 * noise1(u * 41 + seed));
-      const off = (noise1(u * 17 + seed * 3.1) - 0.5) * wobble;
+      const off = (noise1(u * 17 + seed * 3.1 + getInkFrame() * 13.7) - 0.5) * (wobble + getInkJitter());
       ctx.globalAlpha = alpha * (0.40 + 0.55 * lit);
       ctx.lineWidth = Math.max(0.4, w);
       ctx.beginPath();
@@ -452,6 +465,7 @@ export function drawHuman(ctx, o) {
   const {
     base, scale: S, p = pose(), expr = EXPR.neutral, facing = 1, alpha = 1,
     light = [-1, -0.78], cell = 2.2,
+    curlNear = 0.3, gripNear = 0, curlFar = 0.25,
   } = o;
   const sk = skeleton(base, p, S, facing);
   const L = sk.L;
@@ -497,38 +511,27 @@ export function drawHuman(ctx, o) {
       ctx.save();
       ringPath(ctx, farRings);
       ctx.clip();
-      ctx.globalAlpha = 0.22;
+      ctx.globalAlpha = 0.13;
       ctx.fillStyle = PALETTE.ink;
       ctx.fillRect(...(() => { const b = trouser.box; return [b.x0 - 5, b.y0 - 5, b.x1 - b.x0 + 10, b.y1 - b.y0 + 10]; })());
       ctx.restore();
     }
-    // fly stitching
-    const navel = X(V.add(sk.waist, [0, L(29)]));
-    const fly = X(V.add(sk.pelvisC, [0, L(20)]));
-    ctx.save();
-    ctx.globalAlpha = 0.35;
-    ctx.strokeStyle = CLOTH.trouserShade;
-    ctx.lineWidth = Math.max(1.5, 1.6 * S);
-    ctx.beginPath();
-    ctx.moveTo(navel[0] + L(7), navel[1]);
-    ctx.lineTo(fly[0] + L(4), fly[1]);
-    ctx.stroke();
-    ctx.restore();
-    // thigh crease: a soft line on each leg from the crotch down
-    for (const side of ['R', 'L']) {
+    // thigh crease: near leg only, along the femur midline, 55% of its length
+    {
+      const side = 'R';
       const hip = side === 'R' ? sk.hipR : sk.hipL;
       const kn = side === 'R' ? sk.kneeR : sk.kneeL;
-      const p0 = X(V.add(hip, V.mul(V.norm(V.sub(kn, hip)), L(28))));
-      const p1 = X(V.add(kn, V.mul(V.norm(V.sub(kn, hip)), L(-20))));
-      const n = V.norm(V.sub(kn, hip));
-      const m = V.perp(n);
+      const d = V.norm(V.sub(kn, hip));
+      const p0 = X(V.add(hip, V.mul(d, L(30))));
+      const p1 = X(V.add(hip, V.mul(d, L(P.thigh * 0.55))));
+      const m = V.perp(d);
       ctx.save();
-      ctx.globalAlpha = 0.30;
-      ctx.strokeStyle = side === 'R' ? CLOTH.trouserShade : '#232B33';
-      ctx.lineWidth = Math.max(1.2, 1.5 * S);
+      ctx.globalAlpha = 0.20;
+      ctx.strokeStyle = CLOTH.trouserShade;
+      ctx.lineWidth = Math.max(1.2, 1.4 * S);
       ctx.beginPath();
-      ctx.moveTo(p0[0] + m[0] * L(10), p0[1] + m[1] * L(10));
-      ctx.lineTo(p1[0] + m[0] * L(7), p1[1] + m[1] * L(7));
+      ctx.moveTo(p0[0] + m[0] * L(9), p0[1] + m[1] * L(9));
+      ctx.lineTo(p1[0] + m[0] * L(6), p1[1] + m[1] * L(6));
       ctx.stroke();
       ctx.restore();
     }
@@ -549,15 +552,23 @@ export function drawHuman(ctx, o) {
   region(ctx, G.bootL, opts(CLOTH.shoe, CLOTH.shoeLit, '#0D0A09', {ink: 2.0, inkAlpha: 0.8, seed: 5.3}));
   region(ctx, G.bootR, opts(CLOTH.shoeLit, '#4A3D34', CLOTH.shoe, {ink: 2.2, inkAlpha: 0.9, seed: 6.9}));
 
+  /* ---- sleeve roots: extend into the chest so the union never opens an
+     armpit void. Drawn under the shirt field, ink 0 — cloth-colored, not inked */
+  region(ctx, G.sleeveRootL, opts(CLOTH.shirtShade, CLOTH.shirt, CLOTH.shirtShade, {ink: 0, inkAlpha: 0}));
+  region(ctx, G.sleeveRootR, opts(CLOTH.shirt, CLOTH.shirtLit, CLOTH.shirtShade, {ink: 0, inkAlpha: 0}));
+
   /* ---- far arm, behind the torso */
   region(ctx, G.sleeveL, opts(CLOTH.shirtShade, CLOTH.shirt, CLOTH.trouserShade, {ink: 1.8, inkAlpha: 0.7, seed: 7.7}));
+  drawSleeveHem(ctx, sk, 'L', S);
   region(ctx, G.skinL, opts(SKIN.shade, SKIN.base, SKIN.deep, {ink: 1.9, inkAlpha: 0.75, seed: 8.1}));
+  drawHand2(ctx, sk, 'L', S, {curl: curlFar, dim: true});
 
   /* ---- the shirt: a tailored closed silhouette, drawn after the trousers */
   drawShirtPath(ctx, sk, S, light);
 
   /* ---- near arm in front of the torso */
   region(ctx, G.sleeveR, opts(CLOTH.shirt, CLOTH.shirtLit, CLOTH.shirtShade, {ink: 2.2, inkAlpha: 0.9, seed: 9.3}));
+  drawSleeveHem(ctx, sk, 'R', S);
   const nearSkin = region(ctx, G.skinR, opts(SKIN.base, SKIN.lit, SKIN.shade, {ink: 2.2, inkAlpha: 0.9, seed: 4.1}));
   if (nearSkin) {
     const elb = X(sk.elbowR), ha = X(sk.handR);
@@ -569,9 +580,11 @@ export function drawHuman(ctx, o) {
     inkStroke(ctx, [V.add(V.mix(elb, ha, 0.86), V.mul(n, w * 0.7)), V.add(V.mix(elb, ha, 0.9), V.mul(n, -w * 0.7))],
       {color: SKIN.ink, width: 1.3 * Math.max(0.7, S / 0.7), alpha: 0.3, taper: 0.4});
   }
+  drawHand2(ctx, sk, 'R', S, {curl: curlNear, grip: gripNear, dim: false}, X);
 
   /* ---- neck shadow, head, face */
   const neckR = region(ctx, G.skin, opts(SKIN.base, SKIN.lit, SKIN.shade, {ink: 1.6, inkAlpha: 0.45, seed: 11.1}));
+  drawJawShadow(ctx, sk, X, S);
   drawHead(ctx, sk, X, S, {light});
   drawFace(ctx, sk, expr, {scale: S});
 
@@ -589,8 +602,8 @@ function drawCollar(ctx, sk, X, S) {
     [nk[0] - w * 0.5, nk[1] + w * 0.62],
     [nk[0] + w * 0.35, nk[1] + w * 0.55],
     [nk[0] + w * 1.45, nk[1] - w * 0.12],
-    [nk[0] + w * 0.9, nk[1] - w * 0.42],
-    [nk[0] - w * 0.95, nk[1] - w * 0.45],
+    [nk[0] + w * 0.9, nk[1] - w * 1.15],   // overlaps the neck base by ~30 units — no seam
+    [nk[0] - w * 0.95, nk[1] - w * 1.15],
   ];
   poly(ctx, pts, {fill: CLOTH.shirtShade});
   inkStroke(ctx, [pts[0], pts[1], pts[2], pts[3]], {color: PALETTE.ink, width: 1.8 * Math.max(0.7, S / 0.7), alpha: 0.5, taper: 0.3});
@@ -672,13 +685,13 @@ function drawHair(ctx, sk, hR, wR, S) {
     const grow = 0.060 + 0.070 * Math.sin(u * Math.PI * 1.15) + 0.008 * Math.sin(u * 7.3 + 1.7);
     cap.push([Math.cos(a) * wR * (1.05 + grow), -hR * 1.0 * Math.sin(a) - hR * 0.02]);
   }
-  cap.push([-wR * 1.14, hR * 0.30]);
-  cap.push([-wR * 1.06, hR * 0.04]);
+  cap.push([-wR * 1.10, hR * 0.10]);
+  cap.push([-wR * 1.02, hR * 0.02]);
   cap.push([-wR * 0.66, -hR * 0.58]);
   cap.push([-wR * 0.10, -hR * 0.80]);
   cap.push([wR * 0.62, -hR * 0.66]);
   cap.push([wR * 1.04, -hR * 0.10]);
-  cap.push([wR * 1.06, hR * 0.18]);
+  cap.push([wR * 1.02, hR * 0.09]);
 
   ctx.save();
   ctx.beginPath();
@@ -723,7 +736,7 @@ export const EXPR = {
   tired: {brow: -0.15, lid: 0.5, mouth: -0.1, mouthW: 0.95, smile: -0.15, open: 0.0, gaze: 0, gazeY: 0.3},
   strain: {brow: 0.85, lid: 0.3, mouth: -0.5, mouthW: 0.78, smile: -0.3, open: 0.12, gaze: 0, gazeY: 0.2},
   surprise: {brow: -0.7, lid: 0.0, mouth: 0.3, mouthW: 0.7, smile: 0.0, open: 0.7, gaze: 0, gazeY: 0},
-  soft: {brow: -0.1, lid: 0.34, mouth: 0.2, mouthW: 1.05, smile: 0.55, open: 0.05, gaze: 0, gazeY: 0},
+  soft: {brow: -0.1, lid: 0.26, mouth: 0.2, mouthW: 1.05, smile: 0.55, open: 0.05, gaze: 0, gazeY: 0},
   wonder: {brow: -0.55, lid: 0.06, mouth: 0.25, mouthW: 0.82, smile: 0.2, open: 0.15, gaze: 0, gazeY: -0.6},
   close: {brow: 0.12, lid: 0.6, mouth: -0.05, mouthW: 0.9, smile: 0.06, open: 0.0, gaze: 0, gazeY: 0.1},
   frown: {brow: 0.5, lid: 0.3, mouth: -0.3, mouthW: 0.88, smile: -0.5, open: 0.05, gaze: 0, gazeY: 0.2},
@@ -748,8 +761,8 @@ function drawFace(ctx, sk, e, {scale: S, alpha = 1}) {
   ctx.globalAlpha *= alpha;
 
   const eyeY = -0.115;
-  const farX = -0.42;
-  const nearX = 0.20;
+  const farX = -0.315;      // exactly one eye-width between the inner corners
+  const nearX = 0.315;
   const px = Math.max(0.7, S / 0.7);
 
   const eye = (cx, cy, k) => {
@@ -892,20 +905,221 @@ function drawFace(ctx, sk, e, {scale: S, alpha = 1}) {
   ctx.fill();
   ctx.restore();
 
-  // cheek plane
+  // cheek plane — pulled down-jaw, lower alpha (it read as noise)
   ctx.save();
-  ctx.globalAlpha *= 0.20;
+  ctx.globalAlpha *= 0.12;
   ctx.fillStyle = SKIN.shade;
   ctx.beginPath();
-  ctx.moveTo(wR * 0.64, hR * 0.30);
-  ctx.quadraticCurveTo(wR * 0.72, hR * 0.62, wR * 0.40, hR * 0.86);
-  ctx.lineTo(wR * 0.26, hR * 0.90);
-  ctx.quadraticCurveTo(wR * 0.52, hR * 0.70, wR * 0.42, hR * 0.30);
+  ctx.moveTo(wR * 0.62, hR * 0.44);
+  ctx.quadraticCurveTo(wR * 0.70, hR * 0.66, wR * 0.40, hR * 0.88);
+  ctx.lineTo(wR * 0.26, hR * 0.92);
+  ctx.quadraticCurveTo(wR * 0.50, hR * 0.74, wR * 0.42, hR * 0.44);
   ctx.fill();
   ctx.restore();
 
   ctx.restore();
 }
+
+/* ------------------------------------------------------------------ extras */
+
+/** a soft triple ellipse under the chin — the collar reads as cloth, not a cut */
+function drawJawShadow(ctx, sk, X, S) {
+  const nk = X(sk.neck);
+  const wR = P.neckR * S;
+  for (const [k, a] of [[1.0, 0.15], [0.72, 0.09], [0.48, 0.06]]) {
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.fillStyle = SKIN.deep;
+    ctx.beginPath();
+    ctx.ellipse(nk[0], nk[1] + sk.L(6), wR * 1.5 * k, wR * 0.42 * k + 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+/** the sleeve's U-hem: inked on the front 60% only, alpha 0.55 — never a chord */
+function drawSleeveHem(ctx, sk, side, S) {
+  const L = sk.L;
+  const sh = side === 'R' ? sk.armRootR : sk.armRootL;
+  const elb = side === 'R' ? sk.elbowR : sk.elbowL;
+  const d1 = V.norm(V.sub(elb, sh));
+  const cutC = V.add(sh, V.mul(d1, L(P.upperArm * 0.50)));
+  const n = V.perp(d1);
+  const rH = L(14.5);
+  const pA = V.add(cutC, V.mul(n, -rH));
+  const pB = V.add(cutC, V.mul(n, rH));
+  const ctrl = V.add(cutC, V.mul(d1, rH * 0.9));
+  ctx.save();
+  const facing = sk.flip >= 0 ? 1 : -1;
+  const minX = Math.min(pA[0], pB[0]), maxX = Math.max(pA[0], pB[0]);
+  const yTop = Math.min(pA[1], pB[1], ctrl[1]) - 10;
+  const yH = Math.abs(ctrl[1] - cutC[1]) + rH + 20;
+  if (facing > 0) ctx.rect(minX + (maxX - minX) * 0.4, yTop, (maxX - minX) * 0.68, yH);
+  else ctx.rect(minX - (maxX - minX) * 0.08, yTop, (maxX - minX) * 0.68, yH);
+  ctx.clip();
+  ctx.globalAlpha = 0.55;
+  ctx.strokeStyle = PALETTE.ink;
+  ctx.lineWidth = Math.max(1.1, 1.4 * S);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(pA[0], pA[1]);
+  ctx.quadraticCurveTo(ctrl[0], ctrl[1], pB[0], pB[1]);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/**
+ * Hand v2 — construction, not cosmetics. Palm = a tapered box with a knuckle
+ * arc (middle highest); four segmented finger capsules on the standard fan
+ * (middle longest, index ≈ ring, pinky shortest); thumb from below the palm
+ * midpoint at ~45°, two segments, shallow concave web. Per-finger curl.
+ * Stops at "expressive", never "anatomical".
+ */
+function drawHand2(ctx, sk, side, S, {curl = 0.3, grip = 0, dim = false} = {}, X) {
+  const L = sk.L;
+  const wristRaw = side === 'R' ? sk.handR : sk.handL;
+  const elbRaw = side === 'R' ? sk.elbowR : sk.elbowL;
+  const w0 = X ? X(wristRaw) : wristRaw;
+  const e0 = X ? X(elbRaw) : elbRaw;
+  const d2 = V.norm(V.sub(w0, e0));
+  const n = V.perp(d2);
+  const handLen = P.hand * L;
+  const wB = 0.150 * handLen, wM = 0.188 * handLen, wK = 0.166 * handLen;
+  const knuckle = V.add(w0, V.mul(d2, 0.32 * handLen));
+  const sgn = side === 'R' ? -1 : 1;   // thumb side; fingers fan in +n
+
+  const fill = dim ? SKIN.shade : SKIN.base;
+  const fillLit = dim ? SKIN.base : SKIN.lit;
+  const inkW = Math.max(1.2, 1.7 * S);
+
+  const strokeSeg = (a, b, w, c) => {
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.globalAlpha = dim ? 0.55 : 0.75;
+    ctx.lineWidth = w + 2.3;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    ctx.strokeStyle = c;
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  };
+
+  /* ---- palm: a tapered closed shape with a knuckle-arc top */
+  const kTop = V.add(knuckle, V.mul(d2, 0.080 * handLen));
+  const palmPts = [
+    V.add(w0, V.mul(n, -wB)),
+    V.add(w0, V.add(V.mul(d2, 0.16 * handLen), V.mul(n, -wM))),
+    V.add(knuckle, V.mul(n, -wK)),
+    V.add(kTop, V.mul(n, 0.30 * handLen * 0 + wK * 0.55)),
+    V.add(kTop, V.mul(n, -wK * 0.55)),
+    V.add(knuckle, V.mul(n, wK)),
+    V.add(w0, V.add(V.mul(d2, 0.16 * handLen), V.mul(n, wM))),
+    V.add(w0, V.mul(n, wB)),
+  ];
+  ctx.save();
+  ctx.globalAlpha = dim ? 0.9 : 1;
+  const pg = ctx.createLinearGradient(w0[0], w0[1], knuckle[0] + d2[0] * handLen * 0.1, knuckle[1] + d2[1] * handLen * 0.1);
+  pg.addColorStop(0, fillLit);
+  pg.addColorStop(0.55, fill);
+  pg.addColorStop(1, dim ? fill : SKIN.shade);
+  ctx.fillStyle = pg;
+  ctx.beginPath();
+  ctx.moveTo(palmPts[0][0], palmPts[0][1]);
+  for (let i = 1; i < palmPts.length; i++) ctx.lineTo(palmPts[i][0], palmPts[i][1]);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = PALETTE.ink;
+  ctx.globalAlpha = dim ? 0.6 : 0.78;
+  ctx.lineWidth = inkW;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  ctx.restore();
+
+  /* ---- four fingers: proximal + distal capsules on the standard fan */
+  const fan = [[-0.088, 0.40], [-0.030, 0.46], [0.028, 0.44], [0.088, 0.33]];   // offset (frac handLen) × length (frac handLen)
+  const tips = [];
+  for (let i = 0; i < 4; i++) {
+    const [off, lenF] = fan[i];
+    const fl = P.hand * L * lenF;
+    const spread = (off / 0.088) * 0.30;                    // fan outward
+    const dProx = [d2[0] * Math.cos(spread) - d2[1] * Math.sin(spread), d2[0] * Math.sin(spread) + d2[1] * Math.cos(spread)];
+    const curlI = curl * (i === 3 ? 1.25 : 1);
+    const bend = -curlI * 0.85;                             // distal hooks toward the palm
+    const dDist = [dProx[0] * Math.cos(bend) - dProx[1] * Math.sin(bend), dProx[0] * Math.sin(bend) + dProx[1] * Math.cos(bend)];
+    const base = V.add(knuckle, V.add(V.mul(d2, 0.02 * handLen), V.mul(n, off * handLen)));
+    const p1 = V.add(base, V.mul(dProx, fl * 0.55));
+    const tip = V.add(p1, V.mul(dDist, fl * 0.45));
+    const wSeg = (i === 3 ? 0.072 : 0.084) * handLen;
+    strokeSeg(base, p1, wSeg, fill);
+    strokeSeg(p1, tip, wSeg * 0.78, fill);
+    tips.push(tip);
+    // one crease at the finger's mid joint
+    const cn = V.perp(dProx);
+    ctx.save();
+    ctx.globalAlpha = 0.32;
+    ctx.strokeStyle = SKIN.ink;
+    ctx.lineWidth = Math.max(0.8, 1.1 * S);
+    ctx.beginPath();
+    ctx.moveTo(p1[0] - cn[0] * wSeg * 0.38, p1[1] - cn[1] * wSeg * 0.38);
+    ctx.lineTo(p1[0] + cn[0] * wSeg * 0.38, p1[1] + cn[1] * wSeg * 0.38);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---- thumb: below the palm midpoint, ~45°, two segments + concave web */
+  const tBase = V.add(w0, V.add(V.mul(d2, 0.115 * handLen), V.mul(n, -sgn * wB * 0.92)));
+  const tSpread = sgn * 0.78;                               // ~45° away from the fingers
+  const dT1 = [d2[0] * Math.cos(-tSpread) - d2[1] * Math.sin(-tSpread), d2[0] * Math.sin(-tSpread) + d2[1] * Math.cos(-tSpread)];
+  const tBend = -(0.55 + curl * 0.45);
+  const dT2 = [dT1[0] * Math.cos(tBend) - dT1[1] * Math.sin(tBend), dT1[0] * Math.sin(tBend) + dT1[1] * Math.cos(tBend)];
+  const tJoint = V.add(tBase, V.mul(dT1, 0.205 * handLen));
+  const tTip = V.add(tJoint, V.mul(dT2, 0.165 * handLen));
+  strokeSeg(tBase, tJoint, 0.088 * handLen, fill);
+  strokeSeg(tJoint, tTip, 0.074 * handLen, fill);
+  // the web: a shallow concave curve from the thumb base to the index base
+  const idxBase = V.add(knuckle, V.add(V.mul(d2, 0.02 * handLen), V.mul(n, -0.088 * handLen)));
+  ctx.save();
+  ctx.globalAlpha = 0.42;
+  ctx.strokeStyle = SKIN.ink;
+  ctx.lineWidth = Math.max(0.9, 1.2 * S);
+  ctx.beginPath();
+  ctx.moveTo(tBase[0], tBase[1]);
+  ctx.quadraticCurveTo(
+    (tBase[0] + idxBase[0]) / 2 - d2[0] * 6,
+    (tBase[1] + idxBase[1]) / 2 - d2[1] * 6,
+    idxBase[0], idxBase[1],
+  );
+  ctx.stroke();
+  ctx.restore();
+
+  /* ---- grip tells: finger arcs over the rim when the cup is held */
+  if (grip > 0.6) {
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    ctx.strokeStyle = SKIN.ink;
+    ctx.lineWidth = Math.max(1.0, 1.3 * S);
+    for (let i = 0; i < 3; i++) {
+      const c = V.add(tips[i], V.mul(d2, 0.02 * handLen));
+      ctx.beginPath();
+      ctx.arc(c[0], c[1], 0.052 * handLen, -Math.PI * 0.62, Math.PI * 0.12);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ---- knuckle arc: the one honest "box" line across the back of the hand */
+  ctx.save();
+  ctx.globalAlpha = dim ? 0.4 : 0.55;
+  ctx.strokeStyle = SKIN.ink;
+  ctx.lineWidth = Math.max(0.9, 1.2 * S);
+  ctx.beginPath();
+  ctx.moveTo(kTop[0] - n[0] * wK * 0.8, kTop[1] - n[1] * wK * 0.8);
+  ctx.quadraticCurveTo(knuckle[0] + d2[0] * 0.115 * handLen, knuckle[1] + d2[1] * 0.115 * handLen,
+    kTop[0] + n[0] * wK * 0.8, kTop[1] + n[1] * wK * 0.8);
+  ctx.stroke();
+  ctx.restore();
+}
+
 
 /* ========================================================================
  * THE SHIRT — a tailored closed silhouette, not a capsule union
@@ -934,7 +1148,7 @@ const catmull = (pts, seg = 6) => {
  * shoulder tip, pinches under the armhole, carries the chest at its widest,
  * pulls in at the waist and flares again at the hem.
  */
-function shirtOutline(sk) {
+function shirtOutline(sk, squash = 1) {
   const {pelvis, neck, chest} = sk;
   const L = sk.L;
   const upAxis = V.norm(V.sub(neck, pelvis));
@@ -942,6 +1156,9 @@ function shirtOutline(sk) {
   const flip = sk.flip;
   // depth up from the pelvis in pixels, so the shape survives leans and squashes
   const dUp = (units) => V.mul(upAxis, L(units));
+  // FFD chest row: the yoke "breathes" with pose.squash — tall/thin phase pulls the
+  // rib row in; full phase lets it out. Two control rows, no new geometry pipeline.
+  const ffd = (squash - 1) / 0.02;          // +1 = fully stretched, -1 = fully compressed
   const P = (depth, lateral) => V.add(pelvis, V.add(dUp(depth), V.mul(perp, L(lateral) * flip)));
 
   // right side, from the neck down to the hem — depth is measured up from the pelvis
@@ -949,13 +1166,13 @@ function shirtOutline(sk) {
     P(239, 17),   // base of the neck
     P(238, 34),   // yoke slope
     P(231, 47),   // yoke turn
-    P(223, 68),   // shoulder tip (under the deltoid cap)
-    P(206, 63),   // armhole corner
-    P(186, 56),   // chest — widest line
-    P(158, 49),
-    P(127, 44),   // waist
-    P(99, 45),    // hem pull-in
-    P(78, 50),    // hem flare
+    P(223, 68 - ffd * 1.2),   // shoulder tip (under the deltoid cap)
+    P(206, 63 - ffd * 2.2),   // armhole corner
+    P(186, 56 - ffd * 3.4),   // chest — widest line
+    P(158, 49 - ffd * 2.0),
+    P(127, 44 - ffd * 0.6),   // waist
+    P(99, 45 + ffd * 0.8),    // hem pull-in
+    P(78, 50 + ffd * 0.6),    // hem flare
     P(63, 47),    // hem bottom corner
   ];
   const bottom = [P(58, 30), P(55, 12), P(55, 0)];   // the hem's shallow curve
@@ -970,8 +1187,8 @@ function shirtOutline(sk) {
   return catmull([...right, ...bottom, ...left], 7);
 }
 
-function drawShirtPath(ctx, sk, S, light) {
-  const outline = shirtOutline(sk);
+function drawShirtPath(ctx, sk, S, light, squash = 1) {
+  const outline = shirtOutline(sk, squash);
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const [x, y] of outline) {
     x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);

@@ -44,3 +44,12 @@ video_law1_shorts/ledger/output/stills/
 video_law1_shorts/ledger/output/voice-g3.wav
 video_law1_shorts/ledger/output/master-g3*.wav
 video_law1_shorts/__pycache__/
+
+# Stickman Video Director skill (kaomei/stickman-video-director), installed via
+# `npx skills add`. The ~564 MB copy is regenerable from skills-lock.json at the
+# pinned commit (c39778a) — see STICKMAN_SKILL.md. Do not commit the copy.
+.agents/skills/directing-stickman-videos/
+.claude/skills/directing-stickman-videos
+
+# Local tooling for this sandbox (ffmpeg via a PyPI venv + an ffprobe shim).
+.tools/

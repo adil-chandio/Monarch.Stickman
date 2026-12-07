@@ -4,8 +4,7 @@ import os, subprocess
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.path.join(ROOT, "audio_v2")
-FF = "/tmp/v/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
-
+from ffbin import FF  # portable ffmpeg lookup (see ffbin.py)
 LEAD = 0.30
 GAP = 0.26
 TAIL = 1.60

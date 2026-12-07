@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "v3out")
 SFX_DIR = os.path.join(ROOT, "audio_v4", "sfx_py")
 os.makedirs(OUT, exist_ok=True)
-FF = "/tmp/v/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
+from ffbin import FF  # portable ffmpeg lookup (see ffbin.py)
 SR = 48000
 rng = np.random.default_rng(777)
 

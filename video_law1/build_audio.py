@@ -12,8 +12,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.path.join(ROOT, "audio")
 OUT = os.path.join(ROOT, "out")
 os.makedirs(OUT, exist_ok=True)
-FF = "/tmp/venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
-
+from ffbin import FF  # portable ffmpeg lookup (see ffbin.py)
 SR = 44100
 
 

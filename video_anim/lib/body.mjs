@@ -212,8 +212,10 @@ export function skeleton(base, p, S = 1, flip = 1) {
   // solves inside the ribcage and the figure looks like it is holding its ribs
   const armRootR = add(shoulderR, mul(rot([1, 0], lean + R(p.shoulderTilt ?? 0)), L(14) * flip));
   const armRootL = sub(shoulderL, mul(rot([1, 0], lean + R(p.shoulderTilt ?? 0)), L(14) * flip));
-  const armR = solve(armRootR, p.handR, P.upperArm, P.foreArm, 1, p.armR ?? 80, P.upperArm + P.foreArm * 0.92, p.handR !== undefined);
-  const armL = solve(armRootL, p.handL, P.upperArm, P.foreArm, -1, p.armL ?? 100, P.upperArm + P.foreArm * 0.92, p.handL !== undefined);
+  const armRBend = p.armRBend ?? 1;
+  const armLBend = p.armLBend ?? -1;
+  const armR = solve(armRootR, p.handR, P.upperArm, P.foreArm, armRBend, p.armR ?? 80, P.upperArm + P.foreArm * 0.92, p.handR !== undefined);
+  const armL = solve(armRootL, p.handL, P.upperArm, P.foreArm, armLBend, p.armL ?? 100, P.upperArm + P.foreArm * 0.92, p.handL !== undefined);
   const legR = solve(hipR, p.footR, P.thigh, P.shin, 1, p.legR ?? 84, P.thigh + P.shin * 0.99, p.footR !== undefined);
   const legL = solve(hipL, p.footL, P.thigh, P.shin, -1, p.legL ?? 96, P.thigh + P.shin * 0.99, p.footL !== undefined);
 
@@ -224,8 +226,8 @@ export function skeleton(base, p, S = 1, flip = 1) {
     }
     return R(fallback);
   };
-  const aR = footAngle(legR.end, p.footR, 78);
-  const aL = footAngle(legL.end, p.footL, 78);
+  const aR = p.footAR !== undefined ? R(p.footAR) : footAngle(legR.end, p.footR, 78);
+  const aL = p.footAL !== undefined ? R(p.footAL) : footAngle(legL.end, p.footL, 78);
 
   return {
     S, flip, P, L,
@@ -235,6 +237,7 @@ export function skeleton(base, p, S = 1, flip = 1) {
     elbowR: armR.mid, handR: armR.end, elbowL: armL.mid, handL: armL.end,
     kneeR: legR.mid, ankleR: legR.end, kneeL: legL.mid, ankleL: legL.end,
     footAR: aR, footAL: aL,
+    hairStrands: p.hairStrands,
   };
 }
 
@@ -319,8 +322,8 @@ export function flesh(sk) {
 
     // boot: heel block, instep, toe. The sole sits flat on the floor.
     const a = side === 'R' ? sk.footAR : sk.footAL;
-    const dir = [Math.cos(a), Math.sin(a)];
-    const up = [-Math.sin(a), Math.cos(a)];
+    const dir = [Math.cos(a) * sk.flip, Math.sin(a)];
+    const up = [-dir[1], dir[0]];
     const heel = V.add(an, V.mul(dir, -L(P.foot * 0.18)));
     const toe = V.add(an, V.mul(dir, L(P.foot * 0.80)));
     const g = side === 'R' ? 'bootR' : 'bootL';

@@ -35,9 +35,9 @@ const FFMPEG = process.env.FFMPEG
     ? '/tmp/v/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2'
     : 'ffmpeg');
 
-const S = 0.92;                    // the man: rig units -> pixels
+const S = 1.24;                    // the man: rig units -> pixels (he owns the frame now)
 const FEET = 1780;                 // floor line the boot soles stand on
-const BASE_Y = FEET - (740 - 360) * S;
+const BASE_Y = FEET - (740 - 360) * S;   // 1780 - 471 = 1309; head centre ~965
 const CHAR_X = 610;                // he stands to the table's right, facing it and the window
 const CUP_TABLE = [330, 1308];
 const PHOTO_TABLE = [480, 1334];
@@ -53,19 +53,20 @@ const mix2 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
 /* ------------------------------------------------------------------ camera */
 
 function camera(t) {
+  // [time, zoom, cx, cy] — the cut is invisible, the light does the editing
   const keys = [
-    [0.0, 1.34, 520, 1235],
-    [3.4, 1.34, 520, 1235],
-    [4.6, 1.42, 505, 1265],
-    [6.6, 1.50, 575, 1300],
-    [9.0, 1.56, 580, 1300],
-    [12.3, 1.62, 555, 1305],
-    [13.8, 1.78, 530, 1300],
-    [16.3, 2.12, 505, 1210],
-    [19.6, 1.92, 505, 1225],
-    [20.8, 1.46, 540, 1280],
-    [24.0, 1.36, 520, 1250],
-    [30.0, 1.36, 520, 1250],
+    [0.0, 2.60, 462, 1302],
+    [2.4, 2.60, 462, 1302],
+    [4.8, 1.17, 532, 1178],
+    [6.6, 1.32, 566, 1252],
+    [9.0, 1.48, 576, 1268],
+    [12.2, 1.57, 552, 1272],
+    [13.8, 1.85, 522, 1256],
+    [16.4, 2.12, 532, 1012],
+    [19.6, 2.00, 532, 1012],
+    [21.2, 1.52, 550, 1150],
+    [24.2, 1.26, 522, 1180],
+    [30.0, 1.33, 528, 1158],
   ];
   let zoom = keys[0][1], cx = keys[0][2], cy = keys[0][3];
   for (let i = 0; i < keys.length - 1; i++) {
@@ -75,11 +76,34 @@ function camera(t) {
       const u = clamp01((t - t0) / (t1 - t0));
       const k = u * u * (3 - 2 * u);
       zoom = lerp(z0, z1, k); cx = lerp(x0, x1, k); cy = lerp(y0, y1, k);
-      break;
     }
-    if (t > keys[keys.length - 1][0]) { zoom = keys[keys.length - 1][1]; cx = keys[keys.length - 1][2]; cy = keys[keys.length - 1][3]; }
   }
+  if (t > keys[keys.length - 1][0]) { zoom = keys[keys.length - 1][1]; cx = keys[keys.length - 1][2]; cy = keys[keys.length - 1][3]; }
+  // handheld breath: never a ruler-straight move
+  cx += Math.sin(t * 0.55) * 2.3 + Math.sin(t * 1.31 + 1.7) * 1.0;
+  cy += Math.cos(t * 0.47 + 0.6) * 2.1 + Math.cos(t * 1.13 + 0.3) * 0.9;
+  zoom *= 1 + 0.0035 * Math.sin(t * 1.35 + 0.4);
   return {zoom, cx, cy};
+}
+
+/** the grade: warm key, cool fill — cinema contrast without clipping anything */
+function grade(ctx, W, H, t) {
+  ctx.save();
+  // warm key from the upper left
+  ctx.globalCompositeOperation = 'soft-light';
+  const warm = ctx.createLinearGradient(0, 0, W * 0.72, H * 0.78);
+  warm.addColorStop(0, 'rgba(255,196,120,0.55)');
+  warm.addColorStop(0.45, 'rgba(220,190,160,0.18)');
+  warm.addColorStop(1, 'rgba(90,110,135,0.35)');
+  ctx.fillStyle = warm;
+  ctx.fillRect(0, 0, W, H);
+  // cool fill in the lower right so the blacks breathe teal
+  const cool = ctx.createRadialGradient(W * 0.95, H * 0.95, 40, W * 0.95, H * 0.95, H * 0.95);
+  cool.addColorStop(0, 'rgba(38,62,84,0.5)');
+  cool.addColorStop(1, 'rgba(38,62,84,0)');
+  ctx.fillStyle = cool;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
 }
 
 /* --------------------------------------------------------------- character */
@@ -105,18 +129,16 @@ function charState(t) {
 
   // tea
   const raise = tri(t, 8.7, 9.5, 10.9, 11.9);
-  const cupPos = mix2(CUP_TABLE, [x - 24, BASE_Y - 214], raise);
+  const cupPos = mix2(CUP_TABLE, [x - 26, BASE_Y - 316], raise);
   const teaTarget = mix2(walkR, cupPos, raise);
 
   // photograph
   const photoHeld = tri(t, 12.8, 13.9, 19.9, 21.1);
-  const photoHold = [x - 138, BASE_Y - 182];
+  const photoHold = [x - 142, BASE_Y - 232];
   const photoTarget = mix2(walkR, photoHold, photoHeld);
 
-  // bend +1 = hanging arm (elbow out), -1 = raised hand (elbow drops). Sweep it
-  // through 0 as the action ramps so the elbow never pops.
-  const bendU = Math.max(raise, photoHeld);
-  const armRBend = 1 - 2 * bendU;
+  // bend stays +1 throughout: the elbow always drops below the shoulder–hand line.
+  // Sweeping the bend through zero made the elbow pop above the head (a salute).
   const useRest = raise < 0.02 && photoHeld < 0.02;
   const handR = useRest
     ? (walking ? walkR : mix2(walkR, restR, settle))
@@ -173,7 +195,6 @@ function charState(t) {
       squash: breathe,
       handR, handL, footR, footL,
       footAR, footAL,
-      armRBend,
       hairStrands,
     }),
     gaze, gazeY,
@@ -206,13 +227,13 @@ export function drawFrame(ctx, t) {
   const held = sstep(12.8, 13.9, t) * (1 - sstep(19.9, 21.0, t));
   if (held > 0.02) {
     const pos = mix2(PHOTO_TABLE, st.photoHold, held);
-    paintPhoto(ctx, pos[0], pos[1], 66, 46, {tilt: lerp(-0.05, flip * 0.52, held), lift: held});
+    paintPhoto(ctx, pos[0], pos[1], 88, 60, {tilt: lerp(-0.05, flip * 0.52, held), lift: held});
   } else {
     // lying flat on the table, foreshortened into the surface
     ctx.save();
     ctx.translate(PHOTO_TABLE[0], PHOTO_TABLE[1]);
     ctx.scale(1, 0.44);
-    paintPhoto(ctx, 0, 0, 66, 60, {tilt: -0.05});
+    paintPhoto(ctx, 0, 0, 88, 80, {tilt: -0.05});
     ctx.restore();
   }
 
@@ -223,8 +244,8 @@ export function drawFrame(ctx, t) {
 
   ctx.restore();
 
-  // grade: one soft vignette, a whisper of paper grain, a faint projector flicker
-  vignette(ctx, W, H, {strength: 0.235 + 0.02 * Math.sin(t * 0.6)});
+  grade(ctx, W, H, t);
+  vignette(ctx, W, H, {strength: 0.26 + 0.02 * Math.sin(t * 0.6)});
   // film grain: a scatter of warm and cold flecks, seeded per frame
   const seed = Math.floor(t * FPS);
   for (let i = 0; i < 300; i++) {
@@ -236,6 +257,18 @@ export function drawFrame(ctx, t) {
     ctx.fillRect(x, y, 1.5, 1.5);
   }
   flicker(ctx, W, H, t);
+  // fade in from black; fade out to black for the last 0.9s
+  if (t < 1.15) {
+    ctx.save();
+    ctx.fillStyle = `rgba(8,7,6,${1 - sstep(0.15, 1.15, t)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  } else if (t > 29.0) {
+    ctx.save();
+    ctx.fillStyle = `rgba(8,7,6,${sstep(29.0, 30.0, t)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
 }
 
 /* -------------------------------------------------------------------- main */

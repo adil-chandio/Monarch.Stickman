@@ -525,11 +525,11 @@ export function paintDust(ctx, t, {n = 34} = {}) {
     // drift down-right along the shaft direction
     const x = lerp(wx0 + 30, wx1 + 340, u) + Math.sin(t * 0.7 + i) * 12;
     const y = lerp(wy0 + 60, wy1 + 420, u * 0.92 + v * 0.18);
-    const a = 0.05 + 0.11 * Math.abs(Math.sin(t * 0.9 + i * 2.6)) * (1 - u * 0.55);
+    const a = 0.04 + 0.085 * Math.abs(Math.sin(t * 0.9 + i * 2.6)) * (1 - u * 0.55);
     ctx.globalAlpha = a;
     ctx.fillStyle = '#FFEFC8';
     ctx.beginPath();
-    ctx.arc(x, y, 1.6 + noise1(seed + 3) * 1.9, 0, Math.PI * 2);
+    ctx.arc(x, y, 0.9 + noise1(seed + 3) * 1.2, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();

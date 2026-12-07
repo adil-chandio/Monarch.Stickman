@@ -26,7 +26,49 @@ cd video_anim && FFMPEG=$(/tmp/venv/bin/python -c 'import imageio_ffmpeg;print(i
   LRA 2.6 LU, **0 freeze events** (freezedetect n=-50dB d=0.5).
 - Final mux: `out/The_Photograph_1080x1920.mp4` (silent + 320 kbps AAC, faststart).
 
-**Note.** This render still carries the known v3 rig defects (horned sleeves,
-ring arc, pouch, floating cup/photo, thumb placement) dissected in
-`NEXT_LEVEL_PLAN.md`; the v4 "Ultra Monarch" build plan there requires sign-off
-before a v4 render, and none of the lost v4 artifacts were recoverable.
+## v4 "Ultra Monarch" (2026-12-07, this session)
+
+Built end-to-end from `NEXT_LEVEL_PLAN.md` (M1–M5). The v4 film is
+`The_Photograph_1080x1920_v4.mp4` (~15 MB, h264 High, yuv420p, crf 17,
++faststart, 24 fps locked, 30.00 s, 1080×1920, AAC 320 kbps @ 48 kHz).
+
+- **M1 character:** sleeve closed-path (yoke → cap → U-hem, front 60% inked
+  only, roots extended 26 u into the chest, ink 0), arm roots 14 → 7, rest arm
+  86° + 4° flex, crotch pouch deleted (hip saddle bar + thigh-root capsules —
+  zero wall-grey px at the waistline at 2× zoom), hand v2 (tapered palm,
+  knuckle arc, four segmented fingers on the standard fan, 45° two-segment
+  thumb with web, per-finger curl), far-leg dim 0.22 → 0.13, fly stitch
+  deleted, collar overlap + jaw-shadow triple ellipse, eyes at exactly one
+  eye-width spacing, blunt side locks, cheek plane down-jaw α 0.12, FFD chest
+  row interpolated by pose.squash, skeleton/palm export — cup rides the solved
+  palm (1.15×, forearm-linked tilt), photograph anchored to the palm with a
+  4.5 Hz ±0.6 px tremble; grip tells only when raise > 0.6.
+- **sdf.mjs root fix:** marching squares grid lines are now precomputed once,
+  making shared cell edges bitwise-identical so contour chains actually close
+  (was: every ring left a 78–586 px chord, and ringPath's implicit closePath
+  zipped through the body — printed wall slivers at the waist/inseam). Plus
+  asymptotic-decider saddle resolution, exact-key stitching, union winding in
+  ringPath. One closed trouser ring (was 8 open chains).
+- **M2 set v2:** full dawn arc (shaft 0.85 → 1.35 monotonic), dust brightness
+  follows sunK, wainscot paint-peel seeded strokes, floor sheen streak under
+  the window, door-knob halo resynced to the sun angle, gathered-cloth curtain
+  (6.3 s gust, 4–9 px hem, hemi-shade only, never crosses the frame), 2.5D
+  parallax stamped from a scratch canvas (far layer apparent zoom^0.86, dust
+  zoom^0.95, curtain leads zoom^1.18), black floor #141010 via `lighten`.
+- **M3 animation:** 24 fps locked, on-twos ink jitter ±0.35 px on even frames
+  (setInkJitter; 0 on held drawings), rack-focus periphery veil on the CU push
+  (13.9–20.6 s), gate weave ±1.5 px @ 0.8 Hz (handheld drift −30%), steam
+  synced to the 22.3 s exhale (amplitude ×1.5 peak, sway +3 px).
+- **M4 sound/grade:** motif 164 Hz partial +2 dB (phone speakers); mastered
+  **−14.1 LUFS / −1.1 dBTP, LRA 2.9** (volume +4.1 dB → alimiter 0.88).
+  48 kHz WAV master: `out/The_Photograph_1080x1920_v4_master.wav` (not committed).
+- **M5 delivery:** silent intermediate `out/The_Photograph_1080x1920_v4_silent.mp4`;
+  final `out/The_Photograph_1080x1920_v4.mp4`; warm key 0.45, vignette 0.22;
+  **0 freeze events**, **0 black_start events**, YMIN 19–23 (never prints < #101010).
+
+Rebuild: `FFMPEG=$(/tmp/venv/bin/python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())') node film2.mjs`
+then `/tmp/venv/bin/python sfx.py`, master it (`-af volume=4.1dB,alimiter=limit=0.88:level=false`),
+and mux with `-movflags +faststart -shortest -c:a aac -b:a 320k -ar 48000`.
+
+**Note.** The v3 master remains `The_Photograph_1080x1920.mp4` for baseline
+comparison. v4 is the deliverable.

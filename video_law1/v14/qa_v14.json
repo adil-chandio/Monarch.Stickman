@@ -1,0 +1,26 @@
+{
+ "Law1_v14_NEXT_LEVEL_9x16.mp4": {
+  "duration_s": 63.25,
+  "motionless_pct": 0.0,
+  "frozen_stretch_s": 0.0,
+  "caption_churn": 10.31,
+  "ink_pct": 22.4,
+  "cut_events": 10,
+  "lufs": -14.0,
+  "lra": 1.7,
+  "peak_dbfs": -1.0,
+  "pass": true
+ },
+ "MonarchVoice_Law1_Never_Outshine_The_Master_9x16.mp4": {
+  "duration_s": 65.75,
+  "motionless_pct": 65.6,
+  "frozen_stretch_s": 4.0,
+  "caption_churn": 2.56,
+  "ink_pct": 21.0,
+  "cut_events": 45,
+  "lufs": -14.0,
+  "lra": 2.8,
+  "peak_dbfs": -2.3,
+  "pass": false
+ }
+}

@@ -36,7 +36,6 @@ video_law1/v14out/video_v14_silent.mp4
 video_law1/v14out/mix_v14.wav
 video_law1/v14out/stem_*.wav
 video_law1/v14out/still_*.png
-
 # shorts (video_law1_shorts) build artifacts — the finished cut is versioned
 video_law1_shorts/node_modules/
 video_law1_shorts/ledger/output/silent-g3.mp4

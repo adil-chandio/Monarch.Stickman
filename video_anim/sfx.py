@@ -67,7 +67,11 @@ def brown_noise(n, seed=0):
     r = np.random.default_rng(seed)
     x = r.uniform(-1, 1, n).cumsum()
     x = x / (np.max(np.abs(x)) + 1e-9)
-    return x
+    # a raw random walk is ~97% sub-38 Hz: it is not audible, but it slams the
+    # DC and eats the headroom of everything else in the mix (measured: left
+    # channel sat at +0.45 DC). high-pass it so "room tone" is room tone.
+    x = one_pole_hp(x, 22)
+    return x / (np.max(np.abs(x)) + 1e-9)
 
 def pan(sig, p):
     # p: -1 left .. +1 right

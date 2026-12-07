@@ -363,7 +363,8 @@ export function paintPainting(ctx) {
 
 /* ------------------------------------------------------------------ door */
 
-export function paintDoor(ctx) {
+export function paintDoor(ctx, sunK = 0) {
+  const knobGlow = 0.55 + 0.45 * Math.max(0, Math.min(1, sunK));
   const [x0, y0, x1, y1] = ROOM.door;
   const w = x1 - x0;
   // the door: deep green, painted, heavier at the edges
@@ -374,14 +375,23 @@ export function paintDoor(ctx) {
     panel(ctx, x0 + 20, py, w - 40, ph, {face: '#364740', edge: '#222B26', inset: 8});
   }
   // the knob, catching the window light
+  // halo swells with the dawn arc
+  ctx.save();
+  ctx.globalAlpha = 0.35 * knobGlow;
+  const halo = ctx.createRadialGradient(x0 + 30, y0 + 470, 2, x0 + 30, y0 + 470, 26);
+  halo.addColorStop(0, '#FFEFA8'); halo.addColorStop(1, 'rgba(255,239,168,0)');
+  ctx.fillStyle = halo; ctx.fillRect(x0 - 4, y0 + 438, 76, 66);
+  ctx.restore();
   ctx.fillStyle = '#B99B55';
   ctx.beginPath();
   ctx.arc(x0 + 30, y0 + 470, 7.5, 0, Math.PI * 2);
   ctx.fill();
+  ctx.globalAlpha = knobGlow;
   ctx.fillStyle = '#FFE9A8';
   ctx.beginPath();
   ctx.arc(x0 + 27.6, y0 + 467.4, 2.4, 0, Math.PI * 2);
   ctx.fill();
+  ctx.globalAlpha = 1;
   // the frame
   ctx.fillStyle = '#191F1B';
   ctx.fillRect(x0 - 12, y0 - 12, 12, y1 - y0 + 12);
@@ -514,7 +524,7 @@ export function paintSteam(ctx, x, y, t, {height = 66, n = 3, sway = 9} = {}) {
 }
 
 /** dust motes drifting through the light shaft */
-export function paintDust(ctx, t, {n = 34} = {}) {
+export function paintDust(ctx, t, {n = 34, boost = 1} = {}) {
   const [wx0, wy0, wx1, wy1] = ROOM.windowRect;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
@@ -525,7 +535,7 @@ export function paintDust(ctx, t, {n = 34} = {}) {
     // drift down-right along the shaft direction
     const x = lerp(wx0 + 30, wx1 + 340, u) + Math.sin(t * 0.7 + i) * 12;
     const y = lerp(wy0 + 60, wy1 + 420, u * 0.92 + v * 0.18);
-    const a = 0.04 + 0.085 * Math.abs(Math.sin(t * 0.9 + i * 2.6)) * (1 - u * 0.55);
+    const a = (0.04 + 0.085 * Math.abs(Math.sin(t * 0.9 + i * 2.6)) * (1 - u * 0.55)) * boost;
     ctx.globalAlpha = a;
     ctx.fillStyle = '#FFEFC8';
     ctx.beginPath();
@@ -563,17 +573,112 @@ export function paintShaft(ctx, {strength = 1} = {}) {
 }
 
 /** the whole set, in paint order (character goes between paintTableBack and paintTableFront) */
+/** floor sheen: the dawn pool thrown across the boards under the window */
+export function paintSheenStreak(ctx, strength = 1) {
+  const [wx0, , wx1, wy1] = ROOM.windowRect;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createLinearGradient(wx0 + 40, wy1 + 30, wx1 + 560, 1610);
+  g.addColorStop(0, `rgba(255,236,190,${0.26 * strength})`);
+  g.addColorStop(0.55, `rgba(255,230,175,${0.10 * strength})`);
+  g.addColorStop(1, 'rgba(255,230,175,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(wx0 + 20, wy1 + 26);
+  ctx.lineTo(wx1 + 20, wy1 + 26);
+  ctx.lineTo(wx1 + 560, 1620);
+  ctx.lineTo(wx0 + 350, 1620);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * the curtain: one gathered panel hanging INSIDE the window's left bay,
+ * vertex-swayed at the hem. The hem rides a 6.3 s gust — amplitude 4-9 px,
+ * zero at the rod, hemi-shade only. No vertex ever leaves the window frame.
+ */
+export function paintCurtain(ctx, t, gust = 1) {
+  const [x0, y0, , y1] = ROOM.windowRect;
+  const rodY = y0 - 24;
+  const rodX0 = x0 - 30, rodX1 = x0 + 150;
+  const topY = rodY + 12;
+  const botY = y0 + (y1 - y0) * 0.78;          // hangs to three quarters of the glass
+  const amp = (4 + 5 * gust) * (0.75 + 0.45 * Math.sin((t / 6.3) * Math.PI * 2 + Math.sin(t * 0.9) * 1.4));
+  const sway = (u) => Math.sin((t / 6.3) * Math.PI * 2 + u * 1.9 + 0.6) * amp * u * u;
+  const wTop = 128, wBot = 104;                // panel width at rod and at hem
+  const cxT = rodX0 + 74;                      // panel spine at the rod
+  const edge = (u, side) => {
+    // one side of the panel: gathers at the rod, flares, hem swings with the gust
+    const top = cxT + side * wTop * 0.5;
+    const bot = cxT + side * wBot * 0.5 + sway(u) * (side > 0 ? 0.55 : 1);
+    const mid = cxT + side * (wTop * 0.5 + (wBot - wTop) * 0.5 * u) + sway(u) * (0.3 + 0.7 * u) * (side > 0 ? 0.6 : 1);
+    return [mid, topY + (botY - topY) * u, top, bot];
+  };
+  ctx.save();
+  // body of the cloth — vertical hemi bands across the panel
+  const g = ctx.createLinearGradient(cxT - wTop / 2, 0, cxT + wTop / 2, 0);
+  g.addColorStop(0, '#59301F');
+  g.addColorStop(0.22, '#8A4A30');
+  g.addColorStop(0.38, '#3E241A');
+  g.addColorStop(0.55, '#75402C');
+  g.addColorStop(0.72, '#2E1B14');
+  g.addColorStop(0.88, '#63402E');
+  g.addColorStop(1, '#332016');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(cxT - wTop / 2, topY);
+  // left edge down to the hem
+  for (const u of [0.25, 0.5, 0.75, 1]) { const [x] = edge(u, -1); ctx.lineTo(x, topY + (botY - topY) * u); }
+  // the hem: a shallow scallop between the two bottom corners
+  const [hxL] = edge(1, -1), [hxR] = edge(1, 1);
+  ctx.quadraticCurveTo((hxL + hxR) / 2 + sway(1) * 0.4, botY + 10, hxR, botY);
+  // right edge back up to the rod
+  for (const u of [0.75, 0.5, 0.25]) { const [x] = edge(u, 1); ctx.lineTo(x, topY + (botY - topY) * u); }
+  ctx.closePath();
+  ctx.fill();
+  // fold shading pinned at the rod, loosened at the hem — dark groove + lit ridge
+  for (const [fx, fw, fa] of [[-38, 7.5, 0.55], [-8, 9.5, 0.75], [24, 6.5, 0.5], [52, 4.5, 0.4]]) {
+    ctx.globalAlpha = fa;
+    ctx.strokeStyle = '#1C100B';
+    ctx.lineWidth = fw;
+    ctx.beginPath();
+    ctx.moveTo(cxT + fx * 0.42, topY + 2);
+    ctx.quadraticCurveTo(cxT + fx + sway(0.55) * 0.6, topY + (botY - topY) * 0.55, cxT + fx * 1.28 + sway(1), botY - 3);
+    ctx.stroke();
+    ctx.globalAlpha = fa * 0.7;
+    ctx.strokeStyle = '#A66A48';
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    ctx.moveTo(cxT + fx * 0.42 + fw * 0.55, topY + 2);
+    ctx.quadraticCurveTo(cxT + fx + fw * 0.55 + sway(0.55) * 0.6, topY + (botY - topY) * 0.55, cxT + fx * 1.28 + fw * 0.55 + sway(1), botY - 3);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // gathered header at the rod — tight vertical rucks
+  ctx.fillStyle = '#241410';
+  ctx.fillRect(cxT - wTop / 2 - 4, rodY + 4, wTop + 8, 10);
+  // the rod and finials
+  ctx.fillStyle = '#2A211A';
+  ctx.fillRect(rodX0, rodY - 5, rodX1 - rodX0, 7);
+  for (const fx of [rodX0, rodX1]) {
+    ctx.beginPath(); ctx.arc(fx + (fx === rodX0 ? -4 : 4), rodY - 1.5, 7.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
 export function paintRoomBack(ctx, W, H, t, {dust = true, shaft = 0.9} = {}) {
+  const sunK = Math.max(0, Math.min(1, (shaft - 0.85) / 0.5));
   paintWall(ctx, W, H);
   paintPainting(ctx);
-  paintDoor(ctx);
+  paintDoor(ctx, sunK);
   paintWindow(ctx);
   paintFloor(ctx, W, H);
   paintRug(ctx);
+  paintSheenStreak(ctx, shaft);
   paintShaft(ctx, {strength: shaft});
   paintSideboard(ctx);
-  paintTableBack(ctx);
-  if (dust) paintDust(ctx, t);
+  if (dust) paintDust(ctx, t, {boost: 0.75 + 0.55 * sunK});
 }
 
 /** the near furniture + props, over the character */

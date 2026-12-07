@@ -20,6 +20,7 @@ import {
 import {drawHuman, pose, EXPR, blendE, skeleton, P as BODY_P} from './lib/body.mjs';
 import {
   paintRoomBack, paintTableBack, paintTableFront, paintTeaCup, paintPhoto, paintSteam,
+  paintCurtain, paintDust,
 } from './lib/room.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -204,6 +205,7 @@ function charState(t) {
 
 /* ------------------------------------------------------------------ render */
 
+let farScratch = null;
 export function drawFrame(ctx, t) {
   const fIdx = Math.round(t * FPS);
   setInkJitter(fIdx % 2 === 0 ? 0.35 : 0, fIdx);
@@ -214,8 +216,34 @@ export function drawFrame(ctx, t) {
   ctx.scale(cam.zoom, cam.zoom);
   ctx.translate(-cam.cx, -cam.cy);
 
-  const shaft = 0.9 + 0.38 * sstep(25.5, 29.5, t);   // the light comes up for the ending
-  paintRoomBack(ctx, W, H, t, {dust: true, shaft});
+  const shaft = 0.85 + 0.5 * sstep(0, 30, t);          // v4: the dawn arc, 0.85 -> 1.35 over 30 s
+  // 2.5D parallax without a scene split: the far room renders into a scratch
+  // canvas and is stamped back at 0.88 of the zoom about the camera pivot;
+  // the underlay fills the 1% border the shrink leaves open
+  if (!farScratch) farScratch = createCanvas(W, H);
+  const fctx = farScratch.getContext('2d');
+  fctx.clearRect(0, 0, W, H);
+  fctx.fillStyle = '#5E6259';
+  fctx.fillRect(0, 0, W, H);
+  paintRoomBack(fctx, W, H, t, {dust: false, shaft});
+  const zf = Math.pow(cam.zoom, -0.14);   // far layer lags the zoom (apparent = zoom^0.86)
+  ctx.save();
+  ctx.translate(cam.cx, cam.cy); ctx.scale(zf, zf); ctx.translate(-cam.cx, -cam.cy);
+  ctx.drawImage(farScratch, 0, 0);
+  ctx.restore();
+  // dust rides nearer the lens than the wall
+  const zd = Math.pow(cam.zoom, -0.05);   // dust almost rides with the room
+  ctx.save();
+  ctx.translate(cam.cx, cam.cy); ctx.scale(zd, zd); ctx.translate(-cam.cx, -cam.cy);
+  paintDust(ctx, t, {boost: 0.75 + 0.55 * Math.max(0, Math.min(1, (shaft - 0.85) / 0.5))});
+  ctx.restore();
+  // the curtain is closest of the three — it leads the light
+  const zg = Math.pow(cam.zoom, 0.18);    // curtain leads the zoom (apparent = zoom^1.18)
+  ctx.save();
+  ctx.translate(cam.cx, cam.cy); ctx.scale(zg, zg); ctx.translate(-cam.cx, -cam.cy);
+  if (process.env.NOCURTAIN !== '1') paintCurtain(ctx, t, 0.75 + 0.5 * Math.max(0, Math.min(1, (shaft - 0.85) / 0.5)));
+  ctx.restore();
+  if (process.env.FILM_DEBUG === 'stamp') { return; }
   paintTableBack(ctx);
   paintTableFront(ctx);
 
@@ -285,6 +313,12 @@ export function drawFrame(ctx, t) {
     ctx.fillRect(x, y, 1.5, 1.5);
   }
   flicker(ctx, W, H, t);
+  // black floor: nothing in the scene prints below #141010 — only the fades own black
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighten';
+  ctx.fillStyle = '#141010';
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
   // fade in from black; fade out to black for the last 0.9s
   if (t < 1.15) {
     ctx.save();

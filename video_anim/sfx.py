@@ -191,7 +191,7 @@ mt = np.arange(i1 - i0) / SR
 attack = np.clip(mt / 1.6, 0, 1)
 release = np.clip((motif_t1 - motif_t0 - mt) / 2.2, 0, 1)
 motif = (0.055 * np.sin(2 * math.pi * 110.0 * mt) +
-         0.034 * np.sin(2 * math.pi * 164.81 * mt + 0.4) +   # E (major 3rd below A? no: E vs A = perfect 5th below)
+         0.043 * np.sin(2 * math.pi * 164.81 * mt + 0.4) +   # E — +2 dB for phone speakers (v4 M4)
          0.022 * np.sin(2 * math.pi * 220.0 * mt + 0.9))
 motif *= attack * release
 # gentle 4.5 Hz tremolo, like a voice about to speak and not speaking

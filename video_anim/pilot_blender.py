@@ -16,7 +16,7 @@ PILOT5 = "--pilot5" in sys.argv
 if DIAG:
     W, H = 384, 683
 elif PILOT5:
-    W, H = 640, 1136
+    W, H = 480, 854
     FRAMES = 120
 else:
     W, H = 720, 1280
@@ -229,7 +229,7 @@ nt.links.new(texn.outputs["Alpha"], mix.inputs["Fac"])
 nt.links.new(transp.outputs["BSDF"], mix.inputs[1])
 nt.links.new(emm.outputs["Emission"], mix.inputs[2])
 nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
-add_plane("godray", (0.30, 0.46), (-0.115, 0.02, 0.30), (math.radians(70), 0, math.radians(18)), ray_mat)
+# godray plane removed — the dawn SPOT does the raking-light work (faster, cleaner)
 
 # ---------- lights
 bpy.ops.object.light_add(type="SUN", location=(-2, -1.5, 3))
@@ -380,9 +380,14 @@ if "--diagenv" in sys.argv:
 # ---------- render settings: Cycles CPU + OIDN, motion blur
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
-scene.cycles.samples = 36 if PILOT5 else 64
+scene.cycles.samples = 24 if PILOT5 else 64
 scene.cycles.use_adaptive_sampling = True
-scene.cycles.adaptive_threshold = 0.012
+scene.cycles.adaptive_threshold = 0.02 if PILOT5 else 0.012
+scene.cycles.max_bounces = 6 if PILOT5 else 12
+scene.cycles.diffuse_bounces = 2 if PILOT5 else 4
+scene.cycles.glossy_bounces = 3 if PILOT5 else 4
+scene.cycles.transmission_bounces = 4 if PILOT5 else 12
+scene.cycles.transparent_max_bounces = 8 if PILOT5 else 32
 scene.cycles.use_denoising = True
 scene.cycles.denoiser = "OPENIMAGEDENOISE"
 scene.render.use_motion_blur = True

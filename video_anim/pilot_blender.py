@@ -15,12 +15,14 @@ DIAG = "--diag" in sys.argv
 PILOT5 = "--pilot5" in sys.argv
 if DIAG:
     W, H = 384, 683
+    FRAMES = 240
 elif PILOT5:
     W, H = 480, 854
     FRAMES = 120
 else:
     W, H = 720, 1280
-FPS, FRAMES = 24, 240      # 10 s
+    FRAMES = 240
+FPS = 24
 STILLS_ONLY = "--stills" in sys.argv
 
 # ---------- clean scene

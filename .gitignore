@@ -67,3 +67,6 @@ _audit/walk_check.jpg
 _audit/zoom_walk.jpg
 _audit/qa/
 video_anim/node_modules
+
+# 3D pilot build artifacts
+pilot_render/

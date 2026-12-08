@@ -100,3 +100,38 @@ Same story, same dawn arc — this pass buys attention and emotion, not polish.
   48 kHz, **The_Photograph_1080x1920_v5.mp4**. 0 freeze events; black events
   only the intentional dawn open (0–0.58 s) and the fade tail (29.58–29.96 s).
   YMIN floor raised (blooms add leg; never < 31).
+
+## v6 "A + B pilot" — autonomous studio seedling (2026-12-08)
+Branch: `arena/e75f8efa-monarch-stickman`.
+
+### Ladder A — 2D transcendent
+- **`qa_gate.py`** — one-command auto-QA. ffprobe-less container probe (imageio
+  ffmpeg has no ffprobe), duration/fps/resolution/streams, `freezedetect` (0),
+  `blackdetect` vs `--black-allow` windows, ebur128 integrated loudness + true
+  peak (`--lufs-min/--lufs-max`, `--tp-max`), window-aware `signalstats YMIN`
+  (sub-floor frames outside allowed black windows = fail). JSON verdict; exit 0/1.
+  v5 PASSES: dur 30.00 s · 1080×1920 · 24 fps · 1 v + 1 a · 0 freezes · −13.9 LUFS
+  · −1.1 dBTP · 0 YMIN violations outside windows.
+  v5 prints YMIN 11–15 in ~19/720 frames inside the intentional dawn-open /
+  fade-tail beats — noted; revisit in v6 grade.
+- **`out/The_Photograph_loop_12s.mp4`** — seamless ping-pong loop for TikTok/Reels
+  loop physics: film 0–6 s forward + reversed, room-tone/motifs reversed too.
+  Gate PASS (dur 12.0, black allowed 0–0.6/11.4–12.0), −14.1 LUFS / −1.1 dBTP.
+
+### Ladder B — "fully 3D" pilot (5 s hero ECU, headless Blender)
+- **`pilot_blender.py`** — the photograph ECU rebuilt from primitives: procedural
+  beach print (numpy pixels → PNG roundtrip → Cycles), walnut table, teacup at
+  frame-left (out of focus), fake god-ray + **real dawn SPOT raking the print**
+  (the winning light), 75 drifting dust motes (deterministic sine keys), wall,
+  framed landscape, 10 s-class push-in @ 85 mm (pilot5 = 5 s, 24 fps,
+  640×1136, 36 samples + OIDN, motion blur). Track-to camera (Euler drift fixed),
+  version-proof baked keys (Blender 5.0 FCurve API changed).
+- **Headless-on-bare-Linux hack (untracked, `/tmp/stublibs`)**: `bpy 5.0.1` via
+  PyPI (Blender 5.0) needed `libGL/libXrender/libXi/libxkbcommon/libSM/libICE/
+  libXfixes` — all missing and no apt. Built stub `.so`s exporting the loader's
+  required symbols (48 rounds) — bpy imports and Cycles CPU renders headless.
+  Eevee is a non-starter here (no GL context); Cycles it is.
+- **`pilot_audio.py`** — 5 s bed: HP-brown room tone + inharmonic G4 bell @ 2.6 s
+  + A4 motif swell @ 3.1 s → −14.3 LUFS / −1.1 dBTP.
+- Texture upload bug found & fixed: generated `bpy.data.images` pixels render
+  black in Cycles; the PNG save→load roundtrip works every time (kept).

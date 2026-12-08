@@ -72,3 +72,31 @@ and mux with `-movflags +faststart -shortest -c:a aac -b:a 320k -ar 48000`.
 
 **Note.** The v3 master remains `The_Photograph_1080x1920.mp4` for baseline
 comparison. v4 is the deliverable.
+
+## v5 “Kissa”
+Same story, same dawn arc — this pass buys attention and emotion, not polish.
+
+- **Camera:** focus breathing — the gate weave in glass — ±1.2 % zoom at 0.13 Hz,
+  only inside the two extreme-close-up holds (0.15–0.8 s and 14.0–19.0 s).
+- **Body:** anticipation dips before both reaches (sip dip at 8.05–8.7 s, reach
+  dip at 11.5–12.35 s) — the body commits before the mind does.
+- **Eyes:** seven seeded blinks (0.16–0.22 s lid close at 2.9 / 6.35 / 9.75 /
+  13.15 / 19.35 / 22.85 / 26.3 s) and saccade drift ±0.22 / ±0.14 while he holds
+  the photograph (11.4–21.4 s) — still frames never read as dead.
+- **Photo moment:** specular sweep crosses the glass at 15.05–17.9 s (screen
+  clipped, additive, 55 % peak), plus halation blooms on the sun (pulses with
+  the dawn), the teal lamp, and the held-photo glint.
+- **Sound (sfx.py rewritten):** small-room synthesized IR (22 ms pre-delay,
+  decorrelated early taps, exponential decay, LP-darkened), FFT convolution wet
+  bus; bed/master/wet 3-bus with sidechain ducks incl. a contrast-silence dip
+  at 26.9 s and a bell duck at 28.3 s; A4 motif detuned ±4 ¢ with 55 Hz sub and
+  880 Hz halo under a 1.15 kHz low-pass with 4.5 Hz tremolo; inharmonic bell
+  (2.01 / 2.74 / 3.36 / 4.16 / 5.43 partials) on G4 with sub-hum; ceramic clasp
+  clicks at 12.72 / 12.76 s; 55 Hz heartbeat double-thumps at 15.35 / 18.35 s;
+  pitch-dropping footstep thumps with heel transient; C–E–G+C2 phone-safe pad;
+  HP22 brown-noise room tone + 48/96/144 Hz hum + room modes.
+- **Delivery:** `The_Photograph_1080x1920_v5_silent.mp4` → mastered WAV
+  (−13.9 LUFS / −1.1 dBTP, LRA 4.3) → h264 High 1080×1920 24 fps + AAC 320 kb/s
+  48 kHz, **The_Photograph_1080x1920_v5.mp4**. 0 freeze events; black events
+  only the intentional dawn open (0–0.58 s) and the fade tail (29.58–29.96 s).
+  YMIN floor raised (blooms add leg; never < 31).

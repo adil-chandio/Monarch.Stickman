@@ -15,12 +15,12 @@ import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 import {
-  clamp01, lerp, paperTexture, vignette, flicker, setInkJitter,
+  clamp01, lerp, paperTexture, vignette, flicker, setInkJitter, noise1,
 } from './lib/draw.mjs';
 import {drawHuman, pose, EXPR, blendE, skeleton, P as BODY_P} from './lib/body.mjs';
 import {
   paintRoomBack, paintTableBack, paintTableFront, paintTeaCup, paintPhoto, paintSteam,
-  paintCurtain, paintDust,
+  paintCurtain, paintDust, ROOM,
 } from './lib/room.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -80,6 +80,9 @@ function camera(t) {
     }
   }
   if (t > keys[keys.length - 1][0]) { zoom = keys[keys.length - 1][1]; cx = keys[keys.length - 1][2]; cy = keys[keys.length - 1][3]; }
+  // focus breathing: the gate's weave in glass — only in the ECU holds
+  const ecuBreath = tri(t, 0.15, 0.8, 1.9, 2.55) + tri(t, 14.0, 14.7, 18.2, 19.0);
+  zoom *= 1 + ecuBreath * 0.012 * Math.sin(2 * Math.PI * 0.13 * t + 0.7);
   // handheld breath, tuned down 30%; gate weave ±1.5px @ 0.8 Hz on top
   cx += Math.sin(t * Math.PI * 2 * 0.8) * 1.5;
   cx += Math.sin(t * 0.55) * 1.6 + Math.sin(t * 1.31 + 1.7) * 0.7;
@@ -132,12 +135,18 @@ function charState(t) {
   // tea
   const raise = tri(t, 8.7, 9.5, 10.9, 11.9);
   const cupPos = mix2(CUP_TABLE, [x - 26, BASE_Y - 316], raise);
+  // anticipation: the hand dips before it rises — sell the intention
+  const anticSip = sstep(8.05, 8.68, t) * (1 - sstep(8.72, 9.3, t));
   const teaTarget = mix2(walkR, cupPos, raise);
+  teaTarget[1] += anticSip * 22; teaTarget[0] += anticSip * 8;
 
   // photograph
   const photoHeld = tri(t, 12.8, 13.9, 19.9, 21.1);
   const photoHold = [x - 142, BASE_Y - 232];
+  // anticipation: drop first, then commit — the body reaches before the mind does
+  const anticReach = sstep(11.5, 12.25, t) * (1 - sstep(12.35, 12.95, t));
   const photoTarget = mix2(walkR, photoHold, photoHeld);
+  photoTarget[1] += anticReach * 30; photoTarget[0] += anticReach * 10;
 
   // bend stays +1 throughout: the elbow always drops below the shoulder–hand line.
   // Sweeping the bend through zero made the elbow pop above the head (a salute).
@@ -179,6 +188,22 @@ function charState(t) {
   expr = blendE(expr, EXPR.wonder, tri(t, 12.2, 13.3, 14.6, 15.8));
   expr = blendE(expr, EXPR.soft, tri(t, 16.3, 17.5, 19.6, 21.0));
   expr = blendE(expr, EXPR.close, tri(t, 24.3, 26.0, 99, 100));
+
+  // --- moving hold: blinks on a seeded cadence — dead eyes never read as alive
+  const BLINKS = [[2.9, .19], [6.35, .17], [9.75, .21], [13.15, .16], [19.35, .22], [22.85, .18], [26.3, .22]];
+  let lidBoost = 0;
+  for (const [bt, dur] of BLINKS) {
+    const u = (t - bt) / dur;
+    if (u > 0 && u < 1) {
+      const tri2 = u < 0.42 ? u / 0.42 : 1 - (u - 0.42) / 0.58;
+      if (tri2 > lidBoost) lidBoost = tri2;
+    }
+  }
+  if (lidBoost > 0) expr = {...expr, lid: Math.min(1, (expr.lid ?? 0.06) + lidBoost * 0.92)};
+  // --- micro-saccades while he holds the photograph — the eyes keep living
+  const sac = sstep(11.4, 12.4, t) * (1 - sstep(20.6, 21.4, t));
+  expr = {...expr, gaze: (expr.gaze ?? 0) + (noise1(t * 1.7 + 7.3) - 0.5) * 0.22 * sac,
+                   gazeY: (expr.gazeY ?? 0) + (noise1(t * 2.3 + 3.1) - 0.5) * 0.14 * sac};
 
   // --- hair: strands lag and swing with the walk, then settle
   const hairStrands = [];
@@ -274,6 +299,24 @@ export function drawFrame(ctx, t) {
     pos[0] += Math.sin(t * Math.PI * 2 * 4.5) * 0.6 * tr;
     pos[1] += Math.cos(t * Math.PI * 2 * 3.9) * 0.45 * tr;
     paintPhoto(ctx, pos[0], pos[1], 88, 60, {tilt: lerp(-0.05, flip * 0.52, held), lift: held});
+    // specular sweep — the photograph answers the light
+    const sw = sstep(15.05, 15.9, t) * (1 - sstep(17.0, 17.9, t));
+    if (sw > 0.02) {
+      const env = Math.sin(sw * Math.PI);
+      ctx.save();
+      ctx.translate(pos[0], pos[1]);
+      ctx.rotate(lerp(-0.05, flip * 0.52, held));
+      ctx.beginPath(); ctx.rect(-36, -22, 72, 44); ctx.clip();
+      const sx = -95 + sw * 190;
+      const gg = ctx.createLinearGradient(sx - 24, 0, sx + 24, 0);
+      gg.addColorStop(0, 'rgba(255,255,240,0)');
+      gg.addColorStop(0.5, `rgba(255,255,240,${0.55 * env})`);
+      gg.addColorStop(1, 'rgba(255,255,240,0)');
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = gg;
+      ctx.fillRect(-44, -30, 88, 60);
+      ctx.restore();
+    }
   } else {
     // lying flat on the table, foreshortened into the surface
     ctx.save();
@@ -288,6 +331,30 @@ export function drawFrame(ctx, t) {
   // steam rides his exhale in the 21.3–24.3 s window
   const exhale = Math.exp(-(((t - 22.3) ** 2) / 1.4));
   paintSteam(ctx, st.cupPos[0], st.cupPos[1] - 16, t, {height: 62 * (1 + 0.5 * exhale), n: 3, sway: 8 + 3 * exhale});
+
+  // halation — bright sources bleed like real film stock
+  {
+    const sunX = ROOM.windowRect[0] + (ROOM.windowRect[2] - ROOM.windowRect[0]) * 0.66;
+    const sunY = ROOM.windowRect[3] - (ROOM.windowRect[3] - ROOM.windowRect[1]) * 0.16;
+    const sunPulse = 0.16 + 0.11 * sstep(24.5, 29.5, t);
+    const bloom = (x, y, r, rgb, a) => {
+      const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+      g.addColorStop(0, rgb.replace('A', a.toFixed(3)));
+      g.addColorStop(1, rgb.replace('A', '0'));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    };
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    bloom(sunX, sunY, 165, 'rgba(255,226,160,A)', sunPulse);
+    bloom(sunX, sunY, 60, 'rgba(255,244,214,A)', sunPulse * 0.9);
+    bloom(838, 1000, 62, 'rgba(120,255,214,A)', 0.09 + 0.03 * Math.sin(t * 1.1));
+    if (held > 0.4) {
+      const glint = sstep(15.0, 15.9, t) * (1 - sstep(17.0, 17.9, t));
+      if (glint > 0.02) bloom(st.palm[0] - 6, st.palm[1] - 10, 52, 'rgba(255,244,214,A)', 0.28 * Math.sin(glint * Math.PI));
+    }
+    ctx.restore();
+  }
 
   ctx.restore();
 
